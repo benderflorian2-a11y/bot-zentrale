@@ -419,7 +419,11 @@ def team_stimmen(a, kerzen, signale, zeugnis, nachrichten_sperre, gesperrt, alt_
     (nur erlaubte Signale). Stimmen zaehlen nach Tipp-Gewicht. Einstieg ab Summe 3,0 und 1,5x mehr als die Gegenseite.
     Rueckgabe {coin: (richtung, summe, [namen])}."""
     alle = [b for b in a["bots"] if not b.get("team")]
-    kandidaten = sorted(alle, key=lambda b: -(b["wert"] / b["start"]) * tipp_gewicht(a, b.get("spitzname")))[:TEAM_KANDIDATEN]
+    # Nur wer gerade im Markt ist oder schon gehandelt hat, kann einen Tipp aus Erfahrung geben; Rest fuellt auf.
+    wertung = lambda b: -(b["wert"] / b["start"]) * tipp_gewicht(a, b.get("spitzname"))
+    aktiv = sorted((b for b in alle if b["pos"] or b["anzahl_trades"]), key=wertung)
+    rest = sorted((b for b in alle if not (b["pos"] or b["anzahl_trades"])), key=wertung)
+    kandidaten = (aktiv + rest)[:TEAM_KANDIDATEN]
     ergebnis = {}
     for asset, kz in kerzen.items():
         if not kz or len(kz["c"]) < 260:
