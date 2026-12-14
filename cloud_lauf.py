@@ -31,6 +31,25 @@ def nachrichtenlage(max_alter_h=3):
     except Exception:
         return None
 
+def marktwissen():
+    """Kostenlose Marktdaten: Fear & Greed Index (alternative.me) und Funding-Raten (OKX, oeffentlich).
+    Fehlt etwas, laeuft alles ohne diese Daten weiter."""
+    m = {}
+    try:
+        x = md.hole("https://api.alternative.me/fng/", {"limit": 1}, versuche=1)["data"][0]
+        m["fng"], m["fng_text"] = int(x["value"]), x.get("value_classification")
+    except Exception:
+        pass
+    fu = {}
+    for k in ("BTC", "ETH"):
+        try:
+            fu[k] = float(md.hole("https://www.okx.com/api/v5/public/funding-rate", {"instId": f"{k}-USDT-SWAP"}, versuche=1)["data"][0]["fundingRate"])
+        except Exception:
+            pass
+    if fu:
+        m["funding"] = fu
+    return m
+
 def main():
     st = {}
     if os.path.exists(P("zustand.json")):
@@ -38,7 +57,7 @@ def main():
             st = json.load(f)
     vorher = (st.get("dauer_arena") or {}).get("laeufe", 0)
     fb = fehlerbuch.Fehlerbuch(P("dauer_fehlerbuch.jsonl"))
-    a = dauer_arena.stundenlauf(st, md.hole, fb, friedhof_datei=P("dauer_friedhof.txt"), nachrichten=nachrichtenlage())
+    a = dauer_arena.stundenlauf(st, md.hole, fb, friedhof_datei=P("dauer_friedhof.txt"), nachrichten=nachrichtenlage(), markt=marktwissen())
     fb.speichern()
     if a["laeufe"] > vorher:
         uebersicht.verlauf_anhaengen(P("dauer_verlauf.csv"), a, a["stunde"])

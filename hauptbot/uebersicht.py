@@ -83,7 +83,7 @@ def _zeugnis_zeile(z, schl):
         pf = x.get("pf") or 0
         farbe = "plus" if pf >= 1.0 else "minus"
         teile.append(f"{name} <span class='{farbe}'>{_zahl(min(pf, 9.9), 2)}</span>")
-    return "<div class='leise'>Geschichte 2021-26 (Profit Factor): " + " &middot; ".join(teile) + "</div>" if teile else ""
+    return "<div class='leise'>Geschichte (Profit Factor): " + " &middot; ".join(teile) + "</div>" if teile else ""
 
 def _geschichte(z):
     if not z:
@@ -152,12 +152,13 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
                         for j, (c, p) in enumerate(b["pos"].items())) or "<span class='leise'>wartet auf Signal</span>"
         param = ", ".join(f"{k}={v}" for k, v in b["p"].items())
         if b.get("team"):
-            param = "folgt den Tipps der 10 Besten, ab 3 gleichen Stimmen"
+            param = "gewichtete Tipps der 15 Besten - wer gut tippt, zaehlt mehr"
         bk.append(f"<div class='bot'><div class='kopf'><span class='name'>{i + 1}. {e(b.get('spitzname', '?'))}</span>"
                   f"<span class='tag {b['seite']}'>{'LONG' if b['seite'] == 'long' else 'SHORT'} {b['hebel']}x</span></div>"
-                  f"<div class='leise'>{'Team-Bot' if b.get('team') else e(b['klasse'])} ({e(param)}) &middot; Ausstieg {e(d.ausstieg(b))} &middot; "
+                  f"<div class='leise'>{'Team-Bot' if b.get('team') else e(b['klasse'])} ({e(param)}) &middot; "
+                  f"{'Tageskerzen' if b.get('kerze') == '1d' else '4-Std.'} &middot; Ausstieg {e(d.ausstieg(b))} &middot; "
                   f"Risiko {b['risiko']} % &middot; Gen. {b['gen']}{erbe}</div>"
-                  f"{_zeugnis_zeile(zeugnis, historie.schluessel(b['klasse'], b['p'], b['seite'], d.ausstieg(b)))}"
+                  f"{_zeugnis_zeile(zeugnis, d.zkey(b))}"
                   f"<div class='wert'><span id='w{i}'>{_zahl(b['wert'])}</span> <span id='wp{i}'>{_pz(b['wert'] / b['start'] - 1)}</span></div>"
                   f"<div class='balken'><div style='width:{ziel:.1%}'></div></div>"
                   f"<div class='chips'>{chips}</div><div class='leise'>"
@@ -168,7 +169,7 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
     # Echtgeld-Reife des Team-Bots
     def _wert(r):
         v = r["wert"]
-        if r["name"].startswith("groesster"):
+        if r["name"].startswith("groesster") or r["name"].startswith("besser als Bitcoin"):
             return _pz(v)
         if r["name"].startswith("im besten"):
             return f"Platz im oberen {round(v * 100)} %"
@@ -200,6 +201,21 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
                       f"<ul class='liste'>{meld}</ul><p class='leise'>Nachrichten koennen nur Einstiege pausieren - nie selbst kaufen oder verkaufen.</p>")
     else:
         markt_html = "<p class='leise'>Noch keine Nachrichtenlage.</p>"
+    mw = a.get("marktwissen") or {}
+    if mw:
+        fng = mw.get("fng")
+        fu = mw.get("funding") or {}
+        markt_html = (f"<div class='karten'><div class='karte'><div class='leise'>Fear &amp; Greed</div><div class='gross "
+                      f"{'minus' if (fng or 50) < 25 else 'plus' if (fng or 50) > 75 else ''}'>{fng if fng is not None else '-'}</div>"
+                      f"<div class='leise'>{e(str(mw.get('fng_text') or ''))}</div></div>"
+                      f"<div class='karte'><div class='leise'>Funding BTC / ETH</div><div class='gross'>"
+                      f"{' / '.join(_zahl((fu.get(k) or 0) * 100, 4) + ' %' for k in ('BTC', 'ETH')) if fu else '-'}</div>"
+                      f"<div class='leise'>positiv = Longs zahlen (viele gierig)</div></div></div>"
+                      + ("".join(f"<p class='minus'>&#9888; {e(g)}</p>" for g in mw.get("gruende", []))
+                         or "<p class='plus'>Kein Marktfilter aktiv.</p>")
+                      + "<p class='leise'>Diese Filter haben in der Geschichte die Ergebnisse verbessert und pausieren nur Einstiege. "
+                        "Stimmung und Funding werden bei jedem Trade mitgeschrieben, damit das Team spaeter lernt, ob sie helfen.</p>"
+                      + markt_html)
 
     # Letzte Trades
     tr_z = []
@@ -268,7 +284,7 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 <div class="karten">{karten}</div>
 <h2>Team-Bot: Weg zum Echtgeld</h2>{reife_html}
 <h2>Was die Bots sich sagen</h2><div class="feed">{chat_html}</div>
-<h2>Marktlage aus dem Internet</h2>{markt_html}
+<h2>Marktlage und Stimmung (live aus dem Internet)</h2>{markt_html}
 <h2>Die Bots <span class="leise">({aktiv} von {len(bots)} gerade im Markt, {len(offen)} Positionen)</span></h2><div class="bots">{''.join(bk[:12])}</div>
 {f'<details><summary>Alle {len(bk)} Bots anzeigen</summary><div class="bots">' + ''.join(bk[12:]) + '</div></details>' if len(bk) > 12 else ''}
 <h2>Was die Geschichte sagt</h2>{_geschichte(zeugnis)}
@@ -276,6 +292,7 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 (Durchschnitt der lebenden Bots). Daraus soll spaeter der Echtgeld-Bot entstehen - erst nach langer Testzeit.</p>
 <div class="scroll">{_vergleich(bots, lambda b: b['klasse'], 'Strategie')}</div>
 <div class="scroll">{_vergleich(bots, d.ausstieg, 'Ausstieg')}</div>
+<div class="scroll">{_vergleich(bots, lambda b: 'Tageskerzen' if b.get('kerze') == '1d' else ('Team' if b.get('team') else '4-Std.-Kerzen'), 'Kerzen')}</div>
 <div class="scroll">{_vergleich(bots, lambda b: ('LONG' if b['seite'] == 'long' else 'SHORT') + f" {b['hebel']}x", 'Richtung / Hebel')}</div>
 <details><summary>Alle offenen Positionen im Detail</summary>{offen_html}</details>
 <h2>Verlauf</h2>{_kurve(_verlauf(os.path.join(ordner, 'dauer_verlauf.csv')))}

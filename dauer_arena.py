@@ -19,7 +19,7 @@ Nachfolger (lernt aus dem Tod, feste nachvollziehbare Regeln):
   - Hebel eine Stufe niedriger, wenn mind. 1/3 der Verlusttrades Liquidationen waren, sonst Hebel des Besten,
   - Stop 0,5 ATR weiter, wenn mind. die Haelfte der Verluste Fehlausbrueche (Stop nach <= 3 Stunden) waren,
   - erbt die Ahnenreihe und die Lehren."""
-import datetime as dt, os
+import datetime as dt, os, random
 import historie
 import schattenkonto as sk
 from kern import strategiebibliothek as sb
@@ -58,18 +58,33 @@ def _start_bots():
     for klasse, p in (("Ausbruch", {"n": 20, "m": 10}), ("VolaAusbruch", {"m": 1.0}), ("Momentum", {"l": 60})):
         for seite in ("long", "short"):
             bots.append((klasse, p, seite, 10, 10, 2.0, {"sichern": [4, 2]}))
+    for k in sb.ALLE:                                   # 18 Tagesbots: Geschichte zeigt Tageskerzen am staerksten
+        for seite in ("long", "short"):
+            bots.append((k.__name__, k.GITTER[-1], seite, 3, 5, 2.5, {"kerze": "1d"}))
     return bots
 
 START_BOTS = _start_bots()
-FELD_VERSION = 4
+FELD_VERSION = 5
 
 def neuer_bot(klasse, p, seite, hebel, risiko, stop_atr, extra=None, gen=1, start=1000.0, ahnen=None, lehren=None):
     return {"klasse": klasse, "p": dict(p), "seite": seite, "hebel": hebel, "risiko": risiko, "stop_atr": stop_atr,
             "tp_r": (extra or {}).get("tp_r"), "nachziehen": bool((extra or {}).get("nachziehen")),
             "sichern": (extra or {}).get("sichern"), "richtig": 0, "falsch": 0,
+            "kerze": (extra or {}).get("kerze", "4h"),
             "gen": gen, "ahnen": ahnen or [], "lehren": lehren or [], "start": float(start), "geld": float(start),
             "pos": {}, "gesperrt": [], "trades": [], "anzahl_trades": 0, "wert": float(start), "hoch": float(start),
             "max_minus": 0.0, "ziel_erreicht": None, "fehler": []}
+
+def kstd(b):
+    """Stunden je Kerze dieses Bots (4-Std.- oder Tageskerzen)."""
+    return 24 if b.get("kerze") == "1d" else KERZE_STD
+
+def zkey(b):
+    """Schluessel im Geschichts-Zeugnis (Tagesbots mit Vorsilbe 1d|)."""
+    return ("1d|" if b.get("kerze") == "1d" else "") + historie.schluessel(b["klasse"], b["p"], b["seite"], ausstieg(b))
+
+def phase_von(b, kz):
+    return historie.phase(kz["c"], len(kz["c"]) - 1, 20 if b.get("kerze") == "1d" else None)
 
 def ausstieg(b):
     if b.get("tp_r"):
@@ -87,7 +102,12 @@ def ausstieg_extra(name):
 
 def technik(b):
     if b.get("team"):
-        return f"TEAM-Bot (folgt den 10 besten Bots, ab 3 Stimmen) {b['hebel']}x #{b['gen']}"
+        return f"TEAM-Bot (gewichtete Tipps der 15 Besten) {b['hebel']}x #{b['gen']}"
+    if b.get("kerze") == "1d":
+        return "TAG-" + _technik(b)
+    return _technik(b)
+
+def _technik(b):
     return (f"{'SHORT' if b['seite'] == 'short' else 'LONG'}-{b['klasse']}"
             f"({','.join(f'{k}={v}' for k, v in b['p'].items())}) {ausstieg(b)} {b['hebel']}x #{b['gen']}")
 
@@ -119,8 +139,8 @@ def coins_waehlen(hole):
             break
     return gut
 
-def kerzen_laden(hole, symbol, jetzt_ms):
-    roh = hole(f"{API}/klines", {"symbol": symbol, "interval": f"{KERZE_STD}h", "limit": KERZEN})
+def kerzen_laden(hole, symbol, jetzt_ms, intervall=None):
+    roh = hole(f"{API}/klines", {"symbol": symbol, "interval": intervall or f"{KERZE_STD}h", "limit": KERZEN})
     k = [x for x in roh if x[6] < jetzt_ms]                       # nur abgeschlossene Kerzen
     zeit = lambda x: dt.datetime.fromtimestamp(x[0] / 1000, dt.timezone.utc).strftime("%Y-%m-%d %H:00")
     return {"t": [zeit(x) for x in k], "o": [float(x[1]) for x in k], "h": [float(x[2]) for x in k],
@@ -145,7 +165,7 @@ def schliessen(b, asset, preis, grund, zeit, fb):
     b["geld"] += rueck
     ergebnis = rueck / p["einsatz"] - 1                           # bezogen auf den Einsatz (mit Hebel)
     t = {"tag": zeit, "einstieg": p["einstieg"], "ausstieg": preis, "ergebnis": ergebnis, "short": p["seite"] == "short",
-         "grund": grund, "tage": p["stunden"] // KERZE_STD, "anstieg_vorher": p["anstieg_vorher"], "hebel": p["hebel"], "phase": p.get("phase"),
+         "grund": grund, "tage": p["stunden"] // kstd(b), "markt": p.get("markt"), "anstieg_vorher": p["anstieg_vorher"], "hebel": p["hebel"], "phase": p.get("phase"),
          "gewinn": round(rueck - p["einsatz"], 2)}
     b["trades"] = (b["trades"] + [{"asset": asset, **t}])[-200:]
     b["anzahl_trades"] += 1
@@ -161,8 +181,8 @@ def stunden_pruefen(b, asset, kz, fb):
     for i, t in enumerate(kz["t"]):
         if t <= p["seit"]:
             continue
-        p["stunden"] += KERZE_STD
-        b["geld"] -= p["einsatz"] * p["hebel"] * FINANZ_KERZE
+        p["stunden"] += kstd(b)
+        b["geld"] -= p["einsatz"] * p["hebel"] * 0.0000125 * kstd(b)
         o, h, l = kz["o"][i], kz["h"][i], kz["l"][i]
         if p["seite"] == "long" and l <= p["stop"]:          # Stop liegt immer vor der Liquidation;
             fill = min(o, p["stop"])                           # nur eine Kurs-Luecke kann darueber springen
@@ -216,9 +236,9 @@ def einsteigen(b, asset, kz, w):
                        "risiko_betrag": einsatz * b["hebel"] * (abstand + 2 * KOSTEN),
                        "seit": kz["t"][-1], "letzter": c, "stunden": 0, "r": abstand, "c0": c,
                        "anstieg_vorher": (c / ref - 1) if long else (ref / c - 1),
-                       "phase": historie.phase(kz["c"], len(kz["c"]) - 1)}
+                       "phase": phase_von(b, kz), "markt": dict(MARKT_JETZT)}
 
-def stundenlauf_bot(b, kerzen, signale, fb, gemeinsam_gesperrt=(), zeugnis=None, nachrichten_sperre=()):
+def stundenlauf_bot(b, kerzen, signale, fb, gemeinsam_gesperrt=(), zeugnis=None, nachrichten_sperre=(), alt_long_sperre=False):
     b["fehler"] = []
     for asset, kz in kerzen.items():
         try:
@@ -226,7 +246,7 @@ def stundenlauf_bot(b, kerzen, signale, fb, gemeinsam_gesperrt=(), zeugnis=None,
                 continue
             if asset in b["pos"]:
                 stunden_pruefen(b, asset, kz, fb)
-            schluessel = (b["klasse"], tuple(sorted(b["p"].items())), b["seite"], asset)
+            schluessel = (b["klasse"], tuple(sorted(b["p"].items())), b["seite"], asset, b.get("kerze", "4h"))
             if schluessel not in signale:
                 signale[schluessel] = sk.signal(lambda: KLASSEN[b["klasse"]](**b["p"]), kz, 365 * 24,
                                                 short=b["seite"] == "short")[0]
@@ -239,8 +259,8 @@ def stundenlauf_bot(b, kerzen, signale, fb, gemeinsam_gesperrt=(), zeugnis=None,
                     schliessen(b, asset, kz["c"][-1], "Signal weg", kz["t"][-1], fb)
             elif (drin and asset not in b["gesperrt"] and f"{asset}|{b['seite']}" not in gemeinsam_gesperrt
                   and b["seite"] not in nachrichten_sperre
-                  and historie.erlaubt(zeugnis, historie.schluessel(b["klasse"], b["p"], b["seite"], ausstieg(b)),
-                                       historie.phase(kz["c"], len(kz["c"]) - 1))):
+                  and not (alt_long_sperre and b["seite"] == "long" and asset != "BTCUSDT")
+                  and historie.erlaubt(zeugnis, zkey(b), phase_von(b, kz))):
                 einsteigen(b, asset, kz, wert(b))
         except Exception as x:
             b["fehler"].append(f"{asset}: {x}")
@@ -270,19 +290,39 @@ def nachfolger(a, toter, gen):
     if verluste and fehl * 2 >= len(verluste):
         stop_atr = min(4.0, toter["stop_atr"] + 0.5)
         lehren.append(f"{fehl} von {len(verluste)} Verlusten waren Fehlausbrueche -> Stop {stop_atr} ATR")
-    # Feld vielfaeltig halten: Strategie des Besten, aber eine Parameter-/Ausstiegs-Kombination, die noch kein
-    # lebender Bot spielt (sonst wuerden am Ende alle dasselbe handeln und das Studium der Strategien endet).
-    belegt = {(b["klasse"], tuple(sorted(b["p"].items())), b["seite"], ausstieg(b)) for b in lebend}
-    wahl_p, wahl_a = bester["p"], ausstieg(bester)
-    for p in KLASSEN[bester["klasse"]].GITTER:
-        frei = [n for n, _ in AUSSTIEGE if (bester["klasse"], tuple(sorted(p.items())), toter["seite"], n) not in belegt]
-        if frei:
-            wahl_p, wahl_a = p, (wahl_a if wahl_a in frei else frei[0])
+    # Evolution: Der Nachfolger uebernimmt die Strategie des Besten, veraendert ihre Werte leicht (Mutation) und
+    # kombiniert sie mit dem Ausstieg des Zweitbesten (Kreuzung). So entstehen neue Strategien, die es noch nicht gab.
+    rng = random.Random(gen * 7919 + len(toter.get("ahnen", [])))
+    sortiert = sorted(seite, key=lambda b: -b["wert"])
+    zweiter = sortiert[1] if len(sortiert) > 1 else bester
+    belegt = {(b["klasse"], tuple(sorted(b["p"].items())), b["seite"], ausstieg(b), b.get("kerze", "4h")) for b in lebend}
+    wahl_p, wahl_a = dict(bester["p"]), ausstieg(zweiter if rng.random() < 0.5 else bester)
+    for _ in range(8):
+        kandidat = mutieren(bester["klasse"], bester["p"], rng)
+        if (bester["klasse"], tuple(sorted(kandidat.items())), toter["seite"], wahl_a, bester.get("kerze", "4h")) not in belegt:
+            wahl_p = kandidat
             break
-    if bester is not toter:
-        lehren.append(f"Strategie vom besten {toter['seite']}-Bot uebernommen: {bester['klasse']} ({wahl_a})")
-    return neuer_bot(bester["klasse"], wahl_p, toter["seite"], hebel, bester["risiko"], stop_atr, ausstieg_extra(wahl_a),
+    aenderung = ", ".join(f"{k} {bester['p'][k]}->{v}" for k, v in wahl_p.items() if bester["p"].get(k) != v) or "gleich"
+    lehren.append(f"Evolution: {bester['klasse']} von {bester.get('spitzname', '?')} ({aenderung}), "
+                  f"Ausstieg {wahl_a}" + (f" von {zweiter.get('spitzname', '?')}" if zweiter is not bester else ""))
+    extra = {**ausstieg_extra(wahl_a), "kerze": bester.get("kerze", "4h")}
+    return neuer_bot(bester["klasse"], wahl_p, toter["seite"], hebel, bester["risiko"], stop_atr, extra,
                      gen, toter["start"], toter["ahnen"] + [name_von(toter)], lehren[-6:])
+
+GRENZEN = {"stop": (0.03, 0.30), "l": (20, 400), "n": (5, 200), "m": (0.5, 100), "rsi": (5, 45), "k": (0.8, 4.0),
+           "f": (1.2, 6.0), "eff": (0.05, 0.8), "w": (3, 50)}
+
+def mutieren(klasse, p, rng):
+    """Jeden Wert um bis zu +-30 % veraendern, in sinnvollen Grenzen; ganze Zahlen bleiben ganz."""
+    neu = {}
+    for k, v in p.items():
+        lo, hi = GRENZEN.get(k, (v * 0.5, v * 2))
+        x = v * rng.uniform(0.7, 1.3)
+        if klasse == "VolaAusbruch" and k == "m":
+            lo, hi = 0.5, 3.0
+        x = min(hi, max(lo, x))
+        neu[k] = int(round(x)) if isinstance(v, int) else round(x, 3)
+    return neu
 
 def todesprotokoll(b, zeit, fb):
     verluste, liq, fehl = todesursache(b)
@@ -292,11 +332,32 @@ def todesprotokoll(b, zeit, fb):
             "verlusttrades": len(verluste), "fehler": kat}
 
 def feld_mit_geschichte(zeugnis, start=1000.0):
-    """Start-Feld; Regeln, die 2021-26 in ALLEN Marktphasen verloren haben, werden durch die besten noch nicht
-    vertretenen Kombinationen derselben Richtung ersetzt (sonst saessen diese Bots nur herum)."""
+    """Start-Feld; Regeln, die in der Geschichte in ALLEN Marktphasen verloren haben, werden durch die besten noch
+    nicht vertretenen Kombinationen derselben Richtung und Kerzenlaenge ersetzt (sonst saessen diese Bots nur herum)."""
     bots = [neuer_bot(*x, gen=1, start=start) for x in START_BOTS]
     if not zeugnis:
         return bots
+    tot_ueberall = lambda s: not any(historie.erlaubt(zeugnis, s, ph) for ph in ("auf", "ab", "seit"))
+    belegt = {zkey(b) for b in bots}
+    for i, b in enumerate(bots):
+        if not tot_ueberall(zkey(b)):
+            continue
+        vor = "1d|" if b.get("kerze") == "1d" else ""
+        kand = []
+        for k in sb.ALLE:
+            for p in k.GITTER:
+                for name, extra in AUSSTIEGE:
+                    s = vor + historie.schluessel(k.__name__, p, b["seite"], name)
+                    e = zeugnis.get("kombis", {}).get(s)
+                    if e and s not in belegt and not tot_ueberall(s):
+                        kand.append((sum(x["summe_r"] for x in e.values()), k.__name__, p, extra, s))
+        if kand:
+            _, klasse, p, extra, s = max(kand, key=lambda x: x[0])
+            neu = neuer_bot(klasse, p, b["seite"], b["hebel"], b["risiko"], b["stop_atr"], {**extra, "kerze": b.get("kerze", "4h")},
+                            gen=1, start=start, lehren=[f"Geschichte: ersetzt {zkey(b)} (in allen Phasen im Minus)"])
+            belegt.add(s)
+            bots[i] = neu
+    return bots
     sk_ = lambda b: historie.schluessel(b["klasse"], b["p"], b["seite"], ausstieg(b))
     tot_ueberall = lambda s: not any(historie.erlaubt(zeugnis, s, ph) for ph in ("auf", "ab", "seit"))
     belegt = {sk_(b) for b in bots}
@@ -319,7 +380,27 @@ def feld_mit_geschichte(zeugnis, start=1000.0):
             bots[i] = neu
     return bots
 
+# ---------- Marktwissen (kostenlos): Fear & Greed, Funding, Bitcoin als Leitwert ----------
+MARKT_JETZT = {}          # wird je Lauf gesetzt und bei jedem Einstieg mitgeschrieben (spaetere Auswertung)
+ANGST_GRENZE = 25
+
+def markt_sperren(markt, kerzen):
+    """Geschichte 2018/21-26 (4-Std.): neue Longs bei Extremer Angst (Fear & Greed < 25, Vortag) verloren -> Profit
+    Factor 1,116 -> 1,145 ohne sie; Altcoin-Longs bei fallendem Bitcoin: 1,116 -> 1,132. Beide Filter pausieren nur
+    Einstiege. Rueckgabe (gesperrte Richtungen, Altcoin-Long-Sperre, Begruendungen)."""
+    sperre, gruende = set(), []
+    fng = (markt or {}).get("fng")
+    if fng is not None and fng < ANGST_GRENZE:
+        sperre.add("long")
+        gruende.append(f"Fear & Greed {fng} (extreme Angst): keine neuen Longs")
+    btc = kerzen.get("BTCUSDT")
+    btc_ab = bool(btc) and historie.phase(btc["c"], len(btc["c"]) - 1) == "ab"
+    if btc_ab:
+        gruende.append("Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs")
+    return sperre, btc_ab, gruende
+
 # ---------- Team-Bot: arbeitet mit den Tipps aller Bots und lernt, wessen Tipps etwas taugen ----------
+TEAM_MAX_JE_RICHTUNG = 4          # Klumpenrisiko: hoechstens 4 Positionen je Richtung (Coins laufen oft gleich)
 TEAM_KANDIDATEN, TEAM_SCHWELLE, TEAM_UEBERGEWICHT = 15, 3.0, 1.5
 
 def team_bot(gen=1, start=1000.0, ahnen=None, seit=None):
@@ -333,7 +414,7 @@ def tipp_gewicht(a, name):
     g, s_ = (a.get("tipp_bilanz") or {}).get(name, [0, 0])
     return 2 * (g + 1) / (g + s_ + 2)
 
-def team_stimmen(a, kerzen, signale, zeugnis, nachrichten_sperre, gesperrt):
+def team_stimmen(a, kerzen, signale, zeugnis, nachrichten_sperre, gesperrt, alt_long_sperre=False, kerzen_1d=None):
     """Die 15 Bots mit der besten Mischung aus eigenem Ergebnis und Tipp-Bilanz geben je Coin ihre Richtung als Tipp
     (nur erlaubte Signale). Stimmen zaehlen nach Tipp-Gewicht. Einstieg ab Summe 3,0 und 1,5x mehr als die Gegenseite.
     Rueckgabe {coin: (richtung, summe, [namen])}."""
@@ -343,16 +424,19 @@ def team_stimmen(a, kerzen, signale, zeugnis, nachrichten_sperre, gesperrt):
     for asset, kz in kerzen.items():
         if not kz or len(kz["c"]) < 260:
             continue
-        ph = historie.phase(kz["c"], len(kz["c"]) - 1)
         st_ = {"long": [], "short": []}
         for b in kandidaten:
-            sig = signale.get((b["klasse"], tuple(sorted(b["p"].items())), b["seite"], asset))
-            if sig and historie.erlaubt(zeugnis, historie.schluessel(b["klasse"], b["p"], b["seite"], ausstieg(b)), ph):
+            kz_b = (kerzen_1d or {}).get(asset) if b.get("kerze") == "1d" else kz
+            if not kz_b:
+                continue
+            sig = signale.get((b["klasse"], tuple(sorted(b["p"].items())), b["seite"], asset, b.get("kerze", "4h")))
+            if sig and historie.erlaubt(zeugnis, zkey(b), phase_von(b, kz_b)):
                 st_[b["seite"]].append(b.get("spitzname", "?"))
         summe = {k: sum(tipp_gewicht(a, n) for n in v) for k, v in st_.items()}
         for seite, gegen in (("long", "short"), ("short", "long")):
             if summe[seite] >= TEAM_SCHWELLE and summe[seite] >= TEAM_UEBERGEWICHT * summe[gegen] \
-                    and seite not in nachrichten_sperre and f"{asset}|{seite}" not in gesperrt:
+                    and seite not in nachrichten_sperre and f"{asset}|{seite}" not in gesperrt \
+                    and not (alt_long_sperre and seite == "long" and asset != "BTCUSDT"):
                 ergebnis[asset] = (seite, round(summe[seite], 1), st_[seite])
     return ergebnis
 
@@ -363,6 +447,8 @@ def team_lauf(t, kerzen, stimmen, fb, a=None):
         if asset in t["pos"] or not t["trades"]:
             return
         gut = t["trades"][-1]["ergebnis"] > 0
+        for n in list(bilanz):                       # neuere Erfahrungen zaehlen mehr: alte Tipps verblassen (x0,97)
+            bilanz[n] = [round(bilanz[n][0] * 0.97, 3), round(bilanz[n][1] * 0.97, 3)]
         for n in tippgeber:
             g, s_ = bilanz.get(n, [0, 0])
             bilanz[n] = [g + gut, s_ + (not gut)]
@@ -381,8 +467,10 @@ def team_lauf(t, kerzen, stimmen, fb, a=None):
             abrechnen(asset, tippgeber)
         except Exception as x:
             t["fehler"].append(f"{asset}: {x}")
-    for asset, (seite, n, namen) in stimmen.items():
+    for asset, (seite, n, namen) in sorted(stimmen.items(), key=lambda kv: -kv[1][1]):
         if asset in t["pos"] or asset in t["gesperrt"]:
+            continue
+        if sum(1 for p in t["pos"].values() if p["seite"] == seite) >= TEAM_MAX_JE_RICHTUNG:
             continue
         t["seite"] = seite
         einsteigen(t, asset, kerzen[asset], wert(t))
@@ -398,7 +486,8 @@ def team_lauf(t, kerzen, stimmen, fb, a=None):
 # ---------- Echtgeld-Reife des Team-Bots (nur Anzeige - Echtgeld bleibt gesperrt, Freigabe nur durch Florian) ----------
 REIFE = [("tage", 90, "mind. 90 Tage Laufzeit"), ("trades", 100, "mind. 100 abgeschlossene Trades"),
          ("pf", 1.3, "Profit Factor mind. 1,3 (nach Kosten)"), ("rueckgang", -0.35, "groesster Rueckgang hoechstens -35 %"),
-         ("phasen", 2, "Gewinn in mind. 2 Marktphasen"), ("rang", 0.25, "im besten Viertel aller Bots")]
+         ("phasen", 2, "Gewinn in mind. 2 Marktphasen"), ("rang", 0.25, "im besten Viertel aller Bots"),
+         ("benchmark", 0.0, "besser als Bitcoin einfach halten (seit Start)")]
 
 def echtgeld_reife(a, jetzt):
     team = next((b for b in a["bots"] if b.get("team")), None)
@@ -414,8 +503,9 @@ def echtgeld_reife(a, jetzt):
     seit = dt.datetime.strptime(team.get("seit") or jetzt.strftime("%Y-%m-%d %H:00"), "%Y-%m-%d %H:00").replace(tzinfo=dt.timezone.utc)
     rang = sorted(a["bots"], key=lambda b: -b["wert"] / b["start"]).index(team) / max(1, len(a["bots"]) - 1)
     werte = {"tage": (jetzt - seit).days, "trades": team["anzahl_trades"], "pf": round(pf, 2),
-             "rueckgang": round(team["max_minus"], 3), "phasen": sum(1 for v in phasen.values() if v > 0), "rang": round(rang, 2)}
-    erfuellt = lambda k, ziel: werte[k] >= ziel if k not in ("rang",) else werte[k] <= ziel
+             "rueckgang": round(team["max_minus"], 3), "phasen": sum(1 for v in phasen.values() if v > 0), "rang": round(rang, 2),
+             "benchmark": round((team["wert"] / team["start"] - 1) - ((a.get("btc_jetzt") or 1) / (a.get("btc_start") or 1) - 1), 4)}
+    erfuellt = lambda k, ziel: (werte[k] > ziel if k == "benchmark" else werte[k] >= ziel) if k != "rang" else werte[k] <= ziel
     return [{"name": n, "wert": werte[k], "ziel": z, "ok": erfuellt(k, z)} for k, z, n in REIFE]
 
 # ---------- Bot-Chat: was die Bots einander sagen (nur aus echten Ereignissen) ----------
@@ -450,7 +540,7 @@ def nachrichten_sperre_von(lage):
 ZEUGNIS_DATEI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "historie_zeugnis.json")
 
 def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, friedhof_datei=None, zeugnis=False,
-                nachrichten=None):
+                nachrichten=None, markt=None, kerzen_1d=None):
     jetzt = jetzt or dt.datetime.now(dt.timezone.utc)
     stunde = jetzt.strftime("%Y-%m-%d %H:00")
     a = st.setdefault("dauer_arena", {"bots": [], "friedhof": [], "generation": 1, "coins": [], "coins_tag": None,
@@ -482,15 +572,35 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
             a["stunde"] = stunde
             return a
         a["letzte_kerze"] = neueste
+        kerzen_1d = {}
+        if any(b.get("kerze") == "1d" for b in a["bots"]):
+            for c in set(a["coins"]) | {x for b in a["bots"] if b.get("kerze") == "1d" for x in b["pos"]}:
+                try:
+                    kerzen_1d[c] = kerzen_laden(hole, c, ms, "1d")
+                except Exception:
+                    kerzen_1d[c] = None
+    if kerzen_1d is None:
+        kerzen_1d = kerzen                                      # Tests: dieselben Kerzen fuer alle
     if zeugnis is False:
         zeugnis = historie.laden(ZEUGNIS_DATEI)
     g = a.setdefault("gemeinschaft", {"letzte": {}, "gesperrt_bis": {}, "sperren_gesamt": 0})
     g["gesperrt_bis"] = {k: v for k, v in g["gesperrt_bis"].items() if v > stunde}
     signale = {}
-    sperre_n = nachrichten_sperre_von(nachrichten)
+    sperre_news = nachrichten_sperre_von(nachrichten)
+    sperre_m, alt_long_sperre, markt_gruende = markt_sperren(markt, kerzen)
+    sperre_n = set(sperre_news) | sperre_m
+    MARKT_JETZT.clear()
+    MARKT_JETZT.update({"fng": (markt or {}).get("fng"), "btc_faellt": alt_long_sperre,
+                        "funding_btc": (markt or {}).get("funding", {}).get("BTC")})
+    btc = kerzen.get("BTCUSDT")
+    if btc:
+        a["btc_jetzt"] = btc["c"][-1]
+        a.setdefault("btc_start", btc["c"][-1])
+    a["marktwissen"] = {"fng": (markt or {}).get("fng"), "fng_text": (markt or {}).get("fng_text"),
+                        "funding": (markt or {}).get("funding", {}), "gruende": markt_gruende}
     if nachrichten:
         a["markt"] = {"zeit": nachrichten.get("zeit"), "kauf_erlaubt": nachrichten.get("kauf_erlaubt"),
-                      "sperre": sorted(sperre_n), "gruende": nachrichten.get("gruende", [])[:3],
+                      "sperre": sorted(sperre_news), "gruende": nachrichten.get("gruende", [])[:3],
                       "meldungen": sorted(nachrichten.get("ereignisse", []), key=lambda e: e.get("veroeffentlicht", ""),
                                           reverse=True)[:6]}
     zeit_ = stunde
@@ -499,13 +609,16 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
         if top:
             chat(a, zeit_, "Nachrichten-Check", f"Neueste Meldung: \"{top[0].get('titel', '')[:120]}\" "
                  f"({'positiv' if top[0].get('richtung', 0) > 0 else 'negativ' if top[0].get('richtung', 0) < 0 else 'neutral'}, "
-                 f"{top[0].get('status', '?')}). " + (f"Neue {' und '.join(sorted(s.upper() for s in sperre_n))}-Einstiege pausiert."
-                                                     if sperre_n else "Keine Sperre - es wird normal gehandelt."), "news")
+                 f"{top[0].get('status', '?')}). " + (f"Wegen Nachrichten: neue {' und '.join(sorted(s.upper() for s in sperre_news))}-Einstiege pausiert."
+                                                     if sperre_news else "Die Nachrichten geben keinen Grund zur Sperre."), "news")
+    if markt_gruende and a["laeufe"] % 3 == 0:
+        chat(a, zeit_, "Markt-Check", "; ".join(markt_gruende) + ". Shorts und bestehende Positionen laufen weiter.", "news")
     neue_trades = []
     normale = [b for b in a["bots"] if not b.get("team")]
     for b in normale:
         vorher = b["anzahl_trades"]
-        stundenlauf_bot(b, kerzen, signale, fb, set(g["gesperrt_bis"]), zeugnis, sperre_n)
+        stundenlauf_bot(b, kerzen_1d if b.get("kerze") == "1d" else kerzen, signale, fb, set(g["gesperrt_bis"]),
+                        zeugnis, sperre_n, alt_long_sperre)
         neu_t = b["trades"][len(b["trades"]) - min(b["anzahl_trades"] - vorher, len(b["trades"])):]
         neue_trades += [(b, t) for t in neu_t]
     def gemeinsam_buchen(trades):
@@ -520,7 +633,7 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
                 chat(a, zeit_, "Alle", f"Achtung: {schl.replace('USDT|', ' ').upper()} ist 24 Stunden fuer alle gesperrt - "
                      f"{GEMEINSAM_VERLUSTE} unserer letzten {GEMEINSAM_N} Trades dort waren Verluste.", "sperre")
     gemeinsam_buchen(neue_trades)
-    stimmen = team_stimmen(a, kerzen, signale, zeugnis, sperre_n, set(g["gesperrt_bis"]))
+    stimmen = team_stimmen(a, kerzen, signale, zeugnis, sperre_n, set(g["gesperrt_bis"]), alt_long_sperre, kerzen_1d)
     for b in [b for b in a["bots"] if b.get("team")]:
         vorher = b["anzahl_trades"]
         team_lauf(b, kerzen, stimmen, fb, a)

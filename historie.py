@@ -21,10 +21,12 @@ KERZE_STD = 4                                   # 4-Stunden-Kerzen wie in der Da
 PHASE_STD, PHASE_GRENZE, MIN_TRADES = 480 // KERZE_STD, 0.08, 30
 KOSTEN, FINANZ_STUNDE = 0.001, 0.0000125 * KERZE_STD   # Finanzierung je Kerze
 
-def phase(c, i):
-    if i < PHASE_STD:
+def phase(c, i, n=None):
+    """Marktphase ueber die letzten 20 Tage (n Kerzen; Standard 120 x 4 Std., bei Tageskerzen 20)."""
+    n = n or PHASE_STD
+    if i < n:
         return None
-    r = c[i] / c[i - PHASE_STD] - 1
+    r = c[i] / c[i - n] - 1
     return "auf" if r > PHASE_GRENZE else ("ab" if r < -PHASE_GRENZE else "seit")
 
 def schluessel(klasse, p, seite, ausstieg):
@@ -37,8 +39,10 @@ def signale(klasse, p, kz, short):
     s.vorbereiten(d)
     return [s.signal(i)[0] > 0 for i in range(len(d))]
 
-def simulieren(kz, drin, seite, hebel, stop_atr, tp_r, nachziehen, sichern=None):
-    """Gibt Liste (phase, R-Ergebnis) je Trade zurueck."""
+def simulieren(kz, drin, seite, hebel, stop_atr, tp_r, nachziehen, sichern=None, kerze_std=None):
+    """Gibt Liste (phase, R-Ergebnis) je Trade zurueck. kerze_std: Stunden je Kerze (4 oder 24)."""
+    kerze_std = kerze_std or KERZE_STD
+    n_phase, finanz = 480 // kerze_std, 0.0000125 * kerze_std
     c, o, h, l = kz["c"], kz["o"], kz["h"], kz["l"]
     atr = ind.atr(h, l, c)
     lang = seite == "long"
@@ -71,7 +75,7 @@ def simulieren(kz, drin, seite, hebel, stop_atr, tp_r, nachziehen, sichern=None)
             if ende:
                 preis, grund = ende
                 bewegung = (preis / pos["c0"] - 1) if lang else (1 - preis / pos["c0"])
-                kosten = 2 * KOSTEN + pos["std"] * FINANZ_STUNDE
+                kosten = 2 * KOSTEN + pos["std"] * finanz
                 if bewegung <= -0.9 / hebel:                     # Kurs-Luecke ueber die Liquidation
                     bewegung = -1.0 / hebel
                 trades.append((pos["phase"], (bewegung - kosten) / pos["r"]))
@@ -80,9 +84,10 @@ def simulieren(kz, drin, seite, hebel, stop_atr, tp_r, nachziehen, sichern=None)
                 continue
         if not drin[i]:
             gesperrt = False
-        elif pos is None and not gesperrt and atr[i] and phase(c, i):
+        elif pos is None and not gesperrt and atr[i] and phase(c, i, n_phase):
             r = min(stop_atr * atr[i] / c[i], 0.6 * 0.9 / hebel)
-            pos = {"c0": c[i], "r": r, "stop": c[i] * (1 - r) if lang else c[i] * (1 + r), "std": 0, "phase": phase(c, i)}
+            pos = {"c0": c[i], "r": r, "stop": c[i] * (1 - r) if lang else c[i] * (1 + r), "std": 0,
+                   "phase": phase(c, i, n_phase)}
     return trades
 
 def auswerten(trades):
