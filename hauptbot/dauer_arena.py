@@ -64,7 +64,7 @@ def _start_bots():
     return bots
 
 START_BOTS = _start_bots()
-FELD_VERSION = 5
+FELD_VERSION = 6
 
 def neuer_bot(klasse, p, seite, hebel, risiko, stop_atr, extra=None, gen=1, start=1000.0, ahnen=None, lehren=None):
     return {"klasse": klasse, "p": dict(p), "seite": seite, "hebel": hebel, "risiko": risiko, "stop_atr": stop_atr,
