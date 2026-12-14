@@ -24,7 +24,8 @@ def main():
     uebersicht.erstellen(st, ORDNER, datei="index.html")
     fehler = sorted({x for b in a["bots"] for x in b.get("fehler", [])})
     print(f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC: Lauf {a['laeufe']}, "
-          f"{sum(len(b['pos']) for b in a['bots'])} offene Positionen, Fehler: {fehler[:3] or 'keine'}")
+          f"{sum(len(b['pos']) for b in a['bots'])} offene Positionen, {len(a.get('coins', []))} Coins, "
+          f"letzte Kerze {a.get('letzte_kerze')}, Fehler: {fehler[:3] or 'keine'}")
 
 if __name__ == "__main__":
     main()
