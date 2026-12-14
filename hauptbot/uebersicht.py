@@ -165,6 +165,25 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
                   f"<span class='plus'>&#10003; {b.get('richtig', 0)} richtig</span> &middot; "
                   f"<span class='minus'>&#10007; {b.get('falsch', 0)} falsch</span> notiert</div></div>")
 
+    # Echtgeld-Reife des Team-Bots
+    def _wert(r):
+        v = r["wert"]
+        if r["name"].startswith("groesster"):
+            return _pz(v)
+        if r["name"].startswith("im besten"):
+            return f"Platz im oberen {round(v * 100)} %"
+        return e(str(v).replace(".", ","))
+    try:
+        reife = d.echtgeld_reife(a, dt.datetime.now(dt.timezone.utc)) if a.get("bots") else []
+    except Exception:
+        reife = a.get("reife") or []
+    reife_html = ("<div class='reife'>" + "".join(
+        f"<div class='{'plus' if r['ok'] else 'leise'}'>{'&#10003;' if r['ok'] else '&#9675;'} {e(r['name'])} "
+        f"<span class='leise'>(jetzt: {_wert(r)})</span></div>" for r in reife) +
+        f"<p><b>{sum(r['ok'] for r in reife)} von {len(reife)} erfuellt.</b> <span class='leise'>Erst wenn alle erfuellt sind: "
+        f"Probe im Binance-Testnetz, danach entscheidest nur du ueber eine kleine Echtgeld-Freigabe. "
+        f"Bis dahin bleibt Echtgeld gesperrt.</span></p></div>") if reife else "<p class='leise'>Noch kein Team-Bot-Lauf.</p>"
+
     # Bot-Chat
     farben = {"gewinn": "plus", "fehler": "minus", "tod": "minus", "sperre": "minus", "ziel": "plus"}
     chat_html = "".join(
@@ -235,7 +254,8 @@ h1{{font-size:22px;margin:0}}h2{{font-size:16px;margin:24px 0 8px;color:#9ecbff}
 .zeile{{display:flex;justify-content:space-between;gap:10px;background:#161b22;border:1px solid #21262d;border-radius:10px;padding:9px 11px;margin-bottom:6px}}
 .r{{text-align:right;white-space:nowrap}}.plus{{color:#3ddc84;font-weight:600}}.minus{{color:#ff6b6b;font-weight:600}}
 .tab{{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}}.tab th,.tab td{{padding:6px 5px;border-bottom:1px solid #21262d;text-align:left}}
-.tab th{{color:#8b949e;font-weight:600}}.scroll{{overflow-x:auto}}.liste{{margin:0 0 8px 18px;padding:0;font-size:13px;line-height:1.6}}.msg{{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:8px 11px;margin-bottom:6px;font-size:13.5px}}
+.tab th{{color:#8b949e;font-weight:600}}.scroll{{overflow-x:auto}}.liste{{margin:0 0 8px 18px;padding:0;font-size:13px;line-height:1.6}}.reife{{background:#161b22;border:1px solid #1f6feb;border-radius:12px;padding:12px;font-size:14px;line-height:1.7}}
+.msg{{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:8px 11px;margin-bottom:6px;font-size:13.5px}}
 .msg.team{{border-color:#1f6feb}}.msg.news{{border-color:#8b949e}}.msg.tod{{border-color:#ff6b6b}}.feed{{max-height:460px;overflow-y:auto}}.tot{{background:#161b22;border-left:3px solid #ff6b6b;border-radius:8px;padding:10px;margin-bottom:8px;font-size:13px;line-height:1.5}}
 .kurve{{width:100%;height:auto;background:#161b22;border-radius:12px}}.null{{stroke:#8b949e;stroke-dasharray:4 4}}
 details{{background:#161b22;border-radius:10px;padding:10px;margin-top:8px}}summary{{cursor:pointer;color:#9ecbff}}
@@ -246,6 +266,7 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 <div class="leise">Dauer-Arena &middot; {len(a.get('coins', []))} Krypto-Coins &middot; 4-Std.-Kerzen &middot; long + short mit Hebel &middot; NUR SPIELGELD &middot; Stand {jetzt}</div>
 <div class="live" id="live"><span class="punkt"></span>Live-Kurse werden geladen ...</div>
 <div class="karten">{karten}</div>
+<h2>Team-Bot: Weg zum Echtgeld</h2>{reife_html}
 <h2>Was die Bots sich sagen</h2><div class="feed">{chat_html}</div>
 <h2>Marktlage aus dem Internet</h2>{markt_html}
 <h2>Die Bots <span class="leise">({aktiv} von {len(bots)} gerade im Markt, {len(offen)} Positionen)</span></h2><div class="bots">{''.join(bk[:12])}</div>

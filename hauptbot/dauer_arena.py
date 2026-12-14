@@ -145,7 +145,7 @@ def schliessen(b, asset, preis, grund, zeit, fb):
     b["geld"] += rueck
     ergebnis = rueck / p["einsatz"] - 1                           # bezogen auf den Einsatz (mit Hebel)
     t = {"tag": zeit, "einstieg": p["einstieg"], "ausstieg": preis, "ergebnis": ergebnis, "short": p["seite"] == "short",
-         "grund": grund, "tage": p["stunden"] // KERZE_STD, "anstieg_vorher": p["anstieg_vorher"], "hebel": p["hebel"],
+         "grund": grund, "tage": p["stunden"] // KERZE_STD, "anstieg_vorher": p["anstieg_vorher"], "hebel": p["hebel"], "phase": p.get("phase"),
          "gewinn": round(rueck - p["einsatz"], 2)}
     b["trades"] = (b["trades"] + [{"asset": asset, **t}])[-200:]
     b["anzahl_trades"] += 1
@@ -215,7 +215,8 @@ def einsteigen(b, asset, kz, w):
                        "liq": einstieg * (1 - liq_abstand) if long else einstieg * (1 + liq_abstand),
                        "risiko_betrag": einsatz * b["hebel"] * (abstand + 2 * KOSTEN),
                        "seit": kz["t"][-1], "letzter": c, "stunden": 0, "r": abstand, "c0": c,
-                       "anstieg_vorher": (c / ref - 1) if long else (ref / c - 1)}
+                       "anstieg_vorher": (c / ref - 1) if long else (ref / c - 1),
+                       "phase": historie.phase(kz["c"], len(kz["c"]) - 1)}
 
 def stundenlauf_bot(b, kerzen, signale, fb, gemeinsam_gesperrt=(), zeugnis=None, nachrichten_sperre=()):
     b["fehler"] = []
@@ -256,7 +257,7 @@ def todesursache(b):
 
 def nachfolger(a, toter, gen):
     if toter.get("team"):
-        return team_bot(gen, toter["start"], toter["ahnen"] + [name_von(toter)])
+        return team_bot(gen, toter["start"], toter["ahnen"] + [name_von(toter)], seit=toter.get("seit"))
     lebend = [b for b in a["bots"] if b is not toter and not b.get("team")]
     seite = [b for b in lebend if b["seite"] == toter["seite"]] or [toter]
     bester = max(seite, key=lambda b: b["wert"])
@@ -318,40 +319,58 @@ def feld_mit_geschichte(zeugnis, start=1000.0):
             bots[i] = neu
     return bots
 
-# ---------- Team-Bot: arbeitet mit den Tipps der Besten ----------
-TEAM_TOP, TEAM_STIMMEN = 10, 3
+# ---------- Team-Bot: arbeitet mit den Tipps aller Bots und lernt, wessen Tipps etwas taugen ----------
+TEAM_KANDIDATEN, TEAM_SCHWELLE, TEAM_UEBERGEWICHT = 15, 3.0, 1.5
 
-def team_bot(gen=1, start=1000.0, ahnen=None):
+def team_bot(gen=1, start=1000.0, ahnen=None, seit=None):
     b = neuer_bot("Team", {}, "long", 3, 5, 2.5, {"sichern": [4, 2]}, gen=gen, start=start, ahnen=ahnen)
-    b.update({"team": True, "spitzname": "Team" if gen == 1 else f"Team {gen}"})
+    b.update({"team": True, "spitzname": "Team" if gen == 1 else f"Team {gen}", "seit": seit})
     return b
 
+def tipp_gewicht(a, name):
+    """Wie gut waren die Tipps dieses Bots fuer das Team? Start 1,0; jeder gute Tipp hebt, jeder schlechte senkt
+    (geglaettet: 2 x (gut+1)/(gut+schlecht+2), also zwischen 0 und 2)."""
+    g, s_ = (a.get("tipp_bilanz") or {}).get(name, [0, 0])
+    return 2 * (g + 1) / (g + s_ + 2)
+
 def team_stimmen(a, kerzen, signale, zeugnis, nachrichten_sperre, gesperrt):
-    """Die 10 besten Bots (nach Ergebnis) stimmen je Coin ab: Wer gerade ein erlaubtes Signal hat, gibt seine
-    Richtung als Tipp. Rueckgabe {coin: (richtung, stimmen, [namen])} fuer Mehrheiten ab TEAM_STIMMEN."""
-    beste = sorted((b for b in a["bots"] if not b.get("team")), key=lambda b: -b["wert"] / b["start"])[:TEAM_TOP]
+    """Die 15 Bots mit der besten Mischung aus eigenem Ergebnis und Tipp-Bilanz geben je Coin ihre Richtung als Tipp
+    (nur erlaubte Signale). Stimmen zaehlen nach Tipp-Gewicht. Einstieg ab Summe 3,0 und 1,5x mehr als die Gegenseite.
+    Rueckgabe {coin: (richtung, summe, [namen])}."""
+    alle = [b for b in a["bots"] if not b.get("team")]
+    kandidaten = sorted(alle, key=lambda b: -(b["wert"] / b["start"]) * tipp_gewicht(a, b.get("spitzname")))[:TEAM_KANDIDATEN]
     ergebnis = {}
     for asset, kz in kerzen.items():
         if not kz or len(kz["c"]) < 260:
             continue
         ph = historie.phase(kz["c"], len(kz["c"]) - 1)
         st_ = {"long": [], "short": []}
-        for b in beste:
+        for b in kandidaten:
             sig = signale.get((b["klasse"], tuple(sorted(b["p"].items())), b["seite"], asset))
             if sig and historie.erlaubt(zeugnis, historie.schluessel(b["klasse"], b["p"], b["seite"], ausstieg(b)), ph):
                 st_[b["seite"]].append(b.get("spitzname", "?"))
+        summe = {k: sum(tipp_gewicht(a, n) for n in v) for k, v in st_.items()}
         for seite, gegen in (("long", "short"), ("short", "long")):
-            if len(st_[seite]) >= TEAM_STIMMEN and len(st_[seite]) > len(st_[gegen]) \
+            if summe[seite] >= TEAM_SCHWELLE and summe[seite] >= TEAM_UEBERGEWICHT * summe[gegen] \
                     and seite not in nachrichten_sperre and f"{asset}|{seite}" not in gesperrt:
-                ergebnis[asset] = (seite, len(st_[seite]), st_[seite])
+                ergebnis[asset] = (seite, round(summe[seite], 1), st_[seite])
     return ergebnis
 
-def team_lauf(t, kerzen, stimmen, fb):
+def team_lauf(t, kerzen, stimmen, fb, a=None):
     t["fehler"] = []
+    bilanz = (a.setdefault("tipp_bilanz", {}) if a is not None else {})
+    def abrechnen(asset, tippgeber):
+        if asset in t["pos"] or not t["trades"]:
+            return
+        gut = t["trades"][-1]["ergebnis"] > 0
+        for n in tippgeber:
+            g, s_ = bilanz.get(n, [0, 0])
+            bilanz[n] = [g + gut, s_ + (not gut)]
     for asset in list(t["pos"]):
         kz = kerzen.get(asset)
         if not kz:
             continue
+        tippgeber = t["pos"][asset].get("tippgeber", [])
         try:
             stunden_pruefen(t, asset, kz, fb)
             if asset in t["pos"]:
@@ -359,19 +378,45 @@ def team_lauf(t, kerzen, stimmen, fb):
                 st_ = stimmen.get(asset)
                 if not st_ or st_[0] != t["pos"][asset]["seite"]:       # Team ist sich nicht mehr einig -> raus
                     schliessen(t, asset, kz["c"][-1], "Team uneinig", kz["t"][-1], fb)
+            abrechnen(asset, tippgeber)
         except Exception as x:
             t["fehler"].append(f"{asset}: {x}")
-    for asset, (seite, n, _) in stimmen.items():
+    for asset, (seite, n, namen) in stimmen.items():
         if asset in t["pos"] or asset in t["gesperrt"]:
             continue
         t["seite"] = seite
         einsteigen(t, asset, kerzen[asset], wert(t))
+        if asset in t["pos"]:
+            t["pos"][asset]["tippgeber"] = list(namen)
     for asset in list(t["gesperrt"]):
         if asset not in stimmen:
             t["gesperrt"].remove(asset)
     t["wert"] = wert(t)
     t["hoch"] = max(t["hoch"], t["wert"])
     t["max_minus"] = min(t["max_minus"], t["wert"] / t["hoch"] - 1)
+
+# ---------- Echtgeld-Reife des Team-Bots (nur Anzeige - Echtgeld bleibt gesperrt, Freigabe nur durch Florian) ----------
+REIFE = [("tage", 90, "mind. 90 Tage Laufzeit"), ("trades", 100, "mind. 100 abgeschlossene Trades"),
+         ("pf", 1.3, "Profit Factor mind. 1,3 (nach Kosten)"), ("rueckgang", -0.35, "groesster Rueckgang hoechstens -35 %"),
+         ("phasen", 2, "Gewinn in mind. 2 Marktphasen"), ("rang", 0.25, "im besten Viertel aller Bots")]
+
+def echtgeld_reife(a, jetzt):
+    team = next((b for b in a["bots"] if b.get("team")), None)
+    if not team:
+        return []
+    tr = team["trades"]
+    gew, verl = sum(t["gewinn"] for t in tr if t.get("gewinn", 0) > 0), -sum(t["gewinn"] for t in tr if t.get("gewinn", 0) < 0)
+    pf = gew / verl if verl else (9.9 if gew else 0.0)
+    phasen = {}
+    for t in tr:
+        if t.get("phase"):
+            phasen[t["phase"]] = phasen.get(t["phase"], 0) + t.get("gewinn", 0)
+    seit = dt.datetime.strptime(team.get("seit") or jetzt.strftime("%Y-%m-%d %H:00"), "%Y-%m-%d %H:00").replace(tzinfo=dt.timezone.utc)
+    rang = sorted(a["bots"], key=lambda b: -b["wert"] / b["start"]).index(team) / max(1, len(a["bots"]) - 1)
+    werte = {"tage": (jetzt - seit).days, "trades": team["anzahl_trades"], "pf": round(pf, 2),
+             "rueckgang": round(team["max_minus"], 3), "phasen": sum(1 for v in phasen.values() if v > 0), "rang": round(rang, 2)}
+    erfuellt = lambda k, ziel: werte[k] >= ziel if k not in ("rang",) else werte[k] <= ziel
+    return [{"name": n, "wert": werte[k], "ziel": z, "ok": erfuellt(k, z)} for k, z, n in REIFE]
 
 # ---------- Bot-Chat: was die Bots einander sagen (nur aus echten Ereignissen) ----------
 def chat(a, zeit, von, text_, art="info"):
@@ -415,7 +460,7 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
                   "gemeinschaft": {"letzte": {}, "gesperrt_bis": {}, "sperren_gesamt": 0}, "feld": FELD_VERSION})
     if not a["bots"]:
         a["bots"] = feld_mit_geschichte(historie.laden(ZEUGNIS_DATEI) if zeugnis is False else zeugnis, start_kapital)
-        a["bots"].append(team_bot(1, start_kapital))
+        a["bots"].append(team_bot(1, start_kapital, seit=stunde))
     namen_vergeben(a)
     if a["stunde"] == stunde:
         return a
@@ -478,13 +523,13 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
     stimmen = team_stimmen(a, kerzen, signale, zeugnis, sperre_n, set(g["gesperrt_bis"]))
     for b in [b for b in a["bots"] if b.get("team")]:
         vorher = b["anzahl_trades"]
-        team_lauf(b, kerzen, stimmen, fb)
+        team_lauf(b, kerzen, stimmen, fb, a)
         neu_t = b["trades"][len(b["trades"]) - min(b["anzahl_trades"] - vorher, len(b["trades"])):]
         gemeinsam_buchen([(b, t) for t in neu_t])
         neue_trades += [(b, t) for t in neu_t]
     if stimmen:
         chat(a, zeit_, "Team", "Die Besten sind sich einig bei: " + ", ".join(
-            f"{c.replace('USDT', '')} {s.upper()} ({n} Stimmen: {', '.join(namen[:4])})"
+            f"{c.replace('USDT', '')} {s.upper()} (Gewicht {n}: {', '.join(namen[:4])})"
             for c, (s, n, namen) in sorted(stimmen.items(), key=lambda kv: -kv[1][1])[:5]) + ".", "team")
     gute = sorted([x for x in neue_trades if x[1]["ergebnis"] > 0], key=lambda x: -x[1]["ergebnis"])[:3]
     schlechte = sorted([x for x in neue_trades if x[1]["ergebnis"] <= 0], key=lambda x: x[1]["ergebnis"])[:3]
@@ -537,6 +582,12 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
                         f"{tp['trades']} Trades, {tp['liquidationen']} Liquidationen, {tp['fehlausbrueche']} Fehlausbrueche\n"
                         f"    Fehler: {'; '.join(tp['fehler']) or '-'}\n"
                         f"    Nachfolger: {tp['nachfolger']}\n    Lehren: {'; '.join(neu_['lehren']) or '-'}\n")
+    a["reife"] = echtgeld_reife(a, jetzt)
+    if a.get("tipp_bilanz"):
+        top = sorted(a["tipp_bilanz"].items(), key=lambda kv: -tipp_gewicht(a, kv[0]))[:3]
+        if any(g + s_ for _, (g, s_) in top) and a["laeufe"] % 6 == 0:
+            chat(a, stunde, "Team", "Auf diese Tipps hoere ich am meisten: " + ", ".join(
+                f"{n} ({g} gut / {s_} schlecht)" for n, (g, s_) in top) + ".", "team")
     a["stunde"] = stunde
     a["laeufe"] += 1
     return a
