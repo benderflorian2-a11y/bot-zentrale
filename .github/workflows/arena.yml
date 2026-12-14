@@ -1,7 +1,7 @@
 name: Dauer-Arena (stuendlich, nur Spielgeld)
 on:
   schedule:
-    - cron: "41 * * * *"
+    - cron: "*/20 * * * *"   # alle 20 Min. pruefen; gehandelt wird nur bei neuer 4-Std.-Kerze
   workflow_dispatch:
 permissions:
   contents: write
