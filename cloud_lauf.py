@@ -20,6 +20,17 @@ def hauptbot_text():
         return f"Hauptbot: noch kein Bericht ({x})"
 P = lambda n: os.path.join(ORDNER, n)
 
+def nachrichtenlage(max_alter_h=3):
+    """Neueste Nachrichtenlage, die der Hauptbot stuendlich aus dem Internet holt (RSS von Krypto-/Finanzseiten)."""
+    try:
+        with open(os.path.join(HAUPTBOT, "nachrichten_lage.jsonl"), encoding="utf-8") as f:
+            zeilen = [z for z in f.read().splitlines() if z.strip()]
+        lage = json.loads(zeilen[-1])
+        alter = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(lage["zeit"])
+        return lage if alter.total_seconds() < max_alter_h * 3600 else None
+    except Exception:
+        return None
+
 def main():
     st = {}
     if os.path.exists(P("zustand.json")):
@@ -27,7 +38,7 @@ def main():
             st = json.load(f)
     vorher = (st.get("dauer_arena") or {}).get("laeufe", 0)
     fb = fehlerbuch.Fehlerbuch(P("dauer_fehlerbuch.jsonl"))
-    a = dauer_arena.stundenlauf(st, md.hole, fb, friedhof_datei=P("dauer_friedhof.txt"))
+    a = dauer_arena.stundenlauf(st, md.hole, fb, friedhof_datei=P("dauer_friedhof.txt"), nachrichten=nachrichtenlage())
     fb.speichern()
     if a["laeufe"] > vorher:
         uebersicht.verlauf_anhaengen(P("dauer_verlauf.csv"), a, a["stunde"])

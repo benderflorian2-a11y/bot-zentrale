@@ -32,7 +32,8 @@ def main():
                 for name, extra in d.AUSSTIEGE:
                     tr = []
                     for c, kz in kerzen.items():
-                        tr += h.simulieren(kz, sig[c], seite, 3, 2.5, extra.get("tp_r"), bool(extra.get("nachziehen")))
+                        tr += h.simulieren(kz, sig[c], seite, 3, 2.5, extra.get("tp_r"), bool(extra.get("nachziehen")),
+                                           extra.get("sichern"))
                     kombis[h.schluessel(k.__name__, p, seite, name)] = h.auswerten(tr)
         print(k.__name__, "fertig", flush=True)
     z = {"stand": f"2021-01-01 bis {dt.date.today()}, {len(COINS)} Coins, {h.KERZE_STD}-Stunden-Kerzen",

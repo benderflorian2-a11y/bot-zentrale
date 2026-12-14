@@ -104,7 +104,7 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
     zeugnis = historie.laden(d.ZEUGNIS_DATEI)
     e = html.escape
     a = st.get("dauer_arena") or {"bots": [], "friedhof": [], "coins": [], "laeufe": 0}
-    bots = sorted(a["bots"], key=lambda b: -b["wert"])
+    bots = sorted(a["bots"], key=lambda b: (not b.get("team"), -b["wert"]))
     start = sum(b["start"] for b in bots) or 1
     gesamt = sum(b["wert"] for b in bots)
     alle_tr = [t for b in bots for t in b["trades"]]
@@ -117,10 +117,11 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
                       "pos": [{"coin": c, "seite": p["seite"], "hebel": p["hebel"], "einsatz": p["einsatz"],
                                "einstieg": p["einstieg"], "letzter": p["letzter"]} for c, p in b["pos"].items()]})
 
+    top = max(bots, key=lambda b: (b["wert"] / b["start"], not b.get("team"))) if bots else None
     karten = (f"<div class='karte'><div class='leise'>Alle Bots zusammen</div><div class='gross' id='gesamt'>{_zahl(gesamt)}</div>"
               f"<div id='gesamt_pz'>{_pz(gesamt / start - 1)}</div></div>"
-              f"<div class='karte'><div class='leise'>Bester Bot</div><div class='gross'>{e(bots[0].get('spitzname', '-')) if bots else '-'}</div>"
-              f"<div>{_zahl(bots[0]['wert']) if bots else ''} {_pz(bots[0]['wert'] / bots[0]['start'] - 1) if bots else ''}</div></div>"
+              f"<div class='karte'><div class='leise'>Bester Bot</div><div class='gross'>{e(top.get('spitzname', '-')) if top else '-'}</div>"
+              f"<div>{_zahl(top['wert']) if top else ''} {_pz(top['wert'] / top['start'] - 1) if top else ''}</div></div>"
               f"<div class='karte'><div class='leise'>Trades</div><div class='gross'>{sum(b['anzahl_trades'] for b in bots)}</div>"
               f"<div class='leise'>{f'{gew / len(alle_tr):.0%} Gewinner' if alle_tr else 'noch keine fertig'}</div></div>"
               f"<div class='karte'><div class='leise'>Gestorben</div><div class='gross'>{len(a['friedhof'])}</div>"
@@ -150,15 +151,36 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
                         f"{_pz(d.wert_pos(p, p['letzter']) / p['einsatz'] - 1)}</span></span>"
                         for j, (c, p) in enumerate(b["pos"].items())) or "<span class='leise'>wartet auf Signal</span>"
         param = ", ".join(f"{k}={v}" for k, v in b["p"].items())
+        if b.get("team"):
+            param = "folgt den Tipps der 10 Besten, ab 3 gleichen Stimmen"
         bk.append(f"<div class='bot'><div class='kopf'><span class='name'>{i + 1}. {e(b.get('spitzname', '?'))}</span>"
                   f"<span class='tag {b['seite']}'>{'LONG' if b['seite'] == 'long' else 'SHORT'} {b['hebel']}x</span></div>"
-                  f"<div class='leise'>{e(b['klasse'])} ({e(param)}) &middot; Ausstieg {e(d.ausstieg(b))} &middot; "
+                  f"<div class='leise'>{'Team-Bot' if b.get('team') else e(b['klasse'])} ({e(param)}) &middot; Ausstieg {e(d.ausstieg(b))} &middot; "
                   f"Risiko {b['risiko']} % &middot; Gen. {b['gen']}{erbe}</div>"
                   f"{_zeugnis_zeile(zeugnis, historie.schluessel(b['klasse'], b['p'], b['seite'], d.ausstieg(b)))}"
                   f"<div class='wert'><span id='w{i}'>{_zahl(b['wert'])}</span> <span id='wp{i}'>{_pz(b['wert'] / b['start'] - 1)}</span></div>"
                   f"<div class='balken'><div style='width:{ziel:.1%}'></div></div>"
                   f"<div class='chips'>{chips}</div><div class='leise'>"
-                  f"{len(b['pos'])} offen &middot; {b['anzahl_trades']} Trades &middot; {quote}</div></div>")
+                  f"{len(b['pos'])} offen &middot; {b['anzahl_trades']} Trades &middot; {quote}<br>"
+                  f"<span class='plus'>&#10003; {b.get('richtig', 0)} richtig</span> &middot; "
+                  f"<span class='minus'>&#10007; {b.get('falsch', 0)} falsch</span> notiert</div></div>")
+
+    # Bot-Chat
+    farben = {"gewinn": "plus", "fehler": "minus", "tod": "minus", "sperre": "minus", "ziel": "plus"}
+    chat_html = "".join(
+        f"<div class='msg {m.get('art', '')}'><b>{e(m['von'])}</b> <span class='leise'>{e(str(m['zeit']))} UTC</span>"
+        f"<div class='{farben.get(m.get('art'), '')}'>{e(m['text'])}</div></div>"
+        for m in reversed(a.get("chat", [])[-30:])) or "<p class='leise'>Noch keine Gespraeche - nach dem naechsten Lauf geht es los.</p>"
+    mk = a.get("markt") or {}
+    if mk:
+        meld = "".join(f"<li>{e(m.get('titel', ''))} <span class='{'plus' if m.get('richtung', 0) > 0 else 'minus' if m.get('richtung', 0) < 0 else 'leise'}'>"
+                       f"({'positiv' if m.get('richtung', 0) > 0 else 'negativ' if m.get('richtung', 0) < 0 else 'neutral'}, "
+                       f"{e(str(m.get('status', '')))})</span></li>" for m in mk.get("meldungen", []))
+        markt_html = (f"<p>{'<span class=minus>Neue ' + ' und '.join(x.upper() for x in mk.get('sperre', [])) + '-Einstiege pausiert</span>' if mk.get('sperre') else '<span class=plus>Keine Nachrichten-Sperre</span>'}"
+                      f" <span class='leise'>&middot; Stand {e(str(mk.get('zeit', ''))[:16].replace('T', ' '))} UTC</span></p>"
+                      f"<ul class='liste'>{meld}</ul><p class='leise'>Nachrichten koennen nur Einstiege pausieren - nie selbst kaufen oder verkaufen.</p>")
+    else:
+        markt_html = "<p class='leise'>Noch keine Nachrichtenlage.</p>"
 
     # Letzte Trades
     tr_z = []
@@ -213,7 +235,8 @@ h1{{font-size:22px;margin:0}}h2{{font-size:16px;margin:24px 0 8px;color:#9ecbff}
 .zeile{{display:flex;justify-content:space-between;gap:10px;background:#161b22;border:1px solid #21262d;border-radius:10px;padding:9px 11px;margin-bottom:6px}}
 .r{{text-align:right;white-space:nowrap}}.plus{{color:#3ddc84;font-weight:600}}.minus{{color:#ff6b6b;font-weight:600}}
 .tab{{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}}.tab th,.tab td{{padding:6px 5px;border-bottom:1px solid #21262d;text-align:left}}
-.tab th{{color:#8b949e;font-weight:600}}.scroll{{overflow-x:auto}}.liste{{margin:0 0 8px 18px;padding:0;font-size:13px;line-height:1.6}}.feed{{max-height:460px;overflow-y:auto}}.tot{{background:#161b22;border-left:3px solid #ff6b6b;border-radius:8px;padding:10px;margin-bottom:8px;font-size:13px;line-height:1.5}}
+.tab th{{color:#8b949e;font-weight:600}}.scroll{{overflow-x:auto}}.liste{{margin:0 0 8px 18px;padding:0;font-size:13px;line-height:1.6}}.msg{{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:8px 11px;margin-bottom:6px;font-size:13.5px}}
+.msg.team{{border-color:#1f6feb}}.msg.news{{border-color:#8b949e}}.msg.tod{{border-color:#ff6b6b}}.feed{{max-height:460px;overflow-y:auto}}.tot{{background:#161b22;border-left:3px solid #ff6b6b;border-radius:8px;padding:10px;margin-bottom:8px;font-size:13px;line-height:1.5}}
 .kurve{{width:100%;height:auto;background:#161b22;border-radius:12px}}.null{{stroke:#8b949e;stroke-dasharray:4 4}}
 details{{background:#161b22;border-radius:10px;padding:10px;margin-top:8px}}summary{{cursor:pointer;color:#9ecbff}}
 button{{background:#1f6feb;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer}}
@@ -223,6 +246,8 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 <div class="leise">Dauer-Arena &middot; {len(a.get('coins', []))} Krypto-Coins &middot; 4-Std.-Kerzen &middot; long + short mit Hebel &middot; NUR SPIELGELD &middot; Stand {jetzt}</div>
 <div class="live" id="live"><span class="punkt"></span>Live-Kurse werden geladen ...</div>
 <div class="karten">{karten}</div>
+<h2>Was die Bots sich sagen</h2><div class="feed">{chat_html}</div>
+<h2>Marktlage aus dem Internet</h2>{markt_html}
 <h2>Die Bots <span class="leise">({aktiv} von {len(bots)} gerade im Markt, {len(offen)} Positionen)</span></h2><div class="bots">{''.join(bk[:12])}</div>
 {f'<details><summary>Alle {len(bk)} Bots anzeigen</summary><div class="bots">' + ''.join(bk[12:]) + '</div></details>' if len(bk) > 12 else ''}
 <h2>Was die Geschichte sagt</h2>{_geschichte(zeugnis)}

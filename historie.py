@@ -37,7 +37,7 @@ def signale(klasse, p, kz, short):
     s.vorbereiten(d)
     return [s.signal(i)[0] > 0 for i in range(len(d))]
 
-def simulieren(kz, drin, seite, hebel, stop_atr, tp_r, nachziehen):
+def simulieren(kz, drin, seite, hebel, stop_atr, tp_r, nachziehen, sichern=None):
     """Gibt Liste (phase, R-Ergebnis) je Trade zurueck."""
     c, o, h, l = kz["c"], kz["o"], kz["h"], kz["l"]
     atr = ind.atr(h, l, c)
@@ -59,6 +59,12 @@ def simulieren(kz, drin, seite, hebel, stop_atr, tp_r, nachziehen):
                     pos["stop"] = max(pos["stop"], h[i] * (1 - pos["r"]))
                 elif not lang and l[i] <= pos["c0"] * (1 - pos["r"]):
                     pos["stop"] = min(pos["stop"], l[i] * (1 + pos["r"]))
+            if ende is None and sichern:                         # ab +a R: Stop auf +b R (Gewinn gesichert)
+                a_, b_ = sichern
+                if lang and h[i] >= pos["c0"] * (1 + a_ * pos["r"]):
+                    pos["stop"] = max(pos["stop"], pos["c0"] * (1 + b_ * pos["r"]))
+                elif not lang and l[i] <= pos["c0"] * (1 - a_ * pos["r"]):
+                    pos["stop"] = min(pos["stop"], pos["c0"] * (1 - b_ * pos["r"]))
             if ende is None and not drin[i]:
                 ende = (c[i], "Signal")
             pos["std"] += 1
