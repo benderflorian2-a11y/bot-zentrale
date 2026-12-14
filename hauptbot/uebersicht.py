@@ -156,7 +156,7 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
         bk.append(f"<div class='bot'><div class='kopf'><span class='name'>{i + 1}. {e(b.get('spitzname', '?'))}</span>"
                   f"<span class='tag {b['seite']}'>{'LONG' if b['seite'] == 'long' else 'SHORT'} {b['hebel']}x</span></div>"
                   f"<div class='leise'>{'Team-Bot' if b.get('team') else e(b['klasse'])} ({e(param)}) &middot; "
-                  f"{'Tageskerzen' if b.get('kerze') == '1d' else '4-Std.'} &middot; Ausstieg {e(d.ausstieg(b))} &middot; "
+                  f"{ {'1d': 'Tageskerzen', '1h': 'Scalper (Stundenkerzen)'}.get(b.get('kerze'), '4-Std.') } &middot; Ausstieg {e(d.ausstieg(b))} &middot; "
                   f"Risiko {b['risiko']} % &middot; Gen. {b['gen']}{erbe}</div>"
                   f"{_zeugnis_zeile(zeugnis, d.zkey(b))}"
                   f"<div class='wert'><span id='w{i}'>{_zahl(b['wert'])}</span> <span id='wp{i}'>{_pz(b['wert'] / b['start'] - 1)}</span></div>"
@@ -279,7 +279,7 @@ button{{background:#1f6feb;color:#fff;border:0;border-radius:10px;padding:9px 14
 button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.blitz{{animation:blitz 1s}}@keyframes blitz{{0%{{background:#24324a}}}}
 </style></head><body>
 <div class="kopf"><h1>Bot-Zentrale</h1><button id="neu" onclick="aktualisieren()">&#x21bb; Aktualisieren</button></div>
-<div class="leise">Dauer-Arena &middot; {len(a.get('coins', []))} Krypto-Coins &middot; 4-Std.-Kerzen &middot; long + short mit Hebel &middot; NUR SPIELGELD &middot; Stand {jetzt}</div>
+<div class="leise">Dauer-Arena &middot; {len(a.get('coins', []))} Krypto-Coins &middot; 1h/4h/Tag &middot; long + short mit Hebel &middot; NUR SPIELGELD &middot; Stand {jetzt}</div>
 <div class="live" id="live"><span class="punkt"></span>Live-Kurse werden geladen ...</div>
 <div class="karten">{karten}</div>
 <h2>Team-Bot: Weg zum Echtgeld</h2>{reife_html}
@@ -292,7 +292,7 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 (Durchschnitt der lebenden Bots). Daraus soll spaeter der Echtgeld-Bot entstehen - erst nach langer Testzeit.</p>
 <div class="scroll">{_vergleich(bots, lambda b: b['klasse'], 'Strategie')}</div>
 <div class="scroll">{_vergleich(bots, d.ausstieg, 'Ausstieg')}</div>
-<div class="scroll">{_vergleich(bots, lambda b: 'Tageskerzen' if b.get('kerze') == '1d' else ('Team' if b.get('team') else '4-Std.-Kerzen'), 'Kerzen')}</div>
+<div class="scroll">{_vergleich(bots, lambda b: 'Team' if b.get('team') else {'1d': 'Tageskerzen', '1h': 'Scalper (1 Std.)'}.get(b.get('kerze'), '4-Std.-Kerzen'), 'Kerzen')}</div>
 <div class="scroll">{_vergleich(bots, lambda b: ('LONG' if b['seite'] == 'long' else 'SHORT') + f" {b['hebel']}x", 'Richtung / Hebel')}</div>
 <details><summary>Alle offenen Positionen im Detail</summary>{offen_html}</details>
 <h2>Verlauf</h2>{_kurve(_verlauf(os.path.join(ordner, 'dauer_verlauf.csv')))}
@@ -301,7 +301,7 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 <details><summary>Gemeinsam gelernt ({g.get('sperren_gesamt', 0)} Sperren bisher)</summary><p>{('Gerade fuer alle gesperrt: ' + sperren) if sperren else 'Zurzeit keine Sperre.'}</p>
 <p class="leise">Verlieren alle Bots zusammen 7 von 10 Trades auf einem Coin in einer Richtung, ist diese Kombination 24 Stunden fuer alle gesperrt.</p></details>
 <details open><summary>Bitcoin-Hauptbot und taegliche Konten</summary>{''.join(f'<pre>{w}</pre>' for w in weitere) or '-'}</details>
-<p class="leise">Die Bots entscheiden bei jeder neuen 4-Stunden-Kerze (6x am Tag). Kurse und Plus/Minus der offenen Positionen laufen hier live mit.
+<p class="leise">Offene Positionen werden jede Stunde ueberwacht (Stop, Gewinnziel). Neue Entscheidungen: Scalper stuendlich, 4-Std.-Bots 6x am Tag, Tagesbots taeglich. Kurse und Plus/Minus der offenen Positionen laufen hier live mit.
 Am PC laedt sich die Seite alle 5 Minuten neu und zeigt dann auch neue Trades.</p>
 <script>
 const D = {json.dumps(daten)};

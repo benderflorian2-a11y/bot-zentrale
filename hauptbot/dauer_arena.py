@@ -61,10 +61,16 @@ def _start_bots():
     for k in sb.ALLE:                                   # 18 Tagesbots: Geschichte zeigt Tageskerzen am staerksten
         for seite in ("long", "short"):
             bots.append((k.__name__, k.GITTER[-1], seite, 3, 5, 2.5, {"kerze": "1d"}))
+    # 8 Scalper (Experiment, Florians Wunsch): Stundenkerzen, kurz rein, Gewinn bei 1R mitnehmen, kurz raus.
+    # Geschichte warnt: auf Stundenkerzen fressen Kosten fast alles (Profit Factor 0,80) - die Arena prueft es live.
+    for klasse, p in (("Ausbruch", {"n": 20, "m": 10}), ("Momentum", {"l": 60}), ("VolaAusbruch", {"m": 1.0}),
+                      ("Ruecksetzer", {"rsi": 20})):
+        for seite in ("long", "short"):
+            bots.append((klasse, p, seite, 3, 2, 1.5, {"kerze": "1h", "tp_r": 1.0}))
     return bots
 
 START_BOTS = _start_bots()
-FELD_VERSION = 6
+FELD_VERSION = 7
 
 def neuer_bot(klasse, p, seite, hebel, risiko, stop_atr, extra=None, gen=1, start=1000.0, ahnen=None, lehren=None):
     return {"klasse": klasse, "p": dict(p), "seite": seite, "hebel": hebel, "risiko": risiko, "stop_atr": stop_atr,
@@ -76,15 +82,16 @@ def neuer_bot(klasse, p, seite, hebel, risiko, stop_atr, extra=None, gen=1, star
             "max_minus": 0.0, "ziel_erreicht": None, "fehler": []}
 
 def kstd(b):
-    """Stunden je Kerze dieses Bots (4-Std.- oder Tageskerzen)."""
-    return 24 if b.get("kerze") == "1d" else KERZE_STD
+    """Stunden je Kerze dieses Bots (Stunden-, 4-Std.- oder Tageskerzen)."""
+    return {"1d": 24, "1h": 1}.get(b.get("kerze"), KERZE_STD)
 
 def zkey(b):
-    """Schluessel im Geschichts-Zeugnis (Tagesbots mit Vorsilbe 1d|)."""
-    return ("1d|" if b.get("kerze") == "1d" else "") + historie.schluessel(b["klasse"], b["p"], b["seite"], ausstieg(b))
+    """Schluessel im Geschichts-Zeugnis (Tagesbots mit Vorsilbe 1d|, Scalper 1h|)."""
+    vor = {"1d": "1d|", "1h": "1h|"}.get(b.get("kerze"), "")
+    return vor + historie.schluessel(b["klasse"], b["p"], b["seite"], ausstieg(b))
 
 def phase_von(b, kz):
-    return historie.phase(kz["c"], len(kz["c"]) - 1, 20 if b.get("kerze") == "1d" else None)
+    return historie.phase(kz["c"], len(kz["c"]) - 1, 480 // kstd(b))
 
 def ausstieg(b):
     if b.get("tp_r"):
@@ -105,6 +112,8 @@ def technik(b):
         return f"TEAM-Bot (gewichtete Tipps der 15 Besten) {b['hebel']}x #{b['gen']}"
     if b.get("kerze") == "1d":
         return "TAG-" + _technik(b)
+    if b.get("kerze") == "1h":
+        return "SCALP-" + _technik(b)
     return _technik(b)
 
 def _technik(b):
@@ -175,40 +184,60 @@ def schliessen(b, asset, preis, grund, zeit, fb):
     if fb is not None:
         fb.eintragen(name_von(b), asset, t)
 
+def kerze_pruefen(b, asset, p, o, h, l, t, fb):
+    """Eine Kerze gegen Stop, Liquidation, Gewinnmitnahme, Sichern, Nachziehen pruefen. True = Position geschlossen."""
+    if p["seite"] == "long" and l <= p["stop"]:              # Stop liegt immer vor der Liquidation;
+        fill = min(o, p["stop"])                               # nur eine Kurs-Luecke kann darueber springen
+        schliessen(b, asset, fill, "Liquidation" if fill <= p["liq"] else "Stop", t, fb)
+        return True
+    if p["seite"] == "short" and h >= p["stop"]:
+        fill = max(o, p["stop"])
+        schliessen(b, asset, fill, "Liquidation" if fill >= p["liq"] else "Stop", t, fb)
+        return True
+    r, c0, lang = p.get("r"), p.get("c0"), p["seite"] == "long"
+    if r and c0 and b.get("tp_r"):                             # Gewinnmitnahme bei tp_r x Risiko-Abstand
+        ziel = c0 * (1 + b["tp_r"] * r) if lang else c0 * (1 - b["tp_r"] * r)
+        if (lang and h >= ziel) or (not lang and l <= ziel):
+            schliessen(b, asset, max(o, ziel) if lang else min(o, ziel), "Gewinnmitnahme", t, fb)
+            return True
+    if r and c0 and b.get("sichern"):                          # ab +4R Gewinn: Stop auf +2R -> Gewinn gesichert
+        a_, b_ = b["sichern"]
+        if lang and h >= c0 * (1 + a_ * r):
+            p["stop"] = max(p["stop"], c0 * (1 + b_ * r))
+        elif not lang and l <= c0 * (1 - a_ * r):
+            p["stop"] = min(p["stop"], c0 * (1 - b_ * r))
+    if r and c0 and b.get("nachziehen"):                       # ab +1R: Stop zieht im Abstand 1R hinterher
+        if lang and h >= c0 * (1 + r):
+            p["stop"] = max(p["stop"], h * (1 - r))
+        elif not lang and l <= c0 * (1 - r):
+            p["stop"] = min(p["stop"], l * (1 + r))
+    return False
+
 def stunden_pruefen(b, asset, kz, fb):
-    """Neue Stunden seit dem letzten Lauf: Finanzierung, Stop, Liquidation (mit Hoch/Tief der Kerze)."""
+    """Neue Kerzen seit dem letzten Lauf: Finanzierung, Stop, Liquidation (mit Hoch/Tief der Kerze)."""
     p = b["pos"][asset]
     for i, t in enumerate(kz["t"]):
         if t <= p["seit"]:
             continue
         p["stunden"] += kstd(b)
         b["geld"] -= p["einsatz"] * p["hebel"] * 0.0000125 * kstd(b)
-        o, h, l = kz["o"][i], kz["h"][i], kz["l"][i]
-        if p["seite"] == "long" and l <= p["stop"]:          # Stop liegt immer vor der Liquidation;
-            fill = min(o, p["stop"])                           # nur eine Kurs-Luecke kann darueber springen
-            return schliessen(b, asset, fill, "Liquidation" if fill <= p["liq"] else "Stop", t, fb)
-        if p["seite"] == "short" and h >= p["stop"]:
-            fill = max(o, p["stop"])
-            return schliessen(b, asset, fill, "Liquidation" if fill >= p["liq"] else "Stop", t, fb)
-        r, c0, lang = p.get("r"), p.get("c0"), p["seite"] == "long"
-        if r and c0 and b.get("tp_r"):                         # Gewinnmitnahme bei tp_r x Risiko-Abstand
-            ziel = c0 * (1 + b["tp_r"] * r) if lang else c0 * (1 - b["tp_r"] * r)
-            if (lang and h >= ziel) or (not lang and l <= ziel):
-                fill = max(o, ziel) if lang else min(o, ziel)
-                return schliessen(b, asset, fill, "Gewinnmitnahme", t, fb)
-        if r and c0 and b.get("sichern"):                      # ab +4R Gewinn: Stop auf +2R -> Gewinn gesichert
-            a_, b_ = b["sichern"]
-            if lang and h >= c0 * (1 + a_ * r):
-                p["stop"] = max(p["stop"], c0 * (1 + b_ * r))
-            elif not lang and l <= c0 * (1 - a_ * r):
-                p["stop"] = min(p["stop"], c0 * (1 - b_ * r))
-        if r and c0 and b.get("nachziehen"):                   # ab +1R: Stop zieht im Abstand 1R hinterher
-            if lang and h >= c0 * (1 + r):
-                p["stop"] = max(p["stop"], h * (1 - r))
-            elif not lang and l <= c0 * (1 - r):
-                p["stop"] = min(p["stop"], l * (1 + r))
+        if kerze_pruefen(b, asset, p, kz["o"][i], kz["h"][i], kz["l"][i], t, fb):
+            return
         p["letzter"] = kz["c"][i]
     p["seit"] = kz["t"][-1]
+
+def zwischen_pruefen(b, asset, kz1, fb):
+    """Ueberwachung zwischen den Entscheidungen: jede Stunde (Lauf alle 20 Min.) werden offene Positionen mit den
+    Stundenkerzen gegen Stop und Gewinnziel geprueft - so geht niemand erst Stunden spaeter raus."""
+    p = b["pos"][asset]
+    ab = (dt.datetime.strptime(p["seit"], "%Y-%m-%d %H:00") + dt.timedelta(hours=kstd(b))).strftime("%Y-%m-%d %H:00")
+    for i, t in enumerate(kz1["t"]):
+        if t < ab or t <= p.get("geprueft", ""):
+            continue
+        if kerze_pruefen(b, asset, p, kz1["o"][i], kz1["h"][i], kz1["l"][i], t, fb):
+            return True
+        p["geprueft"], p["letzter"] = t, kz1["c"][i]
+    return False
 
 def offenes_risiko(b):
     return sum(p["risiko_betrag"] for p in b["pos"].values())
@@ -418,7 +447,7 @@ def team_stimmen(a, kerzen, signale, zeugnis, nachrichten_sperre, gesperrt, alt_
     """Die 15 Bots mit der besten Mischung aus eigenem Ergebnis und Tipp-Bilanz geben je Coin ihre Richtung als Tipp
     (nur erlaubte Signale). Stimmen zaehlen nach Tipp-Gewicht. Einstieg ab Summe 3,0 und 1,5x mehr als die Gegenseite.
     Rueckgabe {coin: (richtung, summe, [namen])}."""
-    alle = [b for b in a["bots"] if not b.get("team")]
+    alle = [b for b in a["bots"] if not b.get("team") and b.get("kerze") != "1h"]
     # Nur wer gerade im Markt ist oder schon gehandelt hat, kann einen Tipp aus Erfahrung geben; Rest fuellt auf.
     wertung = lambda b: -(b["wert"] / b["start"]) * tipp_gewicht(a, b.get("spitzname"))
     aktiv = sorted((b for b in alle if b["pos"] or b["anzahl_trades"]), key=wertung)
@@ -543,8 +572,15 @@ def nachrichten_sperre_von(lage):
 
 ZEUGNIS_DATEI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "historie_zeugnis.json")
 
+def faellig(letzte, std, jetzt):
+    """Gibt es seit der Kerze 'letzte' (Startzeit) schon eine neue abgeschlossene Kerze dieser Laenge?"""
+    if not letzte:
+        return True
+    start = dt.datetime.strptime(letzte, "%Y-%m-%d %H:00").replace(tzinfo=dt.timezone.utc)
+    return jetzt >= start + dt.timedelta(hours=2 * std)
+
 def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, friedhof_datei=None, zeugnis=False,
-                nachrichten=None, markt=None, kerzen_1d=None):
+                nachrichten=None, markt=None, kerzen_1d=None, kerzen_1h=None):
     jetzt = jetzt or dt.datetime.now(dt.timezone.utc)
     stunde = jetzt.strftime("%Y-%m-%d %H:00")
     a = st.setdefault("dauer_arena", {"bots": [], "friedhof": [], "generation": 1, "coins": [], "coins_tag": None,
@@ -556,42 +592,64 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
         a["bots"] = feld_mit_geschichte(historie.laden(ZEUGNIS_DATEI) if zeugnis is False else zeugnis, start_kapital)
         a["bots"].append(team_bot(1, start_kapital, seit=stunde))
     namen_vergeben(a)
-    if a["stunde"] == stunde:
+    minute = jetzt.strftime("%Y-%m-%d %H:%M")
+    if a.get("lauf_minute") == minute:
         return a
-    if kerzen is None:
+    a["lauf_minute"] = minute
+    neu_4h = neu_1d = neu_1h = True
+    if kerzen is None:                                          # echter Lauf (alle 20 Minuten)
         if a["coins_tag"] != jetzt.date().isoformat() or len(a["coins"]) != ANZAHL_COINS:
             try:
                 a["coins"], a["coins_tag"] = coins_waehlen(hole), jetzt.date().isoformat()
             except Exception:
                 a["coins"] = a["coins"] or ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT", "DOGEUSDT"]
         ms = int(jetzt.timestamp() * 1000)
-        kerzen = {}
-        for c in set(a["coins"]) | {x for b in a["bots"] for x in b["pos"]}:
-            try:
-                kerzen[c] = kerzen_laden(hole, c, ms)
-            except Exception:
-                kerzen[c] = None
-        neueste = max((kz["t"][-1] for kz in kerzen.values() if kz and kz["t"]), default=None)
-        if neueste and neueste == a.get("letzte_kerze"):      # noch keine neue 4-Std.-Kerze: nichts zu tun
-            a["stunde"] = stunde
-            return a
-        a["letzte_kerze"] = neueste
-        kerzen_1d = {}
-        if any(b.get("kerze") == "1d" for b in a["bots"]):
-            for c in set(a["coins"]) | {x for b in a["bots"] if b.get("kerze") == "1d" for x in b["pos"]}:
+        alle_pos = {x for b in a["bots"] for x in b["pos"]}
+        def laden(intervall, coins):
+            erg = {}
+            for c in coins:
                 try:
-                    kerzen_1d[c] = kerzen_laden(hole, c, ms, "1d")
+                    erg[c] = kerzen_laden(hole, c, ms, intervall)
                 except Exception:
-                    kerzen_1d[c] = None
-    if kerzen_1d is None:
-        kerzen_1d = kerzen                                      # Tests: dieselben Kerzen fuer alle
+                    erg[c] = None
+            return erg
+        neueste = lambda kz_: max((k["t"][-1] for k in kz_.values() if k and k["t"]), default=None)
+        kerzen_1h = laden("1h", set(a["coins"]) | alle_pos)      # Ueberwachung + Scalper: jede Stunde
+        n1 = neueste(kerzen_1h)
+        neu_1h = bool(n1) and n1 != a.get("letzte_kerze_1h")
+        a["letzte_kerze_1h"] = n1 or a.get("letzte_kerze_1h")
+        neu_4h = faellig(a.get("letzte_kerze"), KERZE_STD, jetzt)
+        kerzen = laden(f"{KERZE_STD}h", set(a["coins"]) | alle_pos) if neu_4h else {}
+        n4 = neueste(kerzen) if kerzen else None
+        neu_4h = bool(n4) and n4 != a.get("letzte_kerze")
+        if neu_4h:
+            a["letzte_kerze"] = n4
+        neu_1d = neu_4h and faellig(a.get("letzte_kerze_1d"), 24, jetzt)
+        kerzen_1d = laden("1d", set(a["coins"]) | alle_pos) if neu_1d else {}
+        n1d = neueste(kerzen_1d) if kerzen_1d else None
+        neu_1d = bool(n1d) and n1d != a.get("letzte_kerze_1d")
+        if neu_1d:
+            a["letzte_kerze_1d"] = n1d
+    else:                                                       # Tests: vorgegebene Kerzen
+        if kerzen_1d is None:
+            kerzen_1d = kerzen
+        if kerzen_1h is None:
+            kerzen_1h, neu_1h = {}, False
+    kerzen_1h = kerzen_1h or {}
     if zeugnis is False:
         zeugnis = historie.laden(ZEUGNIS_DATEI)
     g = a.setdefault("gemeinschaft", {"letzte": {}, "gesperrt_bis": {}, "sperren_gesamt": 0})
     g["gesperrt_bis"] = {k: v for k, v in g["gesperrt_bis"].items() if v > stunde}
     signale = {}
     sperre_news = nachrichten_sperre_von(nachrichten)
-    sperre_m, alt_long_sperre, markt_gruende = markt_sperren(markt, kerzen)
+    if kerzen.get("BTCUSDT"):
+        sperre_m, alt_long_sperre, markt_gruende = markt_sperren(markt, kerzen)
+        a["btc_faellt"] = alt_long_sperre
+    else:                                                       # kein neuer 4-Std.-Lauf: letzte BTC-Lage verwenden
+        sperre_m, _, markt_gruende = markt_sperren(markt, {})
+        alt_long_sperre = bool(a.get("btc_faellt"))
+        if alt_long_sperre:
+            markt_gruende = markt_gruende + ["Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs"]
     sperre_n = set(sperre_news) | sperre_m
     MARKT_JETZT.clear()
     MARKT_JETZT.update({"fng": (markt or {}).get("fng"), "btc_faellt": alt_long_sperre,
@@ -608,23 +666,40 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
                       "meldungen": sorted(nachrichten.get("ereignisse", []), key=lambda e: e.get("veroeffentlicht", ""),
                                           reverse=True)[:6]}
     zeit_ = stunde
-    if nachrichten:
+    if nachrichten and neu_4h:
         top = sorted(nachrichten.get("ereignisse", []), key=lambda e: e.get("veroeffentlicht", ""), reverse=True)[:1]
         if top:
             chat(a, zeit_, "Nachrichten-Check", f"Neueste Meldung: \"{top[0].get('titel', '')[:120]}\" "
                  f"({'positiv' if top[0].get('richtung', 0) > 0 else 'negativ' if top[0].get('richtung', 0) < 0 else 'neutral'}, "
                  f"{top[0].get('status', '?')}). " + (f"Wegen Nachrichten: neue {' und '.join(sorted(s.upper() for s in sperre_news))}-Einstiege pausiert."
                                                      if sperre_news else "Die Nachrichten geben keinen Grund zur Sperre."), "news")
-    if markt_gruende and a["laeufe"] % 3 == 0:
+    if markt_gruende and neu_4h and a["laeufe"] % 3 == 0:
         chat(a, zeit_, "Markt-Check", "; ".join(markt_gruende) + ". Shorts und bestehende Positionen laufen weiter.", "news")
     neue_trades = []
+    def neue_von(b, vorher):
+        return b["trades"][len(b["trades"]) - min(b["anzahl_trades"] - vorher, len(b["trades"])):]
+    # 1) Ueberwachung: alle offenen Positionen jede Stunde gegen Stop / Gewinnziel pruefen
+    for b in a["bots"]:
+        vorher = b["anzahl_trades"]
+        for asset in list(b["pos"]):
+            if kerzen_1h.get(asset):
+                try:
+                    zwischen_pruefen(b, asset, kerzen_1h[asset], fb)
+                except Exception as x:
+                    b.setdefault("fehler", []).append(f"{asset}: {x}")
+        if b["anzahl_trades"] > vorher:
+            neue_trades += [(b, t) for t in neue_von(b, vorher)]
+            b["wert"] = wert(b)
+    # 2) Entscheidungen: jeder Bot, sobald fuer seine Kerzenlaenge eine neue Kerze fertig ist
     normale = [b for b in a["bots"] if not b.get("team")]
     for b in normale:
+        iv = b.get("kerze", "4h")
+        if not {"4h": neu_4h, "1d": neu_1d, "1h": neu_1h}.get(iv, neu_4h):
+            continue
         vorher = b["anzahl_trades"]
-        stundenlauf_bot(b, kerzen_1d if b.get("kerze") == "1d" else kerzen, signale, fb, set(g["gesperrt_bis"]),
+        stundenlauf_bot(b, {"1d": kerzen_1d, "1h": kerzen_1h}.get(iv, kerzen), signale, fb, set(g["gesperrt_bis"]),
                         zeugnis, sperre_n, alt_long_sperre)
-        neu_t = b["trades"][len(b["trades"]) - min(b["anzahl_trades"] - vorher, len(b["trades"])):]
-        neue_trades += [(b, t) for t in neu_t]
+        neue_trades += [(b, t) for t in neue_von(b, vorher)]
     def gemeinsam_buchen(trades):
         for b, t in trades:
             schl = f"{t['asset']}|{'short' if t['short'] else 'long'}"
@@ -637,8 +712,9 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
                 chat(a, zeit_, "Alle", f"Achtung: {schl.replace('USDT|', ' ').upper()} ist 24 Stunden fuer alle gesperrt - "
                      f"{GEMEINSAM_VERLUSTE} unserer letzten {GEMEINSAM_N} Trades dort waren Verluste.", "sperre")
     gemeinsam_buchen(neue_trades)
-    stimmen = team_stimmen(a, kerzen, signale, zeugnis, sperre_n, set(g["gesperrt_bis"]), alt_long_sperre, kerzen_1d)
-    for b in [b for b in a["bots"] if b.get("team")]:
+    stimmen = team_stimmen(a, kerzen, signale, zeugnis, sperre_n, set(g["gesperrt_bis"]), alt_long_sperre,
+                           kerzen_1d) if neu_4h else {}
+    for b in [b for b in a["bots"] if b.get("team") and neu_4h]:
         vorher = b["anzahl_trades"]
         team_lauf(b, kerzen, stimmen, fb, a)
         neu_t = b["trades"][len(b["trades"]) - min(b["anzahl_trades"] - vorher, len(b["trades"])):]
@@ -663,13 +739,13 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
             b["ziel_erreicht"] = stunde
             a["ziel"].append({"name": name_von(b), "zeit": stunde, "wert": round(b["wert"], 2)})
             chat(a, zeit_, b.get("spitzname", "?"), f"ZIEL ERREICHT: {b['wert']:,.0f} - aus 1.000 wurden 10.000!", "ziel")
-    if normale:
+    if normale and neu_4h:
         bester = max(normale, key=lambda b: b["wert"] / b["start"])
         if bester["wert"] != bester["start"]:
             chat(a, zeit_, bester.get("spitzname", "?"), f"Ich liege vorn mit {_pz(bester['wert'] / bester['start'] - 1)}. "
                  f"Mein Rezept: {bester['klasse']} {bester['seite'].upper()}, Ausstieg {ausstieg(bester)}, "
                  f"{bester.get('richtig', 0)} richtige und {bester.get('falsch', 0)} falsche Entscheidungen.", "tipp")
-    if fb is not None:
+    if fb is not None and neu_4h:
         for asset, kz in kerzen.items():
             if kz:
                 fb.nachbetrachten(asset, kz["t"], kz["c"])
@@ -706,7 +782,10 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
             chat(a, stunde, "Team", "Auf diese Tipps hoere ich am meisten: " + ", ".join(
                 f"{n} ({g} gut / {s_} schlecht)" for n, (g, s_) in top) + ".", "team")
     a["stunde"] = stunde
-    a["laeufe"] += 1
+    if neu_4h or neu_1h or neue_trades:
+        a["laeufe"] += 1
+    for b in a["bots"]:
+        b["wert"] = wert(b)
     return a
 
 def text(st, kurz=True):
