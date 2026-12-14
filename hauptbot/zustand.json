@@ -15,14 +15,14 @@
     "einstieg": null,
     "gestoppt": false
   },
-  "schluss_gestern": 47625.38,
+  "schluss_gestern": 47601.21,
   "alarme_gemeldet": {},
   "hebel_schatten": {
     "2": {
       "konto": 1000.0,
       "anteil": 0.0,
-      "preis": 48407.03,
-      "tag": "2026-12-13",
+      "preis": 47085.79,
+      "tag": "2026-12-14",
       "hoch": 1000.0,
       "max_minus": 0.0,
       "liquidiert": null
@@ -30,8 +30,8 @@
     "3": {
       "konto": 1000.0,
       "anteil": 0.0,
-      "preis": 48407.03,
-      "tag": "2026-12-13",
+      "preis": 47085.79,
+      "tag": "2026-12-14",
       "hoch": 1000.0,
       "max_minus": 0.0,
       "liquidiert": null
@@ -39,8 +39,8 @@
     "1": {
       "konto": 1000.0,
       "anteil": 0.0,
-      "preis": 48407.03,
-      "tag": "2026-12-13",
+      "preis": 47085.79,
+      "tag": "2026-12-14",
       "hoch": 1000.0,
       "max_minus": 0.0,
       "liquidiert": null
@@ -51,14 +51,15 @@
   "papier_tage": {
     "v5": [
       "2026-12-12",
-      "2026-12-13"
+      "2026-12-13",
+      "2026-12-14"
     ]
   },
   "nachrichten_gemeldet": [],
   "mehrcoin": {
     "geld": 1000.0,
     "pos": {},
-    "tag": "2026-12-13",
+    "tag": "2026-12-14",
     "trades": [],
     "hoch": 1000.0,
     "max_minus": 0.0,
@@ -78,7 +79,7 @@
         "konto": {
           "geld": 1000.0,
           "pos": {},
-          "tag": "2026-12-13",
+          "tag": "2026-12-14",
           "trades": [],
           "start": 1000.0,
           "hoch": 1000.0,
@@ -98,7 +99,7 @@
         "konto": {
           "geld": 1000.0,
           "pos": {},
-          "tag": "2026-12-13",
+          "tag": "2026-12-14",
           "trades": [],
           "start": 1000.0,
           "hoch": 1000.0,
@@ -119,7 +120,7 @@
         "konto": {
           "geld": 1000.0,
           "pos": {},
-          "tag": "2026-12-13",
+          "tag": "2026-12-14",
           "trades": [],
           "start": 1000.0,
           "hoch": 1000.0,
@@ -140,7 +141,7 @@
         "konto": {
           "geld": 1000.0,
           "pos": {},
-          "tag": "2026-12-13",
+          "tag": "2026-12-14",
           "trades": [],
           "start": 1000.0,
           "hoch": 1000.0,
@@ -160,7 +161,7 @@
         "konto": {
           "geld": 1000.0,
           "pos": {},
-          "tag": "2026-12-13",
+          "tag": "2026-12-14",
           "trades": [],
           "start": 1000.0,
           "hoch": 1000.0,
@@ -185,9 +186,9 @@
               "einstieg": 57.195665000000005,
               "stop": 51.849000000000004,
               "short": false,
-              "seit": "2026-12-12",
-              "letzter": 57.11,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 57.47,
+              "tage": 1,
               "anstieg_vorher": 0.008476072752957808
             },
             "DOGEUSDT": {
@@ -195,18 +196,18 @@
               "einstieg": 0.04765137,
               "stop": 0.042336,
               "short": false,
-              "seit": "2026-12-12",
-              "letzter": 0.04758,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 0.04789,
+              "tage": 1,
               "anstieg_vorher": 0.06753421584025121
             }
           },
-          "tag": "2026-12-13",
+          "tag": "2026-12-14",
           "trades": [],
           "start": 1000.0,
-          "hoch": 1000.0,
+          "hoch": 1002.4505964125036,
           "max_minus": -0.0007487364809002361,
-          "wert": 999.2512635190998,
+          "wert": 1002.4505964125036,
           "fehler": []
         }
       },
@@ -221,7 +222,7 @@
         "konto": {
           "geld": 1000.0,
           "pos": {},
-          "tag": "2026-12-13",
+          "tag": "2026-12-14",
           "trades": [],
           "start": 1000.0,
           "hoch": 1000.0,
@@ -241,7 +242,7 @@
         "konto": {
           "geld": 1000.0,
           "pos": {},
-          "tag": "2026-12-13",
+          "tag": "2026-12-14",
           "trades": [],
           "start": 1000.0,
           "hoch": 1000.0,
@@ -261,7 +262,7 @@
         "konto": {
           "geld": 1000.0,
           "pos": {},
-          "tag": "2026-12-13",
+          "tag": "2026-12-14",
           "trades": [],
           "start": 1000.0,
           "hoch": 1000.0,
@@ -281,7 +282,7 @@
         "konto": {
           "geld": 1000.0,
           "pos": {},
-          "tag": "2026-12-13",
+          "tag": "2026-12-14",
           "trades": [],
           "start": 1000.0,
           "hoch": 1000.0,
@@ -299,16 +300,16 @@
         "geerbt": [],
         "short": true,
         "konto": {
-          "geld": 573.2872156181966,
+          "geld": 573.159201782882,
           "pos": {
             "BTCUSDT": {
               "menge": 0.0010922600718826822,
               "einstieg": 47553.94193,
               "stop": 92518.28409090907,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 47625.38,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 47601.21,
+              "tage": 1,
               "anstieg_vorher": 0.28651844877668164
             },
             "ETHUSDT": {
@@ -316,9 +317,9 @@
               "einstieg": 1456.162475,
               "stop": 2812.272727272728,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 1458.35,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 1469.86,
+              "tage": 1,
               "anstieg_vorher": 0.1730037371001476
             },
             "BNBUSDT": {
@@ -326,9 +327,9 @@
               "einstieg": 449.10533,
               "stop": 793.7045454545455,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 449.78,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 449.19,
+              "tage": 1,
               "anstieg_vorher": 0.2582151273956157
             },
             "XRPUSDT": {
@@ -336,9 +337,9 @@
               "einstieg": 0.7764336,
               "stop": 1.56875,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 0.7776,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 0.7858,
+              "tage": 1,
               "anstieg_vorher": 0.22029320987654333
             },
             "ADAUSDT": {
@@ -346,9 +347,9 @@
               "einstieg": 0.12331475,
               "stop": 0.2564772727272728,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 0.1235,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 0.1237,
+              "tage": 1,
               "anstieg_vorher": 0.20323886639676125
             },
             "SOLUSDT": {
@@ -356,9 +357,9 @@
               "einstieg": 57.024335,
               "stop": 120.18181818181819,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 57.11,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 57.47,
+              "tage": 1,
               "anstieg_vorher": 0.2707056557520573
             },
             "DOGEUSDT": {
@@ -366,9 +367,9 @@
               "einstieg": 0.04750863,
               "stop": 0.0955,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 0.04758,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 0.04789,
+              "tage": 1,
               "anstieg_vorher": 0.24695250105086175
             },
             "LTCUSDT": {
@@ -376,18 +377,18 @@
               "einstieg": 39.780240000000006,
               "stop": 66.89772727272728,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 39.84,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 40.04,
+              "tage": 1,
               "anstieg_vorher": 0.13453815261044166
             }
           },
-          "tag": "2026-12-13",
+          "tag": "2026-12-14",
           "trades": [],
           "start": 1000.0,
           "hoch": 1000.0,
-          "max_minus": -0.0006410307226565326,
-          "wert": 999.3589692773435,
+          "max_minus": -0.002615893600208641,
+          "wert": 997.3841063997913,
           "fehler": []
         }
       },
@@ -401,16 +402,16 @@
         "geerbt": [],
         "short": true,
         "konto": {
-          "geld": 143.36372340310976,
+          "geld": 143.10673252013066,
           "pos": {
             "BTCUSDT": {
               "menge": 0.0012757101491325063,
               "einstieg": 47553.94193,
               "stop": 85925.60759463257,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 47625.38,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 47601.21,
+              "tage": 1,
               "anstieg_vorher": 0.28651844877668164
             },
             "ETHUSDT": {
@@ -418,9 +419,9 @@
               "einstieg": 1456.162475,
               "stop": 2436.1745995901915,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 1458.35,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 1469.86,
+              "tage": 1,
               "anstieg_vorher": 0.1730037371001476
             },
             "BNBUSDT": {
@@ -428,9 +429,9 @@
               "einstieg": 449.10533,
               "stop": 567.2516066421591,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 449.78,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 449.19,
+              "tage": 1,
               "anstieg_vorher": 0.2582151273956157
             },
             "XRPUSDT": {
@@ -438,9 +439,9 @@
               "einstieg": 0.7764336,
               "stop": 1.5350508842632877,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 0.7776,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 0.7858,
+              "tage": 1,
               "anstieg_vorher": 0.22029320987654333
             },
             "ADAUSDT": {
@@ -448,9 +449,9 @@
               "einstieg": 0.12331475,
               "stop": 0.2657531892838259,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 0.1235,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 0.1237,
+              "tage": 1,
               "anstieg_vorher": 0.20323886639676125
             },
             "SOLUSDT": {
@@ -458,9 +459,9 @@
               "einstieg": 57.024335,
               "stop": 77.44174318676748,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 57.11,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 57.47,
+              "tage": 1,
               "anstieg_vorher": 0.2707056557520573
             },
             "DOGEUSDT": {
@@ -468,9 +469,9 @@
               "einstieg": 0.04750863,
               "stop": 0.05381589588606197,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 0.04758,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 0.04789,
+              "tage": 1,
               "anstieg_vorher": 0.24695250105086175
             },
             "LTCUSDT": {
@@ -478,18 +479,18 @@
               "einstieg": 39.780240000000006,
               "stop": 67.39942993916837,
               "short": true,
-              "seit": "2026-12-12",
-              "letzter": 39.84,
-              "tage": 0,
+              "seit": "2026-12-13",
+              "letzter": 40.04,
+              "tage": 1,
               "anstieg_vorher": 0.13453815261044166
             }
           },
-          "tag": "2026-12-13",
+          "tag": "2026-12-14",
           "trades": [],
           "start": 1000.0,
           "hoch": 1000.0,
-          "max_minus": -0.0012868847420082208,
-          "wert": 998.7131152579918,
+          "max_minus": -0.005273609357316245,
+          "wert": 994.7263906426838,
           "fehler": []
         }
       }
@@ -500,7 +501,7 @@
   "nebenkonto": {
     "geld": 1000.0,
     "pos": {},
-    "tag": "2026-12-13",
+    "tag": "2026-12-14",
     "trades": [],
     "start": 1000.0,
     "hoch": 1000.0,
