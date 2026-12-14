@@ -1,0 +1,48 @@
+NACHRICHTEN- UND TERMINSCHUTZ - STAND 10.12.2026
+================================================
+Grundsatz: Nachrichten koennen Kaeufe nur PAUSIEREN. Sie eroeffnen nie eine Position, verkaufen nie
+und aendern keine Risikogrenze. Standardmaessig AUS. Einschalten in einstellungen.json:
+   "nachrichten": {"aktiv": true}
+
+QUELLEN (alle kostenlos, nur offizielle Schnittstellen und RSS, kein Auslesen von Webseiten)
+  Ohne Schluessel, sofort aktiv:
+    Fed, EZB, SEC (Pressemitteilungen, Stufe 1 = Primaerquelle), CoinDesk, Cointelegraph (Stufe 2).
+    FOMC-Zinsentscheide 2027 fest hinterlegt (Quelle: Fed-Pressemitteilung 12.11.2026) - vor 2028 aktualisieren.
+  Mit kostenlosem eigenem Schluessel (python schluessel_einrichten.py finnhub | alphavantage | fred),
+  dann in "nachrichten" auf true setzen:
+    "finnhub": true        Krypto-Nachrichten; kostenlos ca. 60 Abrufe/Minute, nur private Nutzung
+    "alphavantage": true   News mit Stimmungswerten; kostenlos nur 25 Abrufe/Tag (stuendlicher Waechter
+                           ueberschreitet das -> nur mit max. 1 Abruf/Stunde nutzen oder aus lassen)
+    "fred": true           Termine fuer US-Verbraucherpreise (CPI) und Arbeitsmarktbericht
+  SEC EDGAR (ohne Schluessel): "edgar_ciks": [...] und "edgar_user_agent": "Name E-Mail" (Pflicht laut SEC).
+  Getestet am 10.12.2026 mit echten Daten: Fed, EZB, SEC, CoinDesk, Cointelegraph erreichbar und lesbar.
+  Finnhub, Alpha Vantage, FRED, EDGAR: nur mit simulierten Antworten getestet (keine Schluessel).
+
+WAS DIE ANALYSE MACHT
+  - Veroeffentlichungszeit (UTC) und, bei Terminen, Ereigniszeit getrennt
+  - Dubletten entfernen, aehnliche Meldungen zu einem Ereignis buendeln, Primaerquelle als Original
+  - "bestaetigt" = Primaerquelle oder mind. 2 unabhaengige Quellen; "Geruecht" = Woerter wie reportedly,
+    rumor, sources say; sonst "unbestaetigt"
+  - Relevanz (BTC / Makro), Richtung (+/-), Staerke (mittel/hoch) und Unsicherheit (niedrig/mittel/hoch)
+    nach festen, nachvollziehbaren Stichwortlisten - KEINE Wahrscheinlichkeiten
+  - "vermutlich eingepreist", wenn BTC sich seit der Meldung schon 3 % in diese Richtung bewegt hat
+
+WANN KAEUFE PAUSIERT WERDEN
+  1. Wichtiger Termin (FOMC, CPI, Arbeitsmarkt): 12 Stunden vorher bis 3 Stunden danach
+  2. Bestaetigte, stark negative BTC-/Krypto-Meldung (Hack, Insolvenz, Auszahlungsstopp ...) in den letzten 24 h
+  3. Widerspruechliche bestaetigte starke Meldungen
+  4. Weniger als 2 Nachrichtenquellen erreichbar (Wartezustand) oder Fehler im Nachrichtensystem
+  Geruechte und unbestaetigte Meldungen: nur Kennzeichnung + Telegram-Hinweis, keine Wirkung.
+
+GRENZEN - EHRLICH
+  - Stichwortregeln verstehen keinen Zusammenhang. Beispiel aus dem Live-Test: "Bitcoin ETFs draw $632M after
+    six weeks of outflows" wurde wegen "outflows" negativ gewertet, ist aber eher positiv. Deshalb loesen nur
+    starke Begriffe UND Bestaetigung eine Pause aus.
+  - Ob Nachrichten-Pausen die Ergebnisse verbessern, ist NICHT belegt: Es gibt kein kostenloses Nachrichten-
+    archiv fuer einen Backtest. Der Nutzen wird erst mit gesammelten Daten messbar.
+
+LERNSYSTEM
+  Jede Meldung (nachrichten.jsonl) und jede Bewertung (nachrichten_lage.jsonl) wird gespeichert.
+  python nachrichten_auswertung.py  vergleicht Richtung mit dem BTC-Kurs 24 h spaeter: Trefferquote,
+  Bewegung, hypothetischer Ertrag nach 0,30 % Kosten, je Quelle und Status. Quellen-Gewichte werden nur
+  VORGESCHLAGEN (Training aeltere 70 %, Pruefung neuere 30 %, mind. 30 Test-Meldungen) - nie automatisch.

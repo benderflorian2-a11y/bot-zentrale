@@ -1,0 +1,189 @@
+TESTBERICHT TREND-BOT - PROGRAMMSTAND 6, STRATEGIE v5  (aktualisiert 10.12.2026)
+==============================================================================
+REPRODUZIERBARKEIT: Alle Zahlen in Abschnitt 1, 2 und 7 rechnet "python reproduzieren.py" bzw.
+"python validierung.py" mit dem festen Daten-Snapshot (daten/, BTC/ETH 17.08.2017-09.12.2026) nach.
+Ergebnis am 10.12.2026: 10 von 10 Kennzahlen gleich.
+Abschnitte 3, 4 und 4b (Daytrading, Zusatztests, gesamter Kryptomarkt) stammen aus separaten
+Forschungsskripten mit grossen Datenmengen; sie sind NICHT Teil des Pakets und nicht damit nachpruefbar.
+Kostenmodell: je Kauf und je Verkauf 0,10 % Gebuehr + 0,05 % Schlupf; Stops zusaetzlich 0,05 % und bei
+Kurssprung zum Eroeffnungskurs. Alle Zahlen in Abschnitt 1 und 2 gelten fuer VOLLE Position (ohne die
+neue Risiko-Positionsgroesse); mit 0,25 % Risiko je Trade siehe Abschnitt 7.
+
+1. STRATEGIE v5 - MAXIMALER GEWINN MIT STOP-LOSS JE TRADE (jetzt Standard)
+   Trend-Mix 50/100/200 ohne Schwankungs-Bremse + Stop 8 % unter Einstieg.
+                       2018-2022            2023-2026
+     v5   BTC      +466 %  Minus -45 %   +199 %  Minus -34 %
+     v4   BTC      +106 %  Minus -32 %   +126 %  Minus -21 %
+     v5   ETH      +452 %  Minus -52 %   +103 %  Minus -49 %
+     v4   ETH      +118 %  Minus -33 %    +95 %  Minus -23 %
+   Seit 2018 gesamt: v5 BTC 16,9x / ETH 11,2x  -  200-Tage-Linie 8,9x / 8,7x  -  Kaufen & Halten 5,7x / 2,2x
+   Durchschnittlicher Verlust-Trade: -2 bis -3,5 %. Schlechtester Trade: BTC -8,5 %, ETH -15,5 % (Kurssprung).
+   Stop 8, 10 und 15 % lieferten in einem separaten Testskript aehnliche Ergebnisse, 5 % deutlich schlechtere
+   (nicht im Paket nachpruefbar; der Walk-forward in Abschnitt 7 waehlt den Stop nur aus Vorjahren).
+
+2. STATISTISCHE PRUEFUNG (Monte-Carlo, Abnahmekriterium aus deinem Auftrag)
+                         v5 (max. Gewinn)                 v4 (wenig Minus)
+     BTC Erwartung/Trade  +10,3 % (90 %: +0,3 bis +25 %)   +3,3 % (90 %: +0,3 bis +6,8 %)
+     ETH Erwartung/Trade  +18,0 % (90 %: -0,9 bis +52 %)   +4,4 % (90 %: +0,4 bis +9,7 %)
+     Minus im 95-%-Fall   BTC -50 %, ETH -57 %             BTC -39 %, ETH -36 %
+     Gewinn aus 5 besten  96-98 %                          81-86 %
+     Abnahme              NICHT BESTANDEN (ETH unsicher)   BESTANDEN
+   Bedeutung: v5 bringt im Backtest viel mehr Gewinn, haengt aber fast komplett an wenigen grossen
+   Trends. Bei ETH ist die positive Erwartung statistisch nicht gesichert (12 % Wahrscheinlichkeit <= 0).
+   v4 verdient weniger, ist aber verlaesslicher. Beide schlagen die einfachen Benchmarks beim Minus.
+
+3. DAYTRADING (viele Trades pro Tag) - NICHT GEBAUT
+   9 Strategien (EMA, RSI, Bollinger, VWAP, Opening-Range, Momentum, Donchian, RSI-2, EMA-Stunde),
+   je mit und ohne Tagestrend-Filter, 15-Minuten- und Stundenkerzen.
+   Ergebnis: Alle Strategien mit 1-2 Trades pro Tag verlieren nach Kosten in beiden Zeitraeumen.
+   Vor Kosten verdienen sie 0,0-0,1 % je Trade, die Kosten betragen 0,24 %. Mehrere haetten ~99 %
+   des Geldes vernichtet. Guenstigere BNB-Gebuehren aendern nichts.
+
+4. WEITERE TESTS
+   Krisen-Kaufsperre ............. keine Verbesserung (Bot ist in Crashs schon draussen) - nicht eingebaut
+   ETH als zweiter Coin (50/50) .. gleiches Minus, etwas weniger Gewinn als nur BTC - nicht eingebaut
+                                   (Korrelation BTC/ETH 0,60: fallen meist gemeinsam)
+   Fruehere Tests (v4-Bericht) ... Indikator-Kombi, Mean Reversion, Breakout, Short, Funding, Fear&Greed u. a.
+                                   - alle schlechter, nicht eingebaut
+
+4b. GESAMTER KRYPTOMARKT - "DIE BESTEN COINS TAEGLICH AUSWAEHLEN" - NICHT UEBERNOMMEN
+   Daten: Tageskurse aller 712 Binance-USDT-Coins seit 2018, auch spaeter geloeschte (z. B. LUNA, FTT),
+   damit Pleite-Coins mitzaehlen. Kosten 0,25 % je Seite (Altcoins haben groessere Spreads).
+   Regel: nur wenn Bitcoin ueber 200-Tage-Linie; die staerksten Coins (90-Tage-Momentum) im eigenen
+   Aufwaertstrend, gleich gewichtet, Stop 8 %.
+                                              2018-2022          2023-2026
+     Top 5 aus allen liquiden, woechentlich   0,81x  -70 %       0,05x  -97 %
+     Top 5 aus allen liquiden, taeglich       2,38x  -70 %       0,03x  -98 %
+     Top 10 aus allen liquiden, woechentlich  1,09x  -62 %       0,11x  -91 %
+     Top 5 aus den 20 groessten               1,95x  -60 %       0,87x  -53 %
+     Top 3 aus den 10 groessten (bester)      1,60x  -48 %       2,13x  -52 %
+     Zum Vergleich v5 nur Bitcoin             5,66x  -45 %       2,99x  -34 %
+   Ergebnis: Coins aus dem ganzen Markt auszuwaehlen war in jeder Variante schlechter als v5 mit
+   Bitcoin, meist dramatisch (Altcoins steigen schnell und stuerzen danach meist ab). Taegliche
+   Auswahl vervielfacht nur die Kosten. Der Markt-Scanner bleibt deshalb reiner Beobachter.
+
+5. STAND DEINES AUFTRAGS "TRADING INTELLIGENCE 2.0"
+   Umgesetzt: Marktregime-Analyse (Phasen-Auswertung, Krisentest), Spread-/Slippage-/Liquiditaets-Check,
+   Strategie nur nach bestandenem Test, Walk-forward- und Out-of-sample-Tests, Monte-Carlo, realistische
+   Kosten, kein Blick in die Zukunft, Benchmark-Vergleich, Stichprobengroesse, Auswertung nach Coin/
+   Strategie/Phase, volatilitaetsabhaengige Groesse (v4), Stop je Trade, Teilgewinnmitnahme (v4),
+   Verlustserien-/Drawdown-Schutz, unabhaengige Notbremse, kein Martingale/Hebel, Markt-Scanner (nur
+   Beobachtung, Manipulations-/Illiquiditaetsfilter), Ausfuehrungskontrolle, Doppel-Order-Schutz,
+   Stop-Abgleich mit der Boerse, Entscheidungsprotokoll, Versionierung + Rueckkehr, Papier-Sperre,
+   automatische Deaktivierung, Unit-Tests je Modul + Integrationstest.
+   Bewusst nicht: Orderflow/Imbalance/Fake-Ausbrueche (nur fuer Daytrading, das sich nicht lohnt),
+   News-Auswertung (nicht rueckwirkend testbar), Machine Learning (zu wenig Trades fuer ein
+   verlaessliches Modell), Limit-Order-Auswahl (bei 1 Handel pro Tag kaum Nutzen),
+   Korrelation offener Positionen (nur 1 Coin, da 2 Coins nichts verbessern).
+
+6. AUTOMATISCHE TESTS (10.12.2026, Programmstand 6)
+   python -m unittest discover -s tests -t .  ->  64 von 64 bestanden, komplett OFFLINE (0,2 s).
+   Davon 21 Integrationstests mit simulierter Boerse: Papier- und Echtablauf, Positionsgroesse, Teilaus-
+   fuehrung, Verbindungsabbruch, doppelte Orders, fehlgeschlagener Stop, Stop teilweise/ganz ausgefuehrt,
+   fremde Orders, manueller Verkauf, verlorener Zustand, Tagesverlust, Notbremse, Kurssprung, Freigabe.
+   Testabdeckung: 64 % der Programmzeilen (vorher 35 %); nicht abgedeckt v. a. Auswertungs- und
+   Optimierungsskripte (werden als Befehle ausgefuehrt, nicht als Unit-Tests).
+   reproduzieren.py: 10 von 10 Berichtszahlen gleich.
+   Nicht testbar hier: echte Binance-Auftraege (Region gesperrt), Telegram-Versand, Windows-Tresor.
+
+Ueberlebens-Verzerrung: BTC und ETH wurden getestet, weil es sie heute noch gibt.
+Vergangene Ergebnisse garantieren keine kuenftigen. Keine Anlageberatung.
+
+7. NEU (PROGRAMMSTAND 6): WALK-FORWARD UND POSITIONSGROESSE
+   Rollierender Walk-forward (validierung.py): Stop-Abstand 6/8/10/12 % wird NUR auf den Vorjahren gewaehlt.
+   Bestanden, wenn Testjahre zusammen im Plus, Profit Factor der Test-Trades >= 1,2 und mind. die Haelfte
+   der Testjahre nicht negativ.
+                Testjahre 2020-26   Profit Factor   nicht negative Jahre   Ergebnis
+     v5 BTC        +1122 %             8,55            5 von 7             BESTANDEN (gewaehlt: Stop 6 %)
+     v5 ETH        +1596 %            12,35            6 von 7             BESTANDEN (gewaehlt: Stop 10 %)
+     v4 BTC         +281 %             3,97            5 von 7             BESTANDEN
+   Einschraenkung: Die Durchschnitte 50/100/200 Tage wurden nicht im Walk-forward gewaehlt, sondern vorher
+   mit Kenntnis der gesamten Daten festgelegt. Ein Rest an Rueckschau-Verzerrung bleibt.
+   Statistische Pruefung je Coin: BTC BESTANDEN (Untergrenze +0,29 % je Trade), ETH NICHT BESTANDEN.
+   Der Bot handelt BTC; eine Freigabe fuer ETH waere gesperrt.
+
+   v5 mit Risiko-Positionsgroesse (Stop 8 % + Reserve 2 %), 2018-2026:
+     Risiko je Trade   max. Position   pro Jahr (BTC/ETH)   groesstes Minus (BTC/ETH)
+     0,25 %            2,5 %           +1,0 % / +1,0 %      -1,5 % / -1,6 %   -> Notbremse 3 %
+     1 %               10 %            +4,0 % / +4,0 %      -5,7 % / -6,4 %   -> Notbremse ca. 12 %
+     2 %               20 %            +8,0 % / +7,9 %      -11,2 % / -12,4 % -> Notbremse ca. 24 %
+   Mindestorder 10 USDT: Bei 1.000 USDT und 0,25 % ist die volle Position 25 USDT; eine 1/3-Position
+   (8,33 USDT) kann nicht gekauft werden. Das ist im Backtest NICHT abgebildet.
+
+   Monte-Carlo-Pruefung: Bootstrap mit festem Startwert (reproduzierbar). Unit-Test bestaetigt, dass der
+   90-%-Bereich bei bekannter Verteilung die theoretische Breite trifft (+-0,3 Prozentpunkte). Annahme:
+   Trades unabhaengig voneinander; Tagesrenditen in 30-Tage-Bloecken.
+
+8. GROSSAUFTRAG DAY-TRADER-SKILL (10.12.2026) - alles mit festem Datenstand reproduzierbar
+   a) Ausstiegs- und Einstiegsvarianten (forschung/ausstieg_test.py, wiedereinstieg.py, mtf.py), volle Position:
+      
+      BTC
+        v5       | 2018-:  5.66x DD  -45% | 2023-:  2.99x DD  -34% | gesamt   16.9x DD -45%
+        BE+10%   | 2018-:  3.02x DD  -44% | 2023-:  3.04x DD  -34% | gesamt    9.2x DD -44%
+        BE+20%   | 2018-:  5.66x DD  -45% | 2023-:  2.99x DD  -34% | gesamt   16.9x DD -45%
+        Trail15  | 2018-:  1.15x DD  -39% | 2023-:  1.90x DD  -32% | gesamt    2.2x DD -39%
+        Trail20  | 2018-:  5.36x DD  -41% | 2023-:  2.64x DD  -34% | gesamt   14.2x DD -41%
+        Trail25  | 2018-:  4.22x DD  -44% | 2023-:  2.96x DD  -35% | gesamt   12.5x DD -44%
+        ATR3     | 2018-:  1.01x DD  -23% | 2023-:  1.40x DD  -12% | gesamt    1.4x DD -23%
+        ATR5     | 2018-:  0.98x DD  -30% | 2023-:  1.51x DD  -18% | gesamt    1.5x DD -30%
+      
+      ETH
+        v5       | 2018-:  5.52x DD  -52% | 2023-:  2.03x DD  -49% | gesamt   11.2x DD -52%
+        BE+10%   | 2018-:  6.83x DD  -51% | 2023-:  2.03x DD  -48% | gesamt   13.9x DD -51%
+        BE+20%   | 2018-:  5.58x DD  -52% | 2023-:  2.08x DD  -47% | gesamt   11.6x DD -52%
+        Trail15  | 2018-:  1.30x DD  -35% | 2023-:  1.59x DD  -27% | gesamt    2.1x DD -35%
+        Trail20  | 2018-:  1.86x DD  -43% | 2023-:  2.17x DD  -32% | gesamt    4.0x DD -43%
+        Trail25  | 2018-:  1.42x DD  -47% | 2023-:  1.73x DD  -41% | gesamt    2.5x DD -47%
+        ATR3     | 2018-:  1.03x DD  -23% | 2023-:  1.43x DD  -10% | gesamt    1.5x DD -23%
+        ATR5     | 2018-:  1.41x DD  -34% | 2023-:  1.60x DD  -19% | gesamt    2.3x DD -34%
+      BTC Woche>SMA10  | 2018-:  6.16x DD  -44% | 2023-:  3.07x DD  -34%
+      BTC Woche>SMA20  | 2018-:  7.65x DD  -43% | 2023-:  2.83x DD  -35%
+      BTC Woche>SMA26  | 2018-:  6.55x DD  -44% | 2023-:  2.96x DD  -29%
+      ETH Woche>SMA10  | 2018-:  0.61x DD  -47% | 2023-:  1.78x DD  -53%
+      ETH Woche>SMA20  | 2018-:  7.14x DD  -56% | 2023-:  1.19x DD  -51%
+      ETH Woche>SMA26  | 2018-: 13.55x DD  -52% | 2023-:  1.09x DD  -52%
+      -> nicht uebernommen (siehe INTEGRATION_DAYTRADER.txt)
+   b) Positionsgroesse (forschung/groesse_vergleich.py), 0,25 % Risiko, 2018-2026:
+      BTC alt (8 % fest)                                       +9.14%  MaxMinus -1.46%
+      BTC neu: echter Abstand nur neue Position (eingebaut)    +9.14%  MaxMinus -1.46%
+      BTC verworfen: echter Abstand auch fuer Nachkaeufe       +1.73%  MaxMinus -0.81%
+      ETH alt (8 % fest)                                       +9.18%  MaxMinus -1.62%
+      ETH neu: echter Abstand nur neue Position (eingebaut)    +9.18%  MaxMinus -1.62%
+      ETH verworfen: echter Abstand auch fuer Nachkaeufe       +2.49%  MaxMinus -0.86%
+   c) Stresstest (python stresstest.py):
+      STRESSTEST Strategie v5 - Positionsgroesse 2.5% des Kapitals (Risiko je Trade 0.25 %), zum Vergleich volle Position
+      
+      BTC Baerenmarkt 2018   Markt  -58% | Bot -0.61% (Minus max -0.78%) | volle Position  -22% (Minus max -27%)
+      BTC Corona-Crash 2020  Markt  -13% | Bot -0.33% (Minus max -0.56%) | volle Position  -13% (Minus max -21%)
+      BTC Mai-Crash 2021     Markt  -34% | Bot -0.51% (Minus max -0.68%) | volle Position  -20% (Minus max -25%)
+      BTC Baerenmarkt 2022   Markt  -65% | Bot -0.72% (Minus max -0.72%) | volle Position  -26% (Minus max -26%)
+      
+      ETH Baerenmarkt 2018   Markt  -81% | Bot -0.42% (Minus max -0.85%) | volle Position  -18% (Minus max -30%)
+      ETH Corona-Crash 2020  Markt  -22% | Bot -0.90% (Minus max -1.40%) | volle Position  -35% (Minus max -47%)
+      ETH Mai-Crash 2021     Markt   +1% | Bot +0.11% (Minus max -1.52%) | volle Position  -11% (Minus max -52%)
+      ETH Baerenmarkt 2022   Markt  -68% | Bot -0.77% (Minus max -0.79%) | volle Position  -28% (Minus max -29%)
+      
+      Seitwaerts (kuenstlich, 395 Tage Hin und Her): Bot -0.55% (Minus max -0.94%) | volle Position -27% (Minus max -36%)
+      Kurssprung -15% ueber Nacht in voller Position: Verlust 0.38% des Bot-Kapitals (Risikobudget 0.25% - UEBERSCHRITTEN; Notbremse bei 3.0 %)
+      Kurssprung -30% ueber Nacht in voller Position: Verlust 0.75% des Bot-Kapitals (Risikobudget 0.25% - UEBERSCHRITTEN; Notbremse bei 3.0 %)
+      Kurssprung -50% ueber Nacht in voller Position: Verlust 1.25% des Bot-Kapitals (Risikobudget 0.25% - UEBERSCHRITTEN; Notbremse bei 3.0 %)
+      Hinweis: Ein Kurssprung UNTER den Stop wird zum Eroeffnungskurs ausgefuehrt. Die Gap-Reserve (2.0 %) deckt Spruenge bis 10% ab, groessere nicht.
+   d) Zeitmaschine Stand 09.12.2026 (python zeitmaschine.py):
+      ZEITMASCHINE - 10.000 abgespielte Verlaeufe ueber 20 Tage (5-Tage-Bloecke aus der Geschichte, Startwert 19)
+        Kurs 50,433.05 | Stop 46,398.41 (-8.0%)
+        Stop wird getroffen in 54% der Verlaeufe (meist nach ~7 Tagen)
+        Ergebnis nach 20 Tagen: Median -8.0%, 90 % der Verlaeufe zwischen -8.0% und +29.1%
+        Im Plus: 40% | Schlechtester Verlauf -8.0%
+        Hinweis: keine Vorhersage - nur die Vergangenheit in zufaelliger Reihenfolge.
+      
+      ZEITMASCHINE - 10.000 abgespielte Verlaeufe ueber 20 Tage (5-Tage-Bloecke aus der Geschichte, nur Aufwaertstrend-Tage, Startwert 19)
+        Kurs 50,433.05 | Stop 46,398.41 (-8.0%)
+        Stop wird getroffen in 41% der Verlaeufe (meist nach ~7 Tagen)
+        Ergebnis nach 20 Tagen: Median +1.3%, 90 % der Verlaeufe zwischen -8.0% und +32.0%
+        Im Plus: 52% | Schlechtester Verlauf -8.0%
+        Hinweis: keine Vorhersage - nur die Vergangenheit in zufaelliger Reihenfolge.
+      
+   e) Tests: 145 von 145 bestanden (offline). Testabdeckung 70 % gesamt; risikomanager 98 %, alarme,
+      budget, schnittstelle 100 %. Live-Papierlauf mit echten Binance-Daten am 10.12.2026: Handel,
+      Waechter, Budget und Scanner liefen fehlerfrei; Alarm 'Starke Kursbewegung -5,2 %' kam echt.
+      Walk-forward unveraendert: v5 BTC +1122 % PF 8,55, ETH +1596 % PF 12,35 (beide bestanden).

@@ -1,0 +1,58 @@
+{
+  "modus": "papier",
+  "coin": "BTC",
+  "strategie_version": "v5",
+  "zugewiesenes_kapital_usdt": 1000,
+  "risiko_pro_trade_prozent": 5.0,
+  "gap_reserve_prozent": 2.0,
+  "tagesverlust_limit_prozent": 6.0,
+  "max_offenes_risiko_prozent": 6.0,
+  "notbremse_prozent": 30.0,
+  "max_order_usdt": 1000,
+  "cash_puffer_prozent": 10,
+  "max_position_prozent": 100,
+  "max_kaeufe_pro_tag": 1,
+  "max_fehler_in_folge": 3,
+  "bei_fehlendem_stop_verkaufen": true,
+  "telegram_token": "",
+  "telegram_chat_id": "",
+  "externe_daten": {
+    "messari": {
+      "aktiv": false,
+      "kosten_freigegeben": false,
+      "abfragen": []
+    },
+    "finviz": {
+      "aktiv": false,
+      "kosten_freigegeben": false
+    },
+    "myfxbook": {
+      "aktiv": false
+    },
+    "regeln": {
+      "unlock_frist_tage": 14,
+      "unlock_schwelle_prozent": 1.0,
+      "konflikt_toleranz": 0.02
+    }
+  },
+  "nachrichten": {
+    "aktiv": true
+  },
+  "alarme": {
+    "aktiv": true,
+    "kursbewegung_prozent": 5.0,
+    "stop_naehe_prozent": 2.0,
+    "notbremse_anteil": 0.67,
+    "spread_prozent": 0.1,
+    "volumen_faktor": 3.0
+  },
+  "tagesbericht": true,
+  "hebel_test": [
+    1,
+    2,
+    3
+  ],
+  "mehrcoin_test": true,
+  "dauer_arena": false,
+  "github_seite": ""
+}

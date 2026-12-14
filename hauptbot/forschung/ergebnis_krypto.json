@@ -1,0 +1,7959 @@
+{
+ "BTCUSDT": {
+  "_kaufen_halten_testzeitraum": {
+   "ab": "2020-01-01",
+   "rendite": 6.003763444593346,
+   "max_dd": -0.7662925431645935
+  },
+  "Kaufen und Halten (Vergleich)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 11.257270018279824,
+    "cagr": 0.30870653356661637,
+    "max_dd": -0.8318705353076485,
+    "sharpe": 0.7409925546414564,
+    "sortino": 1.0808262997062266,
+    "trades": 1,
+    "trefferquote": 1.0,
+    "profit_factor": Infinity,
+    "erwartung": 11.257270018279824,
+    "schnitt_gewinn": 11.257270018279824,
+    "schnitt_verlust": 0.0,
+    "investiert": 1.0,
+    "phasen": {
+     "wild": {
+      "tage": 607,
+      "ergebnis": 1.4903461667100801
+     },
+     "trend_auf": {
+      "tage": 639,
+      "ergebnis": 10.713351053864931
+     },
+     "seitwaerts": {
+      "tage": 1749,
+      "ergebnis": 0.639379379542413
+     },
+     "trend_ab": {
+      "tage": 376,
+      "ergebnis": -0.7161153481074443
+     }
+    }
+   },
+   "walk_forward": null,
+   "walk_forward_doppelte_kosten": null
+  },
+  "1 Trendfolge (Trend-Mix 50/100/200)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 14.19333501003206,
+    "cagr": 0.36376707753887794,
+    "max_dd": -0.5232586654058864,
+    "sharpe": 0.9771021471892478,
+    "sortino": 1.5293198533577312,
+    "trades": 67,
+    "trefferquote": 0.11940298507462686,
+    "profit_factor": 5.6792363992383965,
+    "erwartung": 0.08688894748914794,
+    "schnitt_gewinn": 0.8832106803419193,
+    "schnitt_verlust": -0.021086880694278692,
+    "investiert": 0.6647922524211184,
+    "phasen": {
+     "wild": {
+      "tage": 463,
+      "ergebnis": 0.4252938647186202
+     },
+     "trend_auf": {
+      "tage": 614,
+      "ergebnis": 8.1457373274651
+     },
+     "seitwaerts": {
+      "tage": 1747,
+      "ergebnis": 0.27542949735662403
+     },
+     "trend_ab": {
+      "tage": 376,
+      "ergebnis": -0.04415506760176646
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": 2.1324127514810263,
+      "trades": 3
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": 0.4858674773669498,
+      "trades": 7
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": -0.2952085522514476,
+      "trades": 12
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": 1.0435454029044822,
+      "trades": 4
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": 0.16154283726781804,
+      "trades": 6
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": -0.035148950488827935,
+      "trades": 11
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 0.0601803243488388,
+      "trades": 9
+     }
+    ],
+    "oos_gesamt": 6.964879715557972,
+    "oos_pf": 4.686819234859085,
+    "oos_trades": 52,
+    "top3_anteil_gewinn": 0.7271863283255507,
+    "erwartung_untergrenze_5pct": 0.003374689757153256,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5232586654058865,
+    "jahre_nicht_negativ": 5,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 5.910084070543453,
+    "oos_pf": 4.220453582975514,
+    "bestanden": true
+   }
+  },
+  "2 Momentum": {
+   "voll_mit_erstem_parameter": {
+    "netto": 12.943587751933093,
+    "cagr": 0.3569381290203706,
+    "max_dd": -0.6471637914793298,
+    "sharpe": 0.9187313692025757,
+    "sortino": 1.3997681781177074,
+    "trades": 82,
+    "trefferquote": 0.3048780487804878,
+    "profit_factor": 3.49316134267977,
+    "erwartung": 0.0714006301916918,
+    "schnitt_gewinn": 0.32812864840527006,
+    "schnitt_verlust": -0.04119937779671971,
+    "investiert": 0.5331640748968581,
+    "phasen": {
+     "wild": {
+      "tage": 413,
+      "ergebnis": 0.923498793796522
+     },
+     "trend_auf": {
+      "tage": 614,
+      "ergebnis": 7.318972204948448
+     },
+     "seitwaerts": {
+      "tage": 1747,
+      "ergebnis": 0.10893114740768817
+     },
+     "trend_ab": {
+      "tage": 376,
+      "ergebnis": -0.21420662923332356
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 1.4975583485521247,
+      "trades": 8
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 1.3339355223613132,
+      "trades": 6
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": -0.5145359613910019,
+      "trades": 10
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 1.0497217012653106,
+      "trades": 5
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 0.602830219118925,
+      "trades": 17
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.13126339445145707,
+      "trades": 7
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": -0.050826821103897135,
+      "trades": 7
+     }
+    ],
+    "oos_gesamt": 6.666154400350195,
+    "oos_pf": 2.8660553434829903,
+    "oos_trades": 60,
+    "top3_anteil_gewinn": 0.5548447988177833,
+    "erwartung_untergrenze_5pct": 0.0066649194991072695,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.6471637914793296,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 3.228251935524031,
+    "oos_pf": 2.485109059530883,
+    "bestanden": true
+   }
+  },
+  "3 Ausbruch (Donchian)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 9.710621792652331,
+    "cagr": 0.29570443182226436,
+    "max_dd": -0.5605180245492789,
+    "sharpe": 0.8457958365675211,
+    "sortino": 1.3421678750536281,
+    "trades": 69,
+    "trefferquote": 0.4057971014492754,
+    "profit_factor": 2.239246785361677,
+    "erwartung": 0.053877556646127485,
+    "schnitt_gewinn": 0.23990710496250212,
+    "schnitt_verlust": -0.0731670129357869,
+    "investiert": 0.3876085004489674,
+    "phasen": {
+     "wild": {
+      "tage": 578,
+      "ergebnis": -0.06806229469659231
+     },
+     "trend_auf": {
+      "tage": 637,
+      "ergebnis": 7.453428145094762
+     },
+     "seitwaerts": {
+      "tage": 1749,
+      "ergebnis": 0.4070907768056655
+     },
+     "trend_ab": {
+      "tage": 376,
+      "ergebnis": -0.033787127814624784
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "n": 55,
+       "m": 10
+      },
+      "rendite": 0.3727708010504358,
+      "trades": 8
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.6446389289416861,
+      "trades": 6
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.4846763234785183,
+      "trades": 8
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.820842293800675,
+      "trades": 7
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.4565472431816753,
+      "trades": 8
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.0233664775539153,
+      "trades": 6
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.014742761543419025,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": 1.96911394628532,
+    "oos_pf": 1.7800556490899653,
+    "oos_trades": 48,
+    "top3_anteil_gewinn": 0.3476531300633572,
+    "erwartung_untergrenze_5pct": -0.003281575389080915,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5673049963787922,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 1.5355916377842567,
+    "oos_pf": 1.6782607595045314,
+    "bestanden": true
+   }
+  },
+  "4 Ruecksetzer (Pullback)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.19866683258050877,
+    "cagr": -0.024938269822066816,
+    "max_dd": -0.35305070236327585,
+    "sharpe": -0.1808371082483965,
+    "sortino": -0.2382467646715705,
+    "trades": 28,
+    "trefferquote": 0.6071428571428571,
+    "profit_factor": 0.8202257953240666,
+    "erwartung": -0.00568385700668341,
+    "schnitt_gewinn": 0.042712825425890506,
+    "schnitt_verlust": -0.08047872985702492,
+    "investiert": 0.020618556701030927,
+    "phasen": {
+     "wild": {
+      "tage": 463,
+      "ergebnis": -0.17921752459360252
+     },
+     "trend_auf": {
+      "tage": 614,
+      "ergebnis": 0.0
+     },
+     "seitwaerts": {
+      "tage": 1747,
+      "ergebnis": 0.1288867643729017
+     },
+     "trend_ab": {
+      "tage": 376,
+      "ergebnis": -0.13516220207401075
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.27421457991461407,
+      "trades": 17
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.1701009252108835,
+      "trades": 25
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.0,
+      "trades": 0
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.2937057692358658,
+      "trades": 26
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.025664577166255476,
+      "trades": 23
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.07386686941916087,
+      "trades": 21
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.01377563101674184,
+      "trades": 7
+     }
+    ],
+    "oos_gesamt": 0.25148925554402646,
+    "oos_pf": 1.1896797205891696,
+    "oos_trades": 119,
+    "top3_anteil_gewinn": 0.12218604552364815,
+    "erwartung_untergrenze_5pct": -0.004046965506399789,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.35508351933155247,
+    "jahre_nicht_negativ": 4,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.2992366867989831,
+    "oos_pf": 0.8726693827695955,
+    "bestanden": false
+   }
+  },
+  "5 Mean Reversion (Bollinger)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.3170986432715399,
+    "cagr": -0.04039737338866545,
+    "max_dd": -0.6450691403987944,
+    "sharpe": 0.09167526075576451,
+    "sortino": 0.13455954468871642,
+    "trades": 128,
+    "trefferquote": 0.578125,
+    "profit_factor": 1.060400838049135,
+    "erwartung": 0.002673960393768533,
+    "schnitt_gewinn": 0.08120080188737419,
+    "schnitt_verlust": -0.10493689646783924,
+    "investiert": 0.3083530805687204,
+    "phasen": {
+     "wild": {
+      "tage": 607,
+      "ergebnis": 0.16229392571314705
+     },
+     "trend_auf": {
+      "tage": 639,
+      "ergebnis": 0.02553971371279351
+     },
+     "seitwaerts": {
+      "tage": 1749,
+      "ergebnis": 0.2413050487939281
+     },
+     "trend_ab": {
+      "tage": 376,
+      "ergebnis": -0.432328317642624
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.3321482537003948,
+      "trades": 3
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.07491327985423712,
+      "trades": 2
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.25721944387464546,
+      "trades": 6
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.31799246651295965,
+      "trades": 5
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.1924078638418003,
+      "trades": 3
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.03775507639722786,
+      "trades": 5
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.1887080871221979,
+      "trades": 7
+     }
+    ],
+    "oos_gesamt": 0.12304217949772611,
+    "oos_pf": 1.234206726047345,
+    "oos_trades": 31,
+    "top3_anteil_gewinn": 0.42346374731976705,
+    "erwartung_untergrenze_5pct": -0.02334137126274908,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.42665372316561256,
+    "jahre_nicht_negativ": 3,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.014680613640956741,
+    "oos_pf": 1.1590836400415734,
+    "bestanden": false
+   }
+  },
+  "6 Volatilitaets-Ausbruch": {
+   "voll_mit_erstem_parameter": {
+    "netto": 14.503278970053254,
+    "cagr": 0.34792013252873843,
+    "max_dd": -0.5474619340851463,
+    "sharpe": 1.0155124070257184,
+    "sortino": 1.6681172810359925,
+    "trades": 72,
+    "trefferquote": 0.4444444444444444,
+    "profit_factor": 2.6506820802451436,
+    "erwartung": 0.054040658608503794,
+    "schnitt_gewinn": 0.19525283878595176,
+    "schnitt_verlust": -0.058929085533454585,
+    "investiert": 0.3321396598030439,
+    "phasen": {
+     "wild": {
+      "tage": 586,
+      "ergebnis": 0.5756679141802215
+     },
+     "trend_auf": {
+      "tage": 639,
+      "ergebnis": 7.056774008699739
+     },
+     "seitwaerts": {
+      "tage": 1749,
+      "ergebnis": 0.22123063041323876
+     },
+     "trend_ab": {
+      "tage": 376,
+      "ergebnis": 0.0
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 1.093182504154564,
+      "trades": 10
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.4470517569464365,
+      "trades": 12
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.355705074616563,
+      "trades": 6
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 0.8747073462413664,
+      "trades": 9
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 0.3027796276749579,
+      "trades": 10
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.058225722589922535,
+      "trades": 9
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 0.2228719449378278,
+      "trades": 6
+     }
+    ],
+    "oos_gesamt": 1.0975317098519883,
+    "oos_pf": 1.5016798865794212,
+    "oos_trades": 62,
+    "top3_anteil_gewinn": 0.3078640743067056,
+    "erwartung_untergrenze_5pct": -0.007105247976119505,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.6521078308155388,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.7161397579209998,
+    "oos_pf": 1.4016394268233976,
+    "bestanden": true
+   }
+  },
+  "7 Volumen-Signal": {
+   "voll_mit_erstem_parameter": {
+    "netto": 22.25608874371814,
+    "cagr": 0.40879200259587023,
+    "max_dd": -0.24466459833787924,
+    "sharpe": 1.2916231979468995,
+    "sortino": 2.2854976404031992,
+    "trades": 34,
+    "trefferquote": 0.6176470588235294,
+    "profit_factor": 7.355956156048539,
+    "erwartung": 0.11789542812854928,
+    "schnitt_gewinn": 0.22090972015396124,
+    "schnitt_verlust": -0.04851227437403923,
+    "investiert": 0.20620710235750522,
+    "phasen": {
+     "wild": {
+      "tage": 586,
+      "ergebnis": 1.0989311805868467
+     },
+     "trend_auf": {
+      "tage": 639,
+      "ergebnis": 6.995991768051607
+     },
+     "seitwaerts": {
+      "tage": 1749,
+      "ergebnis": 0.38569017737241107
+     },
+     "trend_ab": {
+      "tage": 376,
+      "ergebnis": 0.0
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.9840988870539871,
+      "trades": 5
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.25463556831646494,
+      "trades": 2
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.10344222666269853,
+      "trades": 1
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.6849833941786525,
+      "trades": 6
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.5127737412404942,
+      "trades": 5
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.12547078850439952,
+      "trades": 5
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.07988877246086079,
+      "trades": 2
+     }
+    ],
+    "oos_gesamt": 4.37257068780678,
+    "oos_pf": 5.032829027657342,
+    "oos_trades": 26,
+    "top3_anteil_gewinn": 0.4373185680711842,
+    "erwartung_untergrenze_5pct": 0.03203630084060384,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.2108720934956234,
+    "jahre_nicht_negativ": 5,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 3.964841854797057,
+    "oos_pf": 4.633548747336657,
+    "bestanden": true
+   }
+  },
+  "9 Marktphasen-Strategie": {
+   "voll_mit_erstem_parameter": {
+    "netto": 9.064829060877475,
+    "cagr": 0.2869311822141305,
+    "max_dd": -0.6448626686374377,
+    "sharpe": 0.8653764355788683,
+    "sortino": 1.3374932121816663,
+    "trades": 57,
+    "trefferquote": 0.42105263157894735,
+    "profit_factor": 2.8747799970920145,
+    "erwartung": 0.08027751826780256,
+    "schnitt_gewinn": 0.2923558949395541,
+    "schnitt_verlust": -0.07396130112983491,
+    "investiert": 0.4235258904519605,
+    "phasen": {
+     "wild": {
+      "tage": 578,
+      "ergebnis": -0.13378295761040693
+     },
+     "trend_auf": {
+      "tage": 637,
+      "ergebnis": 10.877675651137235
+     },
+     "seitwaerts": {
+      "tage": 1749,
+      "ergebnis": 0.07223858449291187
+     },
+     "trend_ab": {
+      "tage": 376,
+      "ergebnis": -0.0593433940264092
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 1.2583610305408826,
+      "trades": 7
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.5505526026200371,
+      "trades": 6
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": -0.5158094247327583,
+      "trades": 7
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.7722609178228879,
+      "trades": 4
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 1.3250267212643072,
+      "trades": 8
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.09368597113292232,
+      "trades": 5
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": -0.23757276805961947,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": 4.8256294537651865,
+    "oos_pf": 2.598645853869131,
+    "oos_trades": 42,
+    "top3_anteil_gewinn": 0.5116677205207073,
+    "erwartung_untergrenze_5pct": 0.008856667916211269,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5922333816649388,
+    "jahre_nicht_negativ": 5,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 4.0999481290082,
+    "oos_pf": 2.454387638353288,
+    "bestanden": true
+   }
+  },
+  "10 Mehrfach-Zeitrahmen (Woche+Tag)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 12.871137147557075,
+    "cagr": 0.3496820130532883,
+    "max_dd": -0.4009403885133761,
+    "sharpe": 1.027214643667746,
+    "sortino": 1.6678153480009996,
+    "trades": 67,
+    "trefferquote": 0.40298507462686567,
+    "profit_factor": 2.6638474255294957,
+    "erwartung": 0.05485804296861775,
+    "schnitt_gewinn": 0.2179451436735503,
+    "schnitt_verlust": -0.055225750007211714,
+    "investiert": 0.3199000312402374,
+    "phasen": {
+     "wild": {
+      "tage": 463,
+      "ergebnis": 0.4008686248342521
+     },
+     "trend_auf": {
+      "tage": 614,
+      "ergebnis": 9.155181510854975
+     },
+     "seitwaerts": {
+      "tage": 1747,
+      "ergebnis": -0.04678662820972024
+     },
+     "trend_ab": {
+      "tage": 376,
+      "ergebnis": 0.022908625851639997
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 1.4345260577938013,
+      "trades": 7
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.4794181652150147,
+      "trades": 10
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": -0.2456637883719044,
+      "trades": 5
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.7485164692662298,
+      "trades": 9
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.12683062423588898,
+      "trades": 13
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.005846845435832915,
+      "trades": 7
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.060962599105983895,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": 4.712558125441255,
+    "oos_pf": 2.2047150531672077,
+    "oos_trades": 56,
+    "top3_anteil_gewinn": 0.33992503077862274,
+    "erwartung_untergrenze_5pct": 0.009555815507293014,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.4009403885133762,
+    "jahre_nicht_negativ": 6,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 3.7660857954958784,
+    "oos_pf": 2.052295089552196,
+    "bestanden": true
+   }
+  }
+ },
+ "ETHUSDT": {
+  "_kaufen_halten_testzeitraum": {
+   "ab": "2020-01-01",
+   "rendite": 10.548137952129693,
+   "max_dd": -0.7930253453633335
+  },
+  "Kaufen und Halten (Vergleich)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 4.140925215642104,
+    "cagr": 0.19215403592056335,
+    "max_dd": -0.9396550481981527,
+    "sharpe": 0.6396637254294265,
+    "sortino": 0.9315247724421136,
+    "trades": 1,
+    "trefferquote": 1.0,
+    "profit_factor": Infinity,
+    "erwartung": 4.140925215642104,
+    "schnitt_gewinn": 4.140925215642104,
+    "schnitt_verlust": 0.0,
+    "investiert": 1.0,
+    "phasen": {
+     "wild": {
+      "tage": 1432,
+      "ergebnis": 0.364510690204634
+     },
+     "seitwaerts": {
+      "tage": 1235,
+      "ergebnis": 8.300961409739173
+     },
+     "trend_auf": {
+      "tage": 415,
+      "ergebnis": 2.183291781311949
+     },
+     "trend_ab": {
+      "tage": 289,
+      "ergebnis": -0.8500663355990655
+     }
+    }
+   },
+   "walk_forward": null,
+   "walk_forward_doppelte_kosten": null
+  },
+  "1 Trendfolge (Trend-Mix 50/100/200)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 9.573135098871358,
+    "cagr": 0.30853923194985455,
+    "max_dd": -0.555122788530024,
+    "sharpe": 0.7895545772861385,
+    "sortino": 1.178321207066256,
+    "trades": 51,
+    "trefferquote": 0.11764705882352941,
+    "profit_factor": 7.278314547052373,
+    "erwartung": 0.14723356087691233,
+    "schnitt_gewinn": 1.4508198592577477,
+    "schnitt_verlust": -0.02657794557386571,
+    "investiert": 0.5879412683536395,
+    "phasen": {
+     "wild": {
+      "tage": 1297,
+      "ergebnis": 0.04534585863965024
+     },
+     "trend_ab": {
+      "tage": 289,
+      "ergebnis": -0.09164458182334256
+     },
+     "seitwaerts": {
+      "tage": 1203,
+      "ergebnis": 3.0937833768689487
+     },
+     "trend_auf": {
+      "tage": 411,
+      "ergebnis": 1.8033983322112634
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 1.8046345315665175,
+      "trades": 4
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 2.353419744694259,
+      "trades": 3
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.3188529970947198,
+      "trades": 11
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.5167959267806832,
+      "trades": 4
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.29750195879439745,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.4212746893512871,
+      "trades": 6
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.027487456240013586,
+      "trades": 4
+     }
+    ],
+    "oos_gesamt": 17.41173733645127,
+    "oos_pf": 6.727787120176386,
+    "oos_trades": 39,
+    "top3_anteil_gewinn": 0.7574478794105034,
+    "erwartung_untergrenze_5pct": 0.020154317444193114,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5597812855026407,
+    "jahre_nicht_negativ": 6,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 14.959099319895266,
+    "oos_pf": 6.172708554717984,
+    "bestanden": true
+   }
+  },
+  "2 Momentum": {
+   "voll_mit_erstem_parameter": {
+    "netto": 15.447335160477163,
+    "cagr": 0.3831457229141715,
+    "max_dd": -0.6312501897629386,
+    "sharpe": 0.8470054765204055,
+    "sortino": 1.2572305716723784,
+    "trades": 61,
+    "trefferquote": 0.3442622950819672,
+    "profit_factor": 3.5166986058771736,
+    "erwartung": 0.11279683945989902,
+    "schnitt_gewinn": 0.4578375532689658,
+    "schnitt_verlust": -0.06834953528986105,
+    "investiert": 0.534750872738813,
+    "phasen": {
+     "wild": {
+      "tage": 1252,
+      "ergebnis": -0.3944622797302567
+     },
+     "seitwaerts": {
+      "tage": 1203,
+      "ergebnis": 11.291287554584569
+     },
+     "trend_ab": {
+      "tage": 284,
+      "ergebnis": -0.27846107471473713
+     },
+     "trend_auf": {
+      "tage": 411,
+      "ergebnis": 2.062648788988368
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": 1.9751892920824643,
+      "trades": 8
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": 2.942556675743683,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.2724455943215027,
+      "trades": 3
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": 0.4057749165012312,
+      "trades": 4
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": 0.46785000222415785,
+      "trades": 6
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.280727137615004,
+      "trades": 8
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": -0.0013273350850000476,
+      "trades": 7
+     }
+    ],
+    "oos_gesamt": 11.649469956017473,
+    "oos_pf": 3.4578131478374217,
+    "oos_trades": 41,
+    "top3_anteil_gewinn": 0.658864557578777,
+    "erwartung_untergrenze_5pct": 0.016441838098399095,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5719747131544113,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 10.182421054275936,
+    "oos_pf": 3.3078878218381065,
+    "bestanden": true
+   }
+  },
+  "3 Ausbruch (Donchian)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 55.65172418160026,
+    "cagr": 0.5543052160964241,
+    "max_dd": -0.48303519571337195,
+    "sharpe": 1.0931793209409002,
+    "sortino": 1.7584693687088244,
+    "trades": 67,
+    "trefferquote": 0.5074626865671642,
+    "profit_factor": 3.1085773686099296,
+    "erwartung": 0.08855583546748952,
+    "schnitt_gewinn": 0.2572676682682045,
+    "schnitt_verlust": -0.08526847711506537,
+    "investiert": 0.36635737803052976,
+    "phasen": {
+     "wild": {
+      "tage": 1401,
+      "ergebnis": 3.852841134119269
+     },
+     "seitwaerts": {
+      "tage": 1235,
+      "ergebnis": 3.037732167279369
+     },
+     "trend_auf": {
+      "tage": 415,
+      "ergebnis": 1.895768882877106
+     },
+     "trend_ab": {
+      "tage": 289,
+      "ergebnis": -0.0015745260486638157
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": 2.854756867840161,
+      "trades": 10
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 2.60908398906908,
+      "trades": 4
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.2868898052465021,
+      "trades": 6
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.4197315914953057,
+      "trades": 7
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.18953787053257154,
+      "trades": 9
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.5563161648531925,
+      "trades": 5
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.15893041633374905,
+      "trades": 4
+     }
+    ],
+    "oos_gesamt": 19.58945196689193,
+    "oos_pf": 3.0587294363101702,
+    "oos_trades": 45,
+    "top3_anteil_gewinn": 0.33835677422473714,
+    "erwartung_untergrenze_5pct": 0.033875210620421765,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5328081456422011,
+    "jahre_nicht_negativ": 5,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 16.78250590272251,
+    "oos_pf": 2.904499837102662,
+    "bestanden": true
+   }
+  },
+  "4 Ruecksetzer (Pullback)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 0.09636685804756762,
+    "cagr": 0.0105459036270934,
+    "max_dd": -0.20047450332321792,
+    "sharpe": 0.14632203795222054,
+    "sortino": 0.20367243178151495,
+    "trades": 23,
+    "trefferquote": 0.5652173913043478,
+    "profit_factor": 1.2279315383756475,
+    "erwartung": 0.006845672850011934,
+    "schnitt_gewinn": 0.0652484736419779,
+    "schnitt_verlust": -0.06907796817954383,
+    "investiert": 0.016869728209934397,
+    "phasen": {
+     "wild": {
+      "tage": 1297,
+      "ergebnis": -0.027568752714915545
+     },
+     "trend_ab": {
+      "tage": 289,
+      "ergebnis": -0.03307557164563435
+     },
+     "seitwaerts": {
+      "tage": 1203,
+      "ergebnis": 0.22929268176033535
+     },
+     "trend_auf": {
+      "tage": 411,
+      "ergebnis": -0.05147416422446549
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "rsi": 20
+      },
+      "rendite": -0.2524695734336305,
+      "trades": 12
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.05101590597658778,
+      "trades": 6
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.0,
+      "trades": 0
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.0373413229193198,
+      "trades": 4
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.09027965767103985,
+      "trades": 4
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.1480388071714669,
+      "trades": 4
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.022003041810108037,
+      "trades": 1
+     }
+    ],
+    "oos_gesamt": -0.19271449247884342,
+    "oos_pf": 0.9947662919844978,
+    "oos_trades": 31,
+    "top3_anteil_gewinn": 0.3284549422178643,
+    "erwartung_untergrenze_5pct": -0.03435452440141161,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5024794390852457,
+    "jahre_nicht_negativ": 4,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.26786547087648094,
+    "oos_pf": 0.9061072000493542,
+    "bestanden": false
+   }
+  },
+  "5 Mean Reversion (Bollinger)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.8628826452645241,
+    "cagr": -0.19331164703591075,
+    "max_dd": -0.8792597318278705,
+    "sharpe": -0.18054064546863563,
+    "sortino": -0.2551069230208487,
+    "trades": 158,
+    "trefferquote": 0.47468354430379744,
+    "profit_factor": 0.8878470491989979,
+    "erwartung": -0.006197337131056664,
+    "schnitt_gewinn": 0.10335426354498724,
+    "schnitt_verlust": -0.10518974738049391,
+    "investiert": 0.3353080568720379,
+    "phasen": {
+     "wild": {
+      "tage": 1432,
+      "ergebnis": 0.08319331872425573
+     },
+     "seitwaerts": {
+      "tage": 1235,
+      "ergebnis": -0.2110042900487903
+     },
+     "trend_auf": {
+      "tage": 415,
+      "ergebnis": 0.02096497578339096
+     },
+     "trend_ab": {
+      "tage": 289,
+      "ergebnis": -0.7995517775957979
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.22312647164948385,
+      "trades": 1
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.37340266958576507,
+      "trades": 3
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.42814697855133943,
+      "trades": 7
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.3582746529312013,
+      "trades": 4
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.17730979423381432,
+      "trades": 5
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.3515924969864489,
+      "trades": 6
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.3013280502381436,
+      "trades": 7
+     }
+    ],
+    "oos_gesamt": -0.5137059729205344,
+    "oos_pf": 0.7342752355563775,
+    "oos_trades": 33,
+    "top3_anteil_gewinn": 0.4073784566366635,
+    "erwartung_untergrenze_5pct": -0.04581183510093832,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.7577744947597185,
+    "jahre_nicht_negativ": 3,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.5645713797985762,
+    "oos_pf": 0.689806709478753,
+    "bestanden": false
+   }
+  },
+  "6 Volatilitaets-Ausbruch": {
+   "voll_mit_erstem_parameter": {
+    "netto": 20.86518008564716,
+    "cagr": 0.3993602504499212,
+    "max_dd": -0.39565053615144363,
+    "sharpe": 0.9264577296913767,
+    "sortino": 1.4561070918762684,
+    "trades": 74,
+    "trefferquote": 0.4189189189189189,
+    "profit_factor": 2.5032340377365907,
+    "erwartung": 0.0564298257028846,
+    "schnitt_gewinn": 0.22431255869064062,
+    "schnitt_verlust": -0.06460191203247438,
+    "investiert": 0.3312444046553268,
+    "phasen": {
+     "wild": {
+      "tage": 1411,
+      "ergebnis": 1.2026494350740053
+     },
+     "seitwaerts": {
+      "tage": 1235,
+      "ergebnis": 2.2348939222342916
+     },
+     "trend_auf": {
+      "tage": 415,
+      "ergebnis": 2.0686519467201565
+     },
+     "trend_ab": {
+      "tage": 289,
+      "ergebnis": 0.0
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 1.8268508185681314,
+      "trades": 11
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 2.005874188421763,
+      "trades": 10
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.19786006661251587,
+      "trades": 5
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 0.061731240501092355,
+      "trades": 12
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 0.3369722947279492,
+      "trades": 8
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 0.3422430238120049,
+      "trades": 7
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.12775657910422455,
+      "trades": 6
+     }
+    ],
+    "oos_gesamt": 10.327385700644445,
+    "oos_pf": 2.5461199135496546,
+    "oos_trades": 59,
+    "top3_anteil_gewinn": 0.32097975004083695,
+    "erwartung_untergrenze_5pct": 0.01850793210005127,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.3956505361514432,
+    "jahre_nicht_negativ": 5,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 8.41514031243959,
+    "oos_pf": 2.3862024655443603,
+    "bestanden": true
+   }
+  },
+  "7 Volumen-Signal": {
+   "voll_mit_erstem_parameter": {
+    "netto": 2.576182149220622,
+    "cagr": 0.1488940116431412,
+    "max_dd": -0.5770267800240811,
+    "sharpe": 0.5528440989547818,
+    "sortino": 0.8014511697431173,
+    "trades": 40,
+    "trefferquote": 0.45,
+    "profit_factor": 1.9745309780948368,
+    "erwartung": 0.048079155090872884,
+    "schnitt_gewinn": 0.21647742637556502,
+    "schnitt_verlust": -0.0897012486875116,
+    "investiert": 0.19009250969859742,
+    "phasen": {
+     "wild": {
+      "tage": 1411,
+      "ergebnis": -0.3436433722158726
+     },
+     "seitwaerts": {
+      "tage": 1235,
+      "ergebnis": 0.7433349498338162
+     },
+     "trend_auf": {
+      "tage": 415,
+      "ergebnis": 2.125351865418206
+     },
+     "trend_ab": {
+      "tage": 289,
+      "ergebnis": 0.0
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 1.535565295897623,
+      "trades": 8
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.40645837082489233,
+      "trades": 3
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.19605126448351828,
+      "trades": 2
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.36700195008213843,
+      "trades": 4
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.39042835912681073,
+      "trades": 4
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.0831290591987881,
+      "trades": 4
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.2609121873762389,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": 3.362385462160087,
+    "oos_pf": 2.550150519932362,
+    "oos_trades": 30,
+    "top3_anteil_gewinn": 0.40447265894807966,
+    "erwartung_untergrenze_5pct": 0.01234935045893974,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.403908439733372,
+    "jahre_nicht_negativ": 5,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 2.9592719179257725,
+    "oos_pf": 2.4138773542529823,
+    "bestanden": true
+   }
+  },
+  "9 Marktphasen-Strategie": {
+   "voll_mit_erstem_parameter": {
+    "netto": 6.067430370189165,
+    "cagr": 0.23817132741818314,
+    "max_dd": -0.49357945097294653,
+    "sharpe": 0.7613035260302814,
+    "sortino": 1.22830068375895,
+    "trades": 63,
+    "trefferquote": 0.4444444444444444,
+    "profit_factor": 2.0906945390913996,
+    "erwartung": 0.04824308682880296,
+    "schnitt_gewinn": 0.20806788498116474,
+    "schnitt_verlust": -0.07961675169308645,
+    "investiert": 0.26459143968871596,
+    "phasen": {
+     "wild": {
+      "tage": 1401,
+      "ergebnis": -0.07583957465952296
+     },
+     "seitwaerts": {
+      "tage": 1235,
+      "ergebnis": 1.8793373998626728
+     },
+     "trend_auf": {
+      "tage": 415,
+      "ergebnis": 1.676663023992755
+     },
+     "trend_ab": {
+      "tage": 289,
+      "ergebnis": -0.007734450249873959
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 1.5105585117803213,
+      "trades": 12
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.17893008713963754,
+      "trades": 7
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.1676991498495214,
+      "trades": 3
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.08790585598191747,
+      "trades": 7
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.31949025308597956,
+      "trades": 13
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 1.3567464639650142,
+      "trades": 4
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.05843964878084962,
+      "trades": 6
+     }
+    ],
+    "oos_gesamt": 3.0469275361248522,
+    "oos_pf": 1.9160219791379742,
+    "oos_trades": 52,
+    "top3_anteil_gewinn": 0.3690594505900991,
+    "erwartung_untergrenze_5pct": 0.002547152080256134,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.49357945097294664,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 2.424992880913869,
+    "oos_pf": 1.8089942150794065,
+    "bestanden": true
+   }
+  },
+  "10 Mehrfach-Zeitrahmen (Woche+Tag)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 7.5599439160116315,
+    "cagr": 0.27739948614260035,
+    "max_dd": -0.38183819759787296,
+    "sharpe": 0.7747560719779681,
+    "sortino": 1.1932374772503038,
+    "trades": 67,
+    "trefferquote": 0.40298507462686567,
+    "profit_factor": 2.1451997086888563,
+    "erwartung": 0.04502593499253105,
+    "schnitt_gewinn": 0.20929568706632795,
+    "schnitt_verlust": -0.06585614765728186,
+    "investiert": 0.2980318650421743,
+    "phasen": {
+     "wild": {
+      "tage": 1297,
+      "ergebnis": 0.20975007410059665
+     },
+     "trend_ab": {
+      "tage": 289,
+      "ergebnis": 0.0
+     },
+     "seitwaerts": {
+      "tage": 1203,
+      "ergebnis": 1.6008937287974923
+     },
+     "trend_auf": {
+      "tage": 411,
+      "ergebnis": 1.7205245813778944
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.7337058753136587,
+      "trades": 15
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 2.137317178326838,
+      "trades": 8
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": -0.21416382882766116,
+      "trades": 5
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.1546870207897737,
+      "trades": 11
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.22440108671597825,
+      "trades": 9
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.28120351395337617,
+      "trades": 6
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": -0.13298820818022417,
+      "trades": 8
+     }
+    ],
+    "oos_gesamt": 5.712695995468391,
+    "oos_pf": 2.1386445823033324,
+    "oos_trades": 62,
+    "top3_anteil_gewinn": 0.26826582208410366,
+    "erwartung_untergrenze_5pct": 0.010137314478102252,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.3419000506591623,
+    "jahre_nicht_negativ": 5,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 4.53353561721702,
+    "oos_pf": 2.0015986765548393,
+    "bestanden": true
+   }
+  }
+ },
+ "BNBUSDT": {
+  "_kaufen_halten_testzeitraum": {
+   "ab": "2020-01-01",
+   "rendite": 32.37779916025192,
+   "max_dd": -0.7086445315388596
+  },
+  "Kaufen und Halten (Vergleich)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 254.4064940506108,
+    "cagr": 0.8396289566681652,
+    "max_dd": -0.8001769911504424,
+    "sharpe": 1.0973463049619148,
+    "sortino": 1.8080412428275079,
+    "trades": 1,
+    "trefferquote": 1.0,
+    "profit_factor": Infinity,
+    "erwartung": 254.4064940506108,
+    "schnitt_gewinn": 254.4064940506108,
+    "schnitt_verlust": 0.0,
+    "investiert": 1.0,
+    "phasen": {
+     "wild": {
+      "tage": 1108,
+      "ergebnis": 307.1192767504175
+     },
+     "seitwaerts": {
+      "tage": 1508,
+      "ergebnis": -0.2948256503847092
+     },
+     "trend_ab": {
+      "tage": 255,
+      "ergebnis": -0.6475791518854672
+     },
+     "trend_auf": {
+      "tage": 419,
+      "ergebnis": 1.3791541392544753
+     }
+    }
+   },
+   "walk_forward": null,
+   "walk_forward_doppelte_kosten": null
+  },
+  "1 Trendfolge (Trend-Mix 50/100/200)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 56.770428303582534,
+    "cagr": 0.6073000852921213,
+    "max_dd": -0.661634563487739,
+    "sharpe": 1.0586329765977074,
+    "sortino": 1.8655186891162907,
+    "trades": 71,
+    "trefferquote": 0.15492957746478872,
+    "profit_factor": 14.589938510701023,
+    "erwartung": 0.2643637968346254,
+    "schnitt_gewinn": 1.831907809414372,
+    "schnitt_verlust": -0.023019272138328186,
+    "investiert": 0.6663461538461538,
+    "phasen": {
+     "wild": {
+      "tage": 937,
+      "ergebnis": 38.553619261203366
+     },
+     "seitwaerts": {
+      "tage": 1508,
+      "ergebnis": -0.19828216401121612
+     },
+     "trend_ab": {
+      "tage": 255,
+      "ergebnis": -0.11997571721693145
+     },
+     "trend_auf": {
+      "tage": 419,
+      "ergebnis": 1.096296023134665
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": 0.5412670628428169,
+      "trades": 6
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 10.793214868843716,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.4247191944280635,
+      "trades": 19
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 0.24482712850698096,
+      "trades": 8
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 0.8111557659568027,
+      "trades": 6
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 0.06701948365457255,
+      "trades": 12
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.01493206635742983,
+      "trades": 10
+     }
+    ],
+    "oos_gesamt": 23.77954750540399,
+    "oos_pf": 8.89127488219038,
+    "oos_trades": 66,
+    "top3_anteil_gewinn": 0.8811276577523575,
+    "erwartung_untergrenze_5pct": 0.004491231145328395,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.6465174012488775,
+    "jahre_nicht_negativ": 5,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 19.239200638244597,
+    "oos_pf": 8.004633786176386,
+    "bestanden": true
+   }
+  },
+  "2 Momentum": {
+   "voll_mit_erstem_parameter": {
+    "netto": 88.62210611370675,
+    "cagr": 0.706583465535028,
+    "max_dd": -0.6452659914921588,
+    "sharpe": 1.1127705965269379,
+    "sortino": 1.9018454574545087,
+    "trades": 87,
+    "trefferquote": 0.27586206896551724,
+    "profit_factor": 6.910534374691811,
+    "erwartung": 0.15567405867855472,
+    "schnitt_gewinn": 0.6597951873061194,
+    "schnitt_verlust": -0.03637208556051757,
+    "investiert": 0.5654723127035831,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 1504,
+      "ergebnis": -0.08608323900018755
+     },
+     "trend_ab": {
+      "tage": 255,
+      "ergebnis": -0.015713900927021962
+     },
+     "wild": {
+      "tage": 891,
+      "ergebnis": 46.68129708107118
+     },
+     "trend_auf": {
+      "tage": 419,
+      "ergebnis": 1.0894841956791068
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 0.4886672709563531,
+      "trades": 10
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 10.668109357090485,
+      "trades": 10
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": -0.4081243624960057,
+      "trades": 14
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 0.36632206534695033,
+      "trades": 11
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 0.9757787223031287,
+      "trades": 11
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 0.189601802881469,
+      "trades": 8
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": -0.2122986796420978,
+      "trades": 14
+     }
+    ],
+    "oos_gesamt": 25.00657547888429,
+    "oos_pf": 5.316179391195084,
+    "oos_trades": 78,
+    "top3_anteil_gewinn": 0.7738624598318317,
+    "erwartung_untergrenze_5pct": 0.004948703655674151,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.6452659914921587,
+    "jahre_nicht_negativ": 5,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 19.64722610975132,
+    "oos_pf": 4.891075192606558,
+    "bestanden": true
+   }
+  },
+  "3 Ausbruch (Donchian)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 22.770868994994167,
+    "cagr": 0.4258255560208648,
+    "max_dd": -0.7103438873314907,
+    "sharpe": 0.858865207990027,
+    "sortino": 1.5046284725182988,
+    "trades": 69,
+    "trefferquote": 0.4057971014492754,
+    "profit_factor": 3.8387481972477384,
+    "erwartung": 0.12699091368327023,
+    "schnitt_gewinn": 0.4231812931719848,
+    "schnitt_verlust": -0.07528544304072994,
+    "investiert": 0.3825153374233129,
+    "phasen": {
+     "wild": {
+      "tage": 1077,
+      "ergebnis": 10.49038213012383
+     },
+     "seitwaerts": {
+      "tage": 1508,
+      "ergebnis": -0.1535464120233676
+     },
+     "trend_ab": {
+      "tage": 255,
+      "ergebnis": -0.00812232866617546
+     },
+     "trend_auf": {
+      "tage": 419,
+      "ergebnis": 0.6259636968660574
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "n": 55,
+       "m": 20
+      },
+      "rendite": -0.23009301868949783,
+      "trades": 9
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 10.776509068673189,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.043557726610913394,
+      "trades": 4
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.12703844562469824,
+      "trades": 7
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.37813491841183255,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.1034492681888266,
+      "trades": 5
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.021366258011939254,
+      "trades": 6
+     }
+    ],
+    "oos_gesamt": 13.545096801642755,
+    "oos_pf": 5.749764974543331,
+    "oos_trades": 43,
+    "top3_anteil_gewinn": 0.850211735463851,
+    "erwartung_untergrenze_5pct": -0.005712625830791524,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.6213231843284689,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 11.647458328404035,
+    "oos_pf": 5.4853204216525695,
+    "bestanden": true
+   }
+  },
+  "4 Ruecksetzer (Pullback)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 0.35062778652187876,
+    "cagr": 0.035788300054883315,
+    "max_dd": -0.28983249374530407,
+    "sharpe": 0.3063518367254326,
+    "sortino": 0.46381489611306975,
+    "trades": 24,
+    "trefferquote": 0.5833333333333334,
+    "profit_factor": 1.6155520176916933,
+    "erwartung": 0.015473821734945797,
+    "schnitt_gewinn": 0.06962047502116346,
+    "schnitt_verlust": -0.06033149286575894,
+    "investiert": 0.016346153846153847,
+    "phasen": {
+     "wild": {
+      "tage": 937,
+      "ergebnis": 0.7004615448132969
+     },
+     "seitwaerts": {
+      "tage": 1508,
+      "ergebnis": -0.007865802163755209
+     },
+     "trend_ab": {
+      "tage": 255,
+      "ergebnis": -0.1994315963019816
+     },
+     "trend_auf": {
+      "tage": 419,
+      "ergebnis": 0.0
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "rsi": 20
+      },
+      "rendite": 0.10490158629963231,
+      "trades": 9
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.34688235564756376,
+      "trades": 6
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.08363914584993715,
+      "trades": 1
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.00403055619820436,
+      "trades": 1
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.06143091093545472,
+      "trades": 5
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.1464051567634873,
+      "trades": 3
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.02158564447282285,
+      "trades": 1
+     }
+    ],
+    "oos_gesamt": 0.1116257923775672,
+    "oos_pf": 1.2416014537094946,
+    "oos_trades": 26,
+    "top3_anteil_gewinn": 0.483457952458686,
+    "erwartung_untergrenze_5pct": -0.01740954727549419,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.2898324937453036,
+    "jahre_nicht_negativ": 3,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.021109834116953108,
+    "oos_pf": 1.1237366686647015,
+    "bestanden": false
+   }
+  },
+  "5 Mean Reversion (Bollinger)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.4402378106985153,
+    "cagr": -0.06225367349336641,
+    "max_dd": -0.7844029740286518,
+    "sharpe": 0.08137535755087626,
+    "sortino": 0.12107336672237151,
+    "trades": 125,
+    "trefferquote": 0.512,
+    "profit_factor": 1.0489251714150118,
+    "erwartung": 0.0024241313235594183,
+    "schnitt_gewinn": 0.1015075472398498,
+    "schnitt_verlust": -0.10153223947386,
+    "investiert": 0.25796661608497723,
+    "phasen": {
+     "wild": {
+      "tage": 1108,
+      "ergebnis": 1.4034902624786407
+     },
+     "seitwaerts": {
+      "tage": 1508,
+      "ergebnis": -0.4573399095159829
+     },
+     "trend_ab": {
+      "tage": 255,
+      "ergebnis": -0.5443553528071334
+     },
+     "trend_auf": {
+      "tage": 419,
+      "ergebnis": -0.05809514170040486
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.4216316099524653,
+      "trades": 1
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.20042358788693293,
+      "trades": 3
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.07547479809128488,
+      "trades": 7
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.19373479113098246,
+      "trades": 3
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.10321357454873437,
+      "trades": 3
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.0458653600292771,
+      "trades": 4
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.20326651566227982,
+      "trades": 7
+     }
+    ],
+    "oos_gesamt": 0.1694097537871262,
+    "oos_pf": 1.2940191248975503,
+    "oos_trades": 28,
+    "top3_anteil_gewinn": 0.4940136453439959,
+    "erwartung_untergrenze_5pct": -0.02385292011539523,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.3822161523085973,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.06855399127002593,
+    "oos_pf": 1.2159953367564278,
+    "bestanden": true
+   }
+  },
+  "6 Volatilitaets-Ausbruch": {
+   "voll_mit_erstem_parameter": {
+    "netto": 13.882421160048953,
+    "cagr": 0.3517449587552093,
+    "max_dd": -0.6759369119702009,
+    "sharpe": 0.7631163786677116,
+    "sortino": 1.4408900955731414,
+    "trades": 69,
+    "trefferquote": 0.42028985507246375,
+    "profit_factor": 2.9717375967931505,
+    "erwartung": 0.08072689320597108,
+    "schnitt_gewinn": 0.28948807135433263,
+    "schnitt_verlust": -0.07062496095159101,
+    "investiert": 0.28807339449541286,
+    "phasen": {
+     "wild": {
+      "tage": 1087,
+      "ergebnis": 5.314559340608371
+     },
+     "seitwaerts": {
+      "tage": 1508,
+      "ergebnis": 0.8432690790551118
+     },
+     "trend_ab": {
+      "tage": 255,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 419,
+      "ergebnis": 0.18049443860824255
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.1584298239249522,
+      "trades": 3
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 1.7588418481611825,
+      "trades": 6
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.18497363821711332,
+      "trades": 7
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 0.113387423998774,
+      "trades": 9
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 0.5958714534715044,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.2810421272717296,
+      "trades": 8
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.029798938689362453,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": 2.2283275918517313,
+    "oos_pf": 2.7051930692299444,
+    "oos_trades": 45,
+    "top3_anteil_gewinn": 0.8078600381603595,
+    "erwartung_untergrenze_5pct": -0.021484562463618313,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.6896719435291914,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 1.7965937830738299,
+    "oos_pf": 2.5575833712895877,
+    "bestanden": true
+   }
+  },
+  "7 Volumen-Signal": {
+   "voll_mit_erstem_parameter": {
+    "netto": 0.9868570726835955,
+    "cagr": 0.07964653664849042,
+    "max_dd": -0.7016308109872211,
+    "sharpe": 0.38172644487790086,
+    "sortino": 0.6934088846613079,
+    "trades": 49,
+    "trefferquote": 0.3673469387755102,
+    "profit_factor": 2.170661552413571,
+    "erwartung": 0.06105510205022633,
+    "schnitt_gewinn": 0.30818130872562505,
+    "schnitt_verlust": -0.08243753408387615,
+    "investiert": 0.18287461773700306,
+    "phasen": {
+     "wild": {
+      "tage": 1087,
+      "ergebnis": 0.23788844355391903
+     },
+     "seitwaerts": {
+      "tage": 1508,
+      "ergebnis": 0.27839378461152964
+     },
+     "trend_ab": {
+      "tage": 255,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 419,
+      "ergebnis": 0.15915792611163604
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.14188575026287098,
+      "trades": 7
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 2.055378485364568,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.0658680053104308,
+      "trades": 2
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.2554737343253106,
+      "trades": 7
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.43681313082300277,
+      "trades": 5
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.264128311632287,
+      "trades": 7
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.13235302105471247,
+      "trades": 6
+     }
+    ],
+    "oos_gesamt": 2.753608636804623,
+    "oos_pf": 3.0024232398775146,
+    "oos_trades": 39,
+    "top3_anteil_gewinn": 0.8078347515814938,
+    "erwartung_untergrenze_5pct": -0.02092121874512751,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5752742983480759,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 2.3158022450673488,
+    "oos_pf": 2.852990575180237,
+    "bestanden": true
+   }
+  },
+  "9 Marktphasen-Strategie": {
+   "voll_mit_erstem_parameter": {
+    "netto": 1.9342277126205527,
+    "cagr": 0.12808571265079438,
+    "max_dd": -0.4843479660841664,
+    "sharpe": 0.519008678012929,
+    "sortino": 0.7644417806524606,
+    "trades": 57,
+    "trefferquote": 0.5087719298245614,
+    "profit_factor": 1.867915334923657,
+    "erwartung": 0.03503523414032762,
+    "schnitt_gewinn": 0.14820460822902776,
+    "schnitt_verlust": -0.0821759033086832,
+    "investiert": 0.3107361963190184,
+    "phasen": {
+     "wild": {
+      "tage": 1077,
+      "ergebnis": -0.08984900762727122
+     },
+     "seitwaerts": {
+      "tage": 1508,
+      "ergebnis": 0.4294243838638143
+     },
+     "trend_ab": {
+      "tage": 255,
+      "ergebnis": -0.1518516045469065
+     },
+     "trend_auf": {
+      "tage": 419,
+      "ergebnis": 1.6591775554835735
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.34861870856639854,
+      "trades": 6
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": -0.0058558303180867854,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.11247356892613913,
+      "trades": 8
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.005576484435559803,
+      "trades": 7
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 1.2271653534445597,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.6975585116558518,
+      "trades": 8
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.09579779276531175,
+      "trades": 7
+     }
+    ],
+    "oos_gesamt": 3.9022885111658523,
+    "oos_pf": 2.5048901639199253,
+    "oos_trades": 48,
+    "top3_anteil_gewinn": 0.49871708050422037,
+    "erwartung_untergrenze_5pct": 0.006232261637288468,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.43321989548831785,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 3.2054051205856178,
+    "oos_pf": 2.338247753861975,
+    "bestanden": true
+   }
+  },
+  "10 Mehrfach-Zeitrahmen (Woche+Tag)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 14.323655085991275,
+    "cagr": 0.37617036109832847,
+    "max_dd": -0.5083835531337486,
+    "sharpe": 0.8386808578422102,
+    "sortino": 1.5164334253516925,
+    "trades": 68,
+    "trefferquote": 0.38235294117647056,
+    "profit_factor": 3.1702422317938206,
+    "erwartung": 0.08076621622270504,
+    "schnitt_gewinn": 0.30856704302373167,
+    "schnitt_verlust": -0.060253343225549566,
+    "investiert": 0.2932692307692308,
+    "phasen": {
+     "wild": {
+      "tage": 937,
+      "ergebnis": 8.715516484797469
+     },
+     "seitwaerts": {
+      "tage": 1508,
+      "ergebnis": 0.2463319441666445
+     },
+     "trend_ab": {
+      "tage": 255,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 419,
+      "ergebnis": 0.2655017460195903
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.03544733934754141,
+      "trades": 10
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 6.616095923392546,
+      "trades": 9
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.030074455590512805,
+      "trades": 5
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.33792988275477387,
+      "trades": 5
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.22585620140396312,
+      "trades": 10
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": -0.04059050556096844,
+      "trades": 10
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": -0.15437591530732442,
+      "trades": 8
+     }
+    ],
+    "oos_gesamt": 9.808944260612476,
+    "oos_pf": 3.281813356855072,
+    "oos_trades": 57,
+    "top3_anteil_gewinn": 0.6995398760073187,
+    "erwartung_untergrenze_5pct": 0.002230252367513919,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.532151711424977,
+    "jahre_nicht_negativ": 5,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 8.024847113681195,
+    "oos_pf": 3.085839831948099,
+    "bestanden": true
+   }
+  }
+ },
+ "XRPUSDT": {
+  "_kaufen_halten_testzeitraum": {
+   "ab": "2020-01-01",
+   "rendite": 3.223258223258223,
+   "max_dd": -0.8323958401465106
+  },
+  "Kaufen und Halten (Vergleich)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.09827531014621516,
+    "cagr": -0.011952768357244237,
+    "max_dd": -0.8501475797518827,
+    "sharpe": 0.4654424422372598,
+    "sortino": 0.7671473429933506,
+    "trades": 1,
+    "trefferquote": 0.0,
+    "profit_factor": 0.0,
+    "erwartung": -0.09827531014621516,
+    "schnitt_gewinn": 0.0,
+    "schnitt_verlust": -0.09827531014621516,
+    "investiert": 1.0,
+    "phasen": {
+     "wild": {
+      "tage": 1212,
+      "ergebnis": 0.6193888471140769
+     },
+     "trend_ab": {
+      "tage": 357,
+      "ergebnis": -0.16826290328912963
+     },
+     "seitwaerts": {
+      "tage": 1392,
+      "ergebnis": -0.4063603207472909
+     },
+     "trend_auf": {
+      "tage": 150,
+      "ergebnis": 0.4775605158470313
+     }
+    }
+   },
+   "walk_forward": null,
+   "walk_forward_doppelte_kosten": null
+  },
+  "1 Trendfolge (Trend-Mix 50/100/200)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.7038376707163578,
+    "cagr": -0.14016936402073632,
+    "max_dd": -0.8922401521230617,
+    "sharpe": -0.11054939868326473,
+    "sortino": -0.1695043253611811,
+    "trades": 99,
+    "trefferquote": 0.0707070707070707,
+    "profit_factor": 0.9428325043335835,
+    "erwartung": -0.001461890566104534,
+    "schnitt_gewinn": 0.3409866663765132,
+    "schnitt_verlust": -0.0275177590291298,
+    "investiert": 0.40054403264195854,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 1360,
+      "ergebnis": -0.6047463359126029
+     },
+     "wild": {
+      "tage": 1086,
+      "ergebnis": -0.11003112967293727
+     },
+     "trend_ab": {
+      "tage": 346,
+      "ergebnis": -0.1475612047268131
+     },
+     "trend_auf": {
+      "tage": 148,
+      "ergebnis": -0.019809637709170325
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.06918544857749676,
+      "trades": 14
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.25402606861563326,
+      "trades": 8
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.3148990226906254,
+      "trades": 18
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.20058094940803184,
+      "trades": 13
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.7803221581206454,
+      "trades": 15
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.16249988887582445,
+      "trades": 8
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.11438740135552738,
+      "trades": 9
+     }
+    ],
+    "oos_gesamt": -0.42318967242814154,
+    "oos_pf": 1.4419909585138393,
+    "oos_trades": 85,
+    "top3_anteil_gewinn": 0.9499591599058742,
+    "erwartung_untergrenze_5pct": -0.027611159021864697,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.9142165709407466,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.5233706303648602,
+    "oos_pf": 1.3410131762156863,
+    "bestanden": false
+   }
+  },
+  "2 Momentum": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.599502639712685,
+    "cagr": -0.10910471518493459,
+    "max_dd": -0.9472180835128009,
+    "sharpe": 0.23572712501208384,
+    "sortino": 0.3942920048681366,
+    "trades": 107,
+    "trefferquote": 0.2803738317757009,
+    "profit_factor": 1.3936211357853112,
+    "erwartung": 0.015063786330159205,
+    "schnitt_gewinn": 0.19022298130133777,
+    "schnitt_verlust": -0.053180055866403876,
+    "investiert": 0.47803528190937394,
+    "phasen": {
+     "wild": {
+      "tage": 1047,
+      "ergebnis": -0.4288104259042451
+     },
+     "seitwaerts": {
+      "tage": 1358,
+      "ergebnis": -0.6179575873769392
+     },
+     "trend_ab": {
+      "tage": 337,
+      "ergebnis": 0.2078017801864389
+     },
+     "trend_auf": {
+      "tage": 148,
+      "ergebnis": 0.5195400177363383
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.2569082063690624,
+      "trades": 5
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 2.8107984693435926,
+      "trades": 1
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.08596496949487031,
+      "trades": 2
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.2567456505554805,
+      "trades": 12
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.803268328907272,
+      "trades": 20
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.23051240936192396,
+      "trades": 12
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.10630251479327113,
+      "trades": 2
+     }
+    ],
+    "oos_gesamt": 1.3856748847860447,
+    "oos_pf": 2.5626521940726352,
+    "oos_trades": 54,
+    "top3_anteil_gewinn": 0.9136568583434418,
+    "erwartung_untergrenze_5pct": -0.030400912487761868,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.8357254588912152,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 1.0296688005830377,
+    "oos_pf": 2.420893257572311,
+    "bestanden": false
+   }
+  },
+  "3 Ausbruch (Donchian)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 4.603570585614631,
+    "cagr": 0.2265045278959732,
+    "max_dd": -0.7064351259706005,
+    "sharpe": 0.6231577844517692,
+    "sortino": 1.1027815957140032,
+    "trades": 62,
+    "trefferquote": 0.3387096774193548,
+    "profit_factor": 2.3485563741126962,
+    "erwartung": 0.0769167397972641,
+    "schnitt_gewinn": 0.3954805649479638,
+    "schnitt_verlust": -0.0862500974750455,
+    "investiert": 0.27815644271340473,
+    "phasen": {
+     "wild": {
+      "tage": 1181,
+      "ergebnis": 1.7335411998617563
+     },
+     "trend_ab": {
+      "tage": 357,
+      "ergebnis": 0.0
+     },
+     "seitwaerts": {
+      "tage": 1392,
+      "ergebnis": 0.43128040559776903
+     },
+     "trend_auf": {
+      "tage": 150,
+      "ergebnis": 0.4322357079409871
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": 1.043300709868637,
+      "trades": 11
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "n": 55,
+       "m": 10
+      },
+      "rendite": 0.4292712827464673,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": -0.11462694865059098,
+      "trades": 6
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": -0.26522003422642315,
+      "trades": 9
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": 3.16337274899137,
+      "trades": 5
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": 0.13451123949458088,
+      "trades": 6
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": -0.07000464221017944,
+      "trades": 6
+     }
+    ],
+    "oos_gesamt": 7.345751283121887,
+    "oos_pf": 2.9129491737690656,
+    "oos_trades": 48,
+    "top3_anteil_gewinn": 0.7027381276118615,
+    "erwartung_untergrenze_5pct": 0.00022352222773768435,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.6296483741297864,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 5.350231176072371,
+    "oos_pf": 2.701085785449813,
+    "bestanden": true
+   }
+  },
+  "4 Ruecksetzer (Pullback)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.15612689967094695,
+    "cagr": -0.02084725783440755,
+    "max_dd": -0.4600188537570209,
+    "sharpe": 0.018624740705715306,
+    "sortino": 0.024376752305543217,
+    "trades": 17,
+    "trefferquote": 0.7647058823529411,
+    "profit_factor": 1.0388298798170081,
+    "erwartung": 0.0015279513839771062,
+    "schnitt_gewinn": 0.053455634841953086,
+    "schnitt_verlust": -0.16723701985444483,
+    "investiert": 0.016320979258755527,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 1360,
+      "ergebnis": 0.09907959773827346
+     },
+     "wild": {
+      "tage": 1086,
+      "ergebnis": -0.2863406802763241
+     },
+     "trend_ab": {
+      "tage": 346,
+      "ergebnis": 0.15213849904231092
+     },
+     "trend_auf": {
+      "tage": 148,
+      "ergebnis": -0.06620323157965813
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.3821291294933473,
+      "trades": 3
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.06782520260007652,
+      "trades": 30
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.07661330562381852,
+      "trades": 4
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.03371883509074591,
+      "trades": 23
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.1261145070337113,
+      "trades": 11
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.17369942354770973,
+      "trades": 27
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.01845170079681302,
+      "trades": 1
+     }
+    ],
+    "oos_gesamt": -0.5593524514560995,
+    "oos_pf": 0.9128982724610829,
+    "oos_trades": 99,
+    "top3_anteil_gewinn": 0.2782520311961491,
+    "erwartung_untergrenze_5pct": -0.019099587849303108,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.6079459814288481,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.4106018700272406,
+    "oos_pf": 0.963662485673055,
+    "bestanden": false
+   }
+  },
+  "5 Mean Reversion (Bollinger)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.8411770949688835,
+    "cagr": -0.19388486018529072,
+    "max_dd": -0.9557483090976929,
+    "sharpe": -0.09595464121941141,
+    "sortino": -0.15285232252099717,
+    "trades": 148,
+    "trefferquote": 0.4797297297297297,
+    "profit_factor": 0.9285766907344402,
+    "erwartung": -0.003910327531591022,
+    "schnitt_gewinn": 0.10597277614109685,
+    "schnitt_verlust": -0.10523111143757595,
+    "investiert": 0.3645699614890886,
+    "phasen": {
+     "wild": {
+      "tage": 1212,
+      "ergebnis": -0.6072471805300006
+     },
+     "trend_ab": {
+      "tage": 357,
+      "ergebnis": 0.391134551477351
+     },
+     "seitwaerts": {
+      "tage": 1392,
+      "ergebnis": -0.7056100318706121
+     },
+     "trend_auf": {
+      "tage": 150,
+      "ergebnis": -0.012580544120279091
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.29497865422583636,
+      "trades": 4
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.10355455511978251,
+      "trades": 3
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.3510264112783489,
+      "trades": 10
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.029270272471268344,
+      "trades": 4
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.06894666962941742,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.021092400557702007,
+      "trades": 2
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.12779883016825044,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": -0.13693957025029935,
+    "oos_pf": 1.0445561405760813,
+    "oos_trades": 35,
+    "top3_anteil_gewinn": 0.36490760458835003,
+    "erwartung_untergrenze_5pct": -0.028838374412285678,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.7102701651476272,
+    "jahre_nicht_negativ": 3,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.2306941453505723,
+    "oos_pf": 0.9783227262793216,
+    "bestanden": false
+   }
+  },
+  "6 Volatilitaets-Ausbruch": {
+   "voll_mit_erstem_parameter": {
+    "netto": 1.0768686120714381,
+    "cagr": 0.09013722299890792,
+    "max_dd": -0.8279541573564051,
+    "sharpe": 0.42249746970587704,
+    "sortino": 0.7330010720634426,
+    "trades": 72,
+    "trefferquote": 0.2638888888888889,
+    "profit_factor": 1.8579383707311892,
+    "erwartung": 0.04998104670791234,
+    "schnitt_gewinn": 0.4101658084462025,
+    "schnitt_verlust": -0.07914179240581433,
+    "investiert": 0.2403752830799094,
+    "phasen": {
+     "wild": {
+      "tage": 1191,
+      "ergebnis": 0.9283513903147422
+     },
+     "trend_ab": {
+      "tage": 357,
+      "ergebnis": 0.0
+     },
+     "seitwaerts": {
+      "tage": 1392,
+      "ergebnis": -0.21734888180423684
+     },
+     "trend_auf": {
+      "tage": 150,
+      "ergebnis": 0.37611471064546587
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.1846795235036247,
+      "trades": 8
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.9594723468950805,
+      "trades": 3
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.0500733691549935,
+      "trades": 3
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.16303119264732546,
+      "trades": 4
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 1.677246896000809,
+      "trades": 5
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.2720425686275212,
+      "trades": 5
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.01533784115007264,
+      "trades": 3
+     }
+    ],
+    "oos_gesamt": 3.03714100416053,
+    "oos_pf": 2.633958493095196,
+    "oos_trades": 31,
+    "top3_anteil_gewinn": 0.7369725822481611,
+    "erwartung_untergrenze_5pct": -0.01610446512637209,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.4690604990503583,
+    "jahre_nicht_negativ": 5,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 2.6366552023734697,
+    "oos_pf": 2.5201718984242913,
+    "bestanden": true
+   }
+  },
+  "7 Volumen-Signal": {
+   "voll_mit_erstem_parameter": {
+    "netto": 12.252647454400757,
+    "cagr": 0.35683438499205256,
+    "max_dd": -0.5888699823520962,
+    "sharpe": 0.7966604477500144,
+    "sortino": 1.5378515339351007,
+    "trades": 47,
+    "trefferquote": 0.3617021276595745,
+    "profit_factor": 3.0654573671029985,
+    "erwartung": 0.11957490525103441,
+    "schnitt_gewinn": 0.4906457342186883,
+    "schnitt_verlust": -0.0906985644973028,
+    "investiert": 0.189582659333549,
+    "phasen": {
+     "wild": {
+      "tage": 1191,
+      "ergebnis": 2.1273059326388104
+     },
+     "trend_ab": {
+      "tage": 357,
+      "ergebnis": 0.0
+     },
+     "seitwaerts": {
+      "tage": 1392,
+      "ergebnis": 1.1262829300044332
+     },
+     "trend_auf": {
+      "tage": 150,
+      "ergebnis": 0.9930180120817524
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 1.3286542601634017,
+      "trades": 7
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 1.4535569999619269,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.020974504763000112,
+      "trades": 3
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.23245692803091367,
+      "trades": 7
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 2.494293637860954,
+      "trades": 6
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.029526512423617257,
+      "trades": 5
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.03291362246139162,
+      "trades": 4
+     }
+    ],
+    "oos_gesamt": 13.683417804909409,
+    "oos_pf": 3.7231318843795354,
+    "oos_trades": 37,
+    "top3_anteil_gewinn": 0.7307810096546827,
+    "erwartung_untergrenze_5pct": 0.014094926553311442,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.47960081031414803,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 11.980587428157092,
+    "oos_pf": 3.567092498314025,
+    "bestanden": true
+   }
+  },
+  "9 Marktphasen-Strategie": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.6078744868614439,
+    "cagr": -0.10497766607861647,
+    "max_dd": -0.6711282089992132,
+    "sharpe": -0.15737911498493878,
+    "sortino": -0.2436527050164647,
+    "trades": 57,
+    "trefferquote": 0.3157894736842105,
+    "profit_factor": 0.8410153168124455,
+    "erwartung": -0.00815831970745349,
+    "schnitt_gewinn": 0.13666323302479416,
+    "schnitt_verlust": -0.07499903635310624,
+    "investiert": 0.18240830899058746,
+    "phasen": {
+     "wild": {
+      "tage": 1181,
+      "ergebnis": -0.08317726066885966
+     },
+     "trend_ab": {
+      "tage": 357,
+      "ergebnis": -0.08892843959252228
+     },
+     "seitwaerts": {
+      "tage": 1392,
+      "ergebnis": -0.5925558215321183
+     },
+     "trend_auf": {
+      "tage": 150,
+      "ergebnis": 0.15217677484528713
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.4732941099260928,
+      "trades": 8
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.1809809633041367,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.24011843262901622,
+      "trades": 7
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.557073445253452,
+      "trades": 9
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.22629218620992342,
+      "trades": 12
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.2255069668617784,
+      "trades": 7
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": -0.27172929650354327,
+      "trades": 6
+     }
+    ],
+    "oos_gesamt": 0.5625756135553879,
+    "oos_pf": 1.4440986802339064,
+    "oos_trades": 54,
+    "top3_anteil_gewinn": 0.5069285442937417,
+    "erwartung_untergrenze_5pct": -0.014923915286684304,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5253714890429277,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.31154937574899044,
+    "oos_pf": 1.3563586330964263,
+    "bestanden": true
+   }
+  },
+  "10 Mehrfach-Zeitrahmen (Woche+Tag)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 3.986353071501865,
+    "cagr": 0.22067505479716387,
+    "max_dd": -0.7026449621227082,
+    "sharpe": 0.617473301966949,
+    "sortino": 1.0983031127855012,
+    "trades": 59,
+    "trefferquote": 0.288135593220339,
+    "profit_factor": 2.387129444846835,
+    "erwartung": 0.07765134149790545,
+    "schnitt_gewinn": 0.463778949279146,
+    "schnitt_verlust": -0.07863840450878715,
+    "investiert": 0.2186331179870792,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 1360,
+      "ergebnis": 0.013291786866410638
+     },
+     "wild": {
+      "tage": 1086,
+      "ergebnis": 1.7264766744814444
+     },
+     "trend_ab": {
+      "tage": 346,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 148,
+      "ergebnis": 0.8048732881142213
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 1.7703912971170355,
+      "trades": 7
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.7058625673977437,
+      "trades": 6
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.005548827585237781,
+      "trades": 5
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.3434555975415866,
+      "trades": 10
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 2.6450261262424615,
+      "trades": 5
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.06663717221692389,
+      "trades": 6
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.02972736125520914,
+      "trades": 2
+     }
+    ],
+    "oos_gesamt": 10.639755710028826,
+    "oos_pf": 3.771207603513987,
+    "oos_trades": 41,
+    "top3_anteil_gewinn": 0.7683767475265934,
+    "erwartung_untergrenze_5pct": 0.005140650265939291,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.7383785100808207,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 9.20512214752472,
+    "oos_pf": 3.5854908588804877,
+    "bestanden": true
+   }
+  }
+ },
+ "ADAUSDT": {
+  "_kaufen_halten_testzeitraum": {
+   "ab": "2020-01-01",
+   "rendite": 2.9038231780167263,
+   "max_dd": -0.9590020229265004
+  },
+  "Kaufen und Halten (Vergleich)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.5018743081797019,
+    "cagr": -0.07741261603951988,
+    "max_dd": -0.9590020229265003,
+    "sharpe": 0.40697803681991046,
+    "sortino": 0.6307813380589239,
+    "trades": 1,
+    "trefferquote": 0.0,
+    "profit_factor": 0.0,
+    "erwartung": -0.5018743081797019,
+    "schnitt_gewinn": 0.0,
+    "schnitt_verlust": -0.5018743081797019,
+    "investiert": 1.0,
+    "phasen": {
+     "wild": {
+      "tage": 1784,
+      "ergebnis": 0.005067307905956886
+     },
+     "seitwaerts": {
+      "tage": 893,
+      "ergebnis": -0.1805328832487152
+     },
+     "trend_ab": {
+      "tage": 296,
+      "ergebnis": -0.7094296740229353
+     },
+     "trend_auf": {
+      "tage": 155,
+      "ergebnis": 1.283256119462302
+     }
+    }
+   },
+   "walk_forward": null,
+   "walk_forward_doppelte_kosten": null
+  },
+  "1 Trendfolge (Trend-Mix 50/100/200)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 14.894203938258745,
+    "cagr": 0.4067790130679154,
+    "max_dd": -0.736695615259827,
+    "sharpe": 0.8486135606524444,
+    "sortino": 1.4198301093363659,
+    "trades": 68,
+    "trefferquote": 0.11764705882352941,
+    "profit_factor": 6.571853658177199,
+    "erwartung": 0.16673883348006172,
+    "schnitt_gewinn": 1.6716442821219546,
+    "schnitt_verlust": -0.03391522633885734,
+    "investiert": 0.47802569303583503,
+    "phasen": {
+     "wild": {
+      "tage": 1621,
+      "ergebnis": 12.97306078161591
+     },
+     "seitwaerts": {
+      "tage": 888,
+      "ergebnis": -0.4522465080035606
+     },
+     "trend_ab": {
+      "tage": 293,
+      "ergebnis": -0.0033510330521786535
+     },
+     "trend_auf": {
+      "tage": 155,
+      "ergebnis": 1.0836264272434826
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 3.0782366200674423,
+      "trades": 7
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 8.008562874708316,
+      "trades": 3
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.33342844348099654,
+      "trades": 10
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 0.4875146553682328,
+      "trades": 8
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 0.534584036073209,
+      "trades": 15
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.5354906179985721,
+      "trades": 9
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.16077004627057834,
+      "trades": 11
+     }
+    ],
+    "oos_gesamt": 20.792251757052583,
+    "oos_pf": 5.065174275117111,
+    "oos_trades": 63,
+    "top3_anteil_gewinn": 0.7843688597652414,
+    "erwartung_untergrenze_5pct": 0.004616242057453194,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.7393935911974368,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 17.816689996765085,
+    "oos_pf": 4.790250722969222,
+    "bestanden": true
+   }
+  },
+  "2 Momentum": {
+   "voll_mit_erstem_parameter": {
+    "netto": 12.132224658087752,
+    "cagr": 0.3815580810344452,
+    "max_dd": -0.8435353479918066,
+    "sharpe": 0.8084807708670981,
+    "sortino": 1.275762220841229,
+    "trades": 68,
+    "trefferquote": 0.27941176470588236,
+    "profit_factor": 4.923874664387122,
+    "erwartung": 0.2120060617299613,
+    "schnitt_gewinn": 0.9521282545643043,
+    "schnitt_verlust": -0.07498009467519211,
+    "investiert": 0.437757909215956,
+    "phasen": {
+     "wild": {
+      "tage": 1580,
+      "ergebnis": 10.921144768698916
+     },
+     "seitwaerts": {
+      "tage": 883,
+      "ergebnis": -0.3169470238179788
+     },
+     "trend_auf": {
+      "tage": 155,
+      "ergebnis": 1.1039298276489173
+     },
+     "trend_ab": {
+      "tage": 289,
+      "ergebnis": -0.23346021056607724
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 1.7610263161207538,
+      "trades": 4
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": 6.90630418113475,
+      "trades": 2
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": 0.016656416218638226,
+      "trades": 1
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": 0.49641388032926814,
+      "trades": 11
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": 0.6752191471443851,
+      "trades": 4
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.5662709721651755,
+      "trades": 10
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.3916541837132399,
+      "trades": 4
+     }
+    ],
+    "oos_gesamt": 13.679478985374786,
+    "oos_pf": 4.671600470729581,
+    "oos_trades": 36,
+    "top3_anteil_gewinn": 0.7711012870956166,
+    "erwartung_untergrenze_5pct": -0.0006016924907620168,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.8183859316752364,
+    "jahre_nicht_negativ": 5,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 12.15379557060757,
+    "oos_pf": 4.501531635747162,
+    "bestanden": true
+   }
+  },
+  "3 Ausbruch (Donchian)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 8.649187424499688,
+    "cagr": 0.30614285230052896,
+    "max_dd": -0.775616540338235,
+    "sharpe": 0.737632653136832,
+    "sortino": 1.1830795173172124,
+    "trades": 62,
+    "trefferquote": 0.3225806451612903,
+    "profit_factor": 2.6349104225895363,
+    "erwartung": 0.11962480783701698,
+    "schnitt_gewinn": 0.5976608936527651,
+    "schnitt_verlust": -0.10801142350381546,
+    "investiert": 0.3108457069076824,
+    "phasen": {
+     "wild": {
+      "tage": 1753,
+      "ergebnis": 4.193025581327967
+     },
+     "seitwaerts": {
+      "tage": 893,
+      "ergebnis": -0.2574708700709053
+     },
+     "trend_ab": {
+      "tage": 296,
+      "ergebnis": -0.010625664963944903
+     },
+     "trend_auf": {
+      "tage": 155,
+      "ergebnis": 1.5292755387712513
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "n": 55,
+       "m": 10
+      },
+      "rendite": 1.1361728753925626,
+      "trades": 7
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 4.958533787328705,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.5450729834124861,
+      "trades": 6
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "n": 55,
+       "m": 20
+      },
+      "rendite": 0.8347052461099225,
+      "trades": 4
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "n": 55,
+       "m": 20
+      },
+      "rendite": 0.605981736450836,
+      "trades": 4
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "n": 55,
+       "m": 20
+      },
+      "rendite": -0.45534772567369186,
+      "trades": 4
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "n": 55,
+       "m": 20
+      },
+      "rendite": -0.2967244730889912,
+      "trades": 3
+     }
+    ],
+    "oos_gesamt": 5.535356190549745,
+    "oos_pf": 3.125308325489048,
+    "oos_trades": 33,
+    "top3_anteil_gewinn": 0.7779987335742999,
+    "erwartung_untergrenze_5pct": -0.01701389119563786,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.7640444349631982,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 4.84737855595285,
+    "oos_pf": 3.030155118705413,
+    "bestanden": true
+   }
+  },
+  "4 Ruecksetzer (Pullback)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 0.10673073382499099,
+    "cagr": 0.012592072618914374,
+    "max_dd": -0.22716428470764538,
+    "sharpe": 0.1594961748678371,
+    "sortino": 0.24228707343780856,
+    "trades": 22,
+    "trefferquote": 0.6818181818181818,
+    "profit_factor": 1.262123719221079,
+    "erwartung": 0.007368885688311258,
+    "schnitt_gewinn": 0.052038988728893454,
+    "schnitt_verlust": -0.08835276368436487,
+    "investiert": 0.016903313049357674,
+    "phasen": {
+     "wild": {
+      "tage": 1621,
+      "ergebnis": 0.20009915519818655
+     },
+     "seitwaerts": {
+      "tage": 888,
+      "ergebnis": -0.041204401502570986
+     },
+     "trend_ab": {
+      "tage": 293,
+      "ergebnis": -0.0015000000000000568
+     },
+     "trend_auf": {
+      "tage": 155,
+      "ergebnis": -0.03672400099763973
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "rsi": 20
+      },
+      "rendite": -0.008519181743826376,
+      "trades": 11
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.09563959496837215,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "rsi": 20
+      },
+      "rendite": 0.0,
+      "trades": 0
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "rsi": 20
+      },
+      "rendite": -0.05917521044515639,
+      "trades": 5
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "rsi": 20
+      },
+      "rendite": -0.32349387476977365,
+      "trades": 10
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.09526523719978086,
+      "trades": 6
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.0,
+      "trades": 0
+     }
+    ],
+    "oos_gesamt": -0.3744618548832481,
+    "oos_pf": 0.7420516979273141,
+    "oos_trades": 37,
+    "top3_anteil_gewinn": 0.39313675904331635,
+    "erwartung_untergrenze_5pct": -0.02958047179008507,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5231586751254849,
+    "jahre_nicht_negativ": 3,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.44700527559596426,
+    "oos_pf": 0.670109536625571,
+    "bestanden": false
+   }
+  },
+  "5 Mean Reversion (Bollinger)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.9949607300989445,
+    "cagr": -0.460089474380568,
+    "max_dd": -0.9954824609552876,
+    "sharpe": -0.7545523755952038,
+    "sortino": -1.100860050693991,
+    "trades": 165,
+    "trefferquote": 0.37575757575757573,
+    "profit_factor": 0.6509590114961341,
+    "erwartung": -0.0236736006909071,
+    "schnitt_gewinn": 0.11749889605164318,
+    "schnitt_verlust": -0.10865122008933542,
+    "investiert": 0.34312160868177466,
+    "phasen": {
+     "wild": {
+      "tage": 1784,
+      "ergebnis": -0.9639232540795596
+     },
+     "seitwaerts": {
+      "tage": 893,
+      "ergebnis": -0.04880968882556569
+     },
+     "trend_ab": {
+      "tage": 296,
+      "ergebnis": -0.8211967754693817
+     },
+     "trend_auf": {
+      "tage": 155,
+      "ergebnis": -0.03403028080397119
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.4674503070439753,
+      "trades": 5
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.16988043690783505,
+      "trades": 3
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.1643927665303312,
+      "trades": 9
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.03921845334518104,
+      "trades": 3
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.27148618760376075,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.07861955760127459,
+      "trades": 3
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.25085601674116553,
+      "trades": 4
+     }
+    ],
+    "oos_gesamt": -0.3069352644802632,
+    "oos_pf": 0.9337064040817845,
+    "oos_trades": 34,
+    "top3_anteil_gewinn": 0.3996361797045095,
+    "erwartung_untergrenze_5pct": -0.037044932431229846,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.6368453851364588,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.37942953511291444,
+    "oos_pf": 0.8808748762995892,
+    "bestanden": false
+   }
+  },
+  "6 Volatilitaets-Ausbruch": {
+   "voll_mit_erstem_parameter": {
+    "netto": 11.708997167957087,
+    "cagr": 0.34792453548112046,
+    "max_dd": -0.6403590245406774,
+    "sharpe": 0.8059931175688426,
+    "sortino": 1.303938910207243,
+    "trades": 55,
+    "trefferquote": 0.34545454545454546,
+    "profit_factor": 2.56301343791872,
+    "erwartung": 0.09458032375359704,
+    "schnitt_gewinn": 0.4489500829960842,
+    "schnitt_verlust": -0.09244816029104891,
+    "investiert": 0.24903474903474904,
+    "phasen": {
+     "wild": {
+      "tage": 1763,
+      "ergebnis": 10.28321415582483
+     },
+     "seitwaerts": {
+      "tage": 893,
+      "ergebnis": -0.3517599630180971
+     },
+     "trend_ab": {
+      "tage": 296,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 155,
+      "ergebnis": 0.7375711660029003
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 2.634149983422593,
+      "trades": 6
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 3.463604876720141,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.18824564856147796,
+      "trades": 2
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.5226195876163175,
+      "trades": 6
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 1.439134940956067,
+      "trades": 2
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.3038079651746366,
+      "trades": 4
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.15280656717606966,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": 27.843774159898654,
+    "oos_pf": 4.58603567844265,
+    "oos_trades": 30,
+    "top3_anteil_gewinn": 0.5857597463873554,
+    "erwartung_untergrenze_5pct": 0.051658457497686626,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5342558342890684,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 25.198035781616287,
+    "oos_pf": 4.4171689502386124,
+    "bestanden": true
+   }
+  },
+  "7 Volumen-Signal": {
+   "voll_mit_erstem_parameter": {
+    "netto": 14.201847603545374,
+    "cagr": 0.3765771984544255,
+    "max_dd": -0.6915655384477911,
+    "sharpe": 0.8642233633740707,
+    "sortino": 1.4375535029893944,
+    "trades": 42,
+    "trefferquote": 0.35714285714285715,
+    "profit_factor": 2.9690731319780714,
+    "erwartung": 0.11725316205234268,
+    "schnitt_gewinn": 0.495041540519219,
+    "schnitt_verlust": -0.0926292704292553,
+    "investiert": 0.1895109395109395,
+    "phasen": {
+     "wild": {
+      "tage": 1763,
+      "ergebnis": 9.538631322817562
+     },
+     "seitwaerts": {
+      "tage": 893,
+      "ergebnis": -0.32222338014403007
+     },
+     "trend_ab": {
+      "tage": 296,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 155,
+      "ergebnis": 1.1282643933068255
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "f": 3.0
+      },
+      "rendite": 0.09153730942090421,
+      "trades": 5
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 3.2529775941976453,
+      "trades": 6
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.31721881847490996,
+      "trades": 4
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 1.0152506125562857,
+      "trades": 5
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 1.9746194589850443,
+      "trades": 2
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.4695340310012923,
+      "trades": 7
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.2875284102807023,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": 6.1812290295594545,
+    "oos_pf": 2.89868874811919,
+    "oos_trades": 34,
+    "top3_anteil_gewinn": 0.6567988073356514,
+    "erwartung_untergrenze_5pct": 0.0024389600163961292,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.6915655384477915,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 5.425227651199461,
+    "oos_pf": 2.7774336839861866,
+    "bestanden": true
+   }
+  },
+  "9 Marktphasen-Strategie": {
+   "voll_mit_erstem_parameter": {
+    "netto": 0.07795881185486175,
+    "cagr": 0.008883734766137907,
+    "max_dd": -0.4897709126748837,
+    "sharpe": 0.16286528883901827,
+    "sortino": 0.24872571136130656,
+    "trades": 40,
+    "trefferquote": 0.45,
+    "profit_factor": 1.2815263715610679,
+    "erwartung": 0.014083141652741901,
+    "schnitt_gewinn": 0.14246083924052935,
+    "schnitt_verlust": -0.09095315637362965,
+    "investiert": 0.0974822466107166,
+    "phasen": {
+     "wild": {
+      "tage": 1753,
+      "ergebnis": -0.04816450194686128
+     },
+     "seitwaerts": {
+      "tage": 893,
+      "ergebnis": -0.4837231465242513
+     },
+     "trend_ab": {
+      "tage": 296,
+      "ergebnis": -0.019442848439988558
+     },
+     "trend_auf": {
+      "tage": 155,
+      "ergebnis": 1.2370964237421735
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.03689386498829195,
+      "trades": 3
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.32010886945367223,
+      "trades": 4
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": -0.27132074141251983,
+      "trades": 4
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.6155224204666188,
+      "trades": 6
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.2429799403812345,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": -0.11548600485817773,
+      "trades": 3
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.3054964205313043,
+      "trades": 8
+     }
+    ],
+    "oos_gesamt": 0.14281679157430194,
+    "oos_pf": 1.3493816410560033,
+    "oos_trades": 35,
+    "top3_anteil_gewinn": 0.5956007818108151,
+    "erwartung_untergrenze_5pct": -0.02767856001803744,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.41880418393623065,
+    "jahre_nicht_negativ": 3,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.03867424582014656,
+    "oos_pf": 1.2810931626928688,
+    "bestanden": false
+   }
+  },
+  "10 Mehrfach-Zeitrahmen (Woche+Tag)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 9.14960143169272,
+    "cagr": 0.3310364630087159,
+    "max_dd": -0.6417382578012836,
+    "sharpe": 0.7810065916926331,
+    "sortino": 1.2579258709610728,
+    "trades": 61,
+    "trefferquote": 0.2786885245901639,
+    "profit_factor": 2.3398745413782316,
+    "erwartung": 0.0793096752445388,
+    "schnitt_gewinn": 0.49697612108588357,
+    "schnitt_verlust": -0.08206145155779897,
+    "investiert": 0.2383367139959432,
+    "phasen": {
+     "wild": {
+      "tage": 1621,
+      "ergebnis": 12.1744276263617
+     },
+     "seitwaerts": {
+      "tage": 888,
+      "ergebnis": -0.6726895335089769
+     },
+     "trend_ab": {
+      "tage": 293,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 155,
+      "ergebnis": 1.3537337734354997
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 2.921174685477384,
+      "trades": 9
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 2.645486851235472,
+      "trades": 7
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.12312665593775429,
+      "trades": 1
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.5229269586791163,
+      "trades": 8
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 1.7621239925254786,
+      "trades": 3
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.5096487596841286,
+      "trades": 7
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.07694006630494377,
+      "trades": 2
+     }
+    ],
+    "oos_gesamt": 22.86536154405347,
+    "oos_pf": 3.6197132835255226,
+    "oos_trades": 37,
+    "top3_anteil_gewinn": 0.5376969448082232,
+    "erwartung_untergrenze_5pct": 0.03985808893491133,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.6421075803318711,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 20.208920183179284,
+    "oos_pf": 3.477177998997435,
+    "bestanden": true
+   }
+  }
+ },
+ "SOLUSDT": {
+  "_kaufen_halten_testzeitraum": {
+   "ab": "2022-01-01",
+   "rendite": -0.6517368479839161,
+   "max_dd": -0.9461632972188093
+  },
+  "Kaufen und Halten (Vergleich)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 15.604389333333273,
+    "cagr": 0.5588552292253839,
+    "max_dd": -0.9626992725584275,
+    "sharpe": 0.952059797653713,
+    "sortino": 1.5027516307669548,
+    "trades": 1,
+    "trefferquote": 1.0,
+    "profit_factor": Infinity,
+    "erwartung": 15.604389333333273,
+    "schnitt_gewinn": 15.604389333333273,
+    "schnitt_verlust": 0.0,
+    "investiert": 1.0,
+    "phasen": {
+     "wild": {
+      "tage": 1394,
+      "ergebnis": 17.074465463884742
+     },
+     "trend_auf": {
+      "tage": 128,
+      "ergebnis": 1.5607513697467308
+     },
+     "trend_ab": {
+      "tage": 147,
+      "ergebnis": -0.3104299643166957
+     },
+     "seitwaerts": {
+      "tage": 612,
+      "ergebnis": -0.437914234342749
+     }
+    }
+   },
+   "walk_forward": null,
+   "walk_forward_doppelte_kosten": null
+  },
+  "1 Trendfolge (Trend-Mix 50/100/200)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 1.1246012233782907,
+    "cagr": 0.13916733402618386,
+    "max_dd": -0.6125245415899712,
+    "sharpe": 0.5058688075713381,
+    "sortino": 0.8160823704266386,
+    "trades": 45,
+    "trefferquote": 0.17777777777777778,
+    "profit_factor": 3.676597731788445,
+    "erwartung": 0.07610079606798471,
+    "schnitt_gewinn": 0.587996493176589,
+    "schnitt_verlust": -0.03457935465819999,
+    "investiert": 0.4973945997157745,
+    "phasen": {
+     "wild": {
+      "tage": 1223,
+      "ergebnis": 0.5372981388806586
+     },
+     "trend_auf": {
+      "tage": 128,
+      "ergebnis": 1.7699107993622172
+     },
+     "trend_ab": {
+      "tage": 147,
+      "ergebnis": -0.08849751993584998
+     },
+     "seitwaerts": {
+      "tage": 612,
+      "ergebnis": -0.4477431384978995
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2022,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.3470165965549735,
+      "trades": 9
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 2.530202446410775,
+      "trades": 8
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.2781503501963991,
+      "trades": 10
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.12376206811312795,
+      "trades": 8
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.009734486675375242,
+      "trades": 13
+     }
+    ],
+    "oos_gesamt": 0.44385043886345343,
+    "oos_pf": 2.5294998330656524,
+    "oos_trades": 48,
+    "top3_anteil_gewinn": 0.9614728447090491,
+    "erwartung_untergrenze_5pct": -0.03155541278189311,
+    "oos_start": "2022-01-01",
+    "oos_max_dd": -0.5607151176279579,
+    "jahre_nicht_negativ": 1,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.287908013627459,
+    "oos_pf": 2.3849989574424373,
+    "bestanden": false
+   }
+  },
+  "2 Momentum": {
+   "voll_mit_erstem_parameter": {
+    "netto": 2.8918001933939954,
+    "cagr": 0.27208101806515206,
+    "max_dd": -0.8175361388517406,
+    "sharpe": 0.6917492847426842,
+    "sortino": 1.1111438898575519,
+    "trades": 80,
+    "trefferquote": 0.275,
+    "profit_factor": 2.617205343316521,
+    "erwartung": 0.06456514375424766,
+    "schnitt_gewinn": 0.3799601576407813,
+    "schnitt_verlust": -0.05506744771995475,
+    "investiert": 0.5046094129063562,
+    "phasen": {
+     "wild": {
+      "tage": 1173,
+      "ergebnis": 1.766664825079732
+     },
+     "trend_auf": {
+      "tage": 128,
+      "ergebnis": 2.0545339627928185
+     },
+     "trend_ab": {
+      "tage": 147,
+      "ergebnis": 0.12148644674728892
+     },
+     "seitwaerts": {
+      "tage": 612,
+      "ergebnis": -0.5774939327971784
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2022,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.31489272794750367,
+      "trades": 5
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": 6.137729302075438,
+      "trades": 5
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": 0.18488819559434821,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.29291622302034204,
+      "trades": 8
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.2184850863536889,
+      "trades": 2
+     }
+    ],
+    "oos_gesamt": 2.2018734775401008,
+    "oos_pf": 3.404570482025978,
+    "oos_trades": 27,
+    "top3_anteil_gewinn": 0.8754213546196575,
+    "erwartung_untergrenze_5pct": -0.03885936635563293,
+    "oos_start": "2022-01-01",
+    "oos_max_dd": -0.6571564728503124,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 1.9522181728203378,
+    "oos_pf": 3.2630416410951892,
+    "bestanden": false
+   }
+  },
+  "3 Ausbruch (Donchian)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 169.12782230466027,
+    "cagr": 1.2999615130551625,
+    "max_dd": -0.5549661618909298,
+    "sharpe": 1.5269192795622368,
+    "sortino": 2.753324386839814,
+    "trades": 45,
+    "trefferquote": 0.5555555555555556,
+    "profit_factor": 5.869766318002296,
+    "erwartung": 0.2410243128636576,
+    "schnitt_gewinn": 0.5229329996443867,
+    "schnitt_verlust": -0.11136154561225373,
+    "investiert": 0.34517992003553977,
+    "phasen": {
+     "wild": {
+      "tage": 1363,
+      "ergebnis": 96.17910447004103
+     },
+     "trend_auf": {
+      "tage": 128,
+      "ergebnis": 0.5455277241469187
+     },
+     "trend_ab": {
+      "tage": 147,
+      "ergebnis": -0.11991185897435896
+     },
+     "seitwaerts": {
+      "tage": 612,
+      "ergebnis": 0.2870620390904588
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2022,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.32728023280917573,
+      "trades": 4
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 5.109689368810711,
+      "trades": 7
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 1.2606977986650354,
+      "trades": 4
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.016413693911063065,
+      "trades": 4
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.09996634490730016,
+      "trades": 6
+     }
+    ],
+    "oos_gesamt": 7.500120604643541,
+    "oos_pf": 4.657648763229436,
+    "oos_trades": 25,
+    "top3_anteil_gewinn": 0.808185964156021,
+    "erwartung_untergrenze_5pct": -0.006274451859127584,
+    "oos_start": "2022-01-01",
+    "oos_max_dd": -0.5124634057912121,
+    "jahre_nicht_negativ": 3,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 6.849170304272995,
+    "oos_pf": 4.474909201711781,
+    "bestanden": true
+   }
+  },
+  "4 Ruecksetzer (Pullback)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 1.0295276947242247,
+    "cagr": 0.1301856061088662,
+    "max_dd": -0.18941943533342487,
+    "sharpe": 0.8301681776713439,
+    "sortino": 1.6328819354438464,
+    "trades": 22,
+    "trefferquote": 0.7727272727272727,
+    "profit_factor": 2.8183007019953816,
+    "erwartung": 0.035776072218581895,
+    "schnitt_gewinn": 0.07176092702856258,
+    "schnitt_verlust": -0.08657243413535247,
+    "investiert": 0.01989578398863098,
+    "phasen": {
+     "wild": {
+      "tage": 1223,
+      "ergebnis": 0.5498871319494574
+     },
+     "trend_auf": {
+      "tage": 128,
+      "ergebnis": 0.0
+     },
+     "trend_ab": {
+      "tage": 147,
+      "ergebnis": 0.08243957713213068
+     },
+     "seitwaerts": {
+      "tage": 612,
+      "ergebnis": 0.2097377875958517
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2022,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.06076588993110554,
+      "trades": 2
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "rsi": 20
+      },
+      "rendite": -0.054984919309799096,
+      "trades": 7
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.07539347248130435,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.21651889499425603,
+      "trades": 4
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.04943897046064416,
+      "trades": 2
+     }
+    ],
+    "oos_gesamt": 0.21858558896165592,
+    "oos_pf": 1.4828486570370543,
+    "oos_trades": 22,
+    "top3_anteil_gewinn": 0.44642252957795947,
+    "erwartung_untergrenze_5pct": -0.012521359873526433,
+    "oos_start": "2022-01-01",
+    "oos_max_dd": -0.15921996441083275,
+    "jahre_nicht_negativ": 3,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.28687846528784733,
+    "oos_pf": 1.8124858731205633,
+    "bestanden": false
+   }
+  },
+  "5 Mean Reversion (Bollinger)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.9605974824958708,
+    "cagr": -0.40330724429718323,
+    "max_dd": -0.9802185242423903,
+    "sharpe": -0.4766727333490882,
+    "sortino": -0.6716328237782939,
+    "trades": 117,
+    "trefferquote": 0.3504273504273504,
+    "profit_factor": 0.7672754081267287,
+    "erwartung": -0.0169234197965931,
+    "schnitt_gewinn": 0.15922055524912498,
+    "schnitt_verlust": -0.11194845896599363,
+    "investiert": 0.29440069991251094,
+    "phasen": {
+     "wild": {
+      "tage": 1394,
+      "ergebnis": -0.9000862409126138
+     },
+     "trend_auf": {
+      "tage": 128,
+      "ergebnis": 0.16001335280759665
+     },
+     "trend_ab": {
+      "tage": 147,
+      "ergebnis": -0.4630636651545684
+     },
+     "seitwaerts": {
+      "tage": 612,
+      "ergebnis": -0.5406096264038457
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2022,
+      "parameter": {
+       "k": 1.5
+      },
+      "rendite": -0.9112512962333543,
+      "trades": 27
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.03815111698325069,
+      "trades": 2
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.21594117927645795,
+      "trades": 3
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.15269377248253557,
+      "trades": 3
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.3269956678657322,
+      "trades": 11
+     }
+    ],
+    "oos_gesamt": -0.9588064237299676,
+    "oos_pf": 0.3372908811934009,
+    "oos_trades": 46,
+    "top3_anteil_gewinn": 0.46431752065740967,
+    "erwartung_untergrenze_5pct": -0.08832186847525116,
+    "oos_start": "2022-01-01",
+    "oos_max_dd": -0.9664773400833252,
+    "jahre_nicht_negativ": 1,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.9572657694885316,
+    "oos_pf": 0.2697456135634143,
+    "bestanden": false
+   }
+  },
+  "6 Volatilitaets-Ausbruch": {
+   "voll_mit_erstem_parameter": {
+    "netto": 124.74508172435473,
+    "cagr": 1.1823636521090202,
+    "max_dd": -0.5768710431413857,
+    "sharpe": 1.4687175517581494,
+    "sortino": 2.678783132243632,
+    "trades": 47,
+    "trefferquote": 0.46808510638297873,
+    "profit_factor": 5.0988997395408795,
+    "erwartung": 0.1976314559809917,
+    "schnitt_gewinn": 0.5252189949255363,
+    "schnitt_verlust": -0.0906455782902076,
+    "investiert": 0.2994250331711632,
+    "phasen": {
+     "wild": {
+      "tage": 1373,
+      "ergebnis": 53.1067242261132
+     },
+     "trend_auf": {
+      "tage": 128,
+      "ergebnis": 1.5775212079943346
+     },
+     "trend_ab": {
+      "tage": 147,
+      "ergebnis": -0.11991185897435896
+     },
+     "seitwaerts": {
+      "tage": 612,
+      "ergebnis": 0.024498554008640427
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2022,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.3263739859146768,
+      "trades": 5
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 2.8637808672027036,
+      "trades": 6
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 1.128332327139308,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 0.08162275975305144,
+      "trades": 7
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.12772435116852177,
+      "trades": 7
+     }
+    ],
+    "oos_gesamt": 4.226372322770318,
+    "oos_pf": 3.0694261185741634,
+    "oos_trades": 32,
+    "top3_anteil_gewinn": 0.6954341021594235,
+    "erwartung_untergrenze_5pct": 0.0051600307702568265,
+    "oos_start": "2022-01-01",
+    "oos_max_dd": -0.5066946538335204,
+    "jahre_nicht_negativ": 3,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 3.729163672279501,
+    "oos_pf": 2.9018202708131557,
+    "bestanden": true
+   }
+  },
+  "7 Volumen-Signal": {
+   "voll_mit_erstem_parameter": {
+    "netto": 53.87416327744443,
+    "cagr": 0.908936007700961,
+    "max_dd": -0.4562926220089517,
+    "sharpe": 1.3301628573404882,
+    "sortino": 2.538518756286734,
+    "trades": 31,
+    "trefferquote": 0.5483870967741935,
+    "profit_factor": 5.645518887110076,
+    "erwartung": 0.20720262646602458,
+    "schnitt_gewinn": 0.45917439576871183,
+    "schnitt_verlust": -0.09876309340152423,
+    "investiert": 0.21671826625386997,
+    "phasen": {
+     "wild": {
+      "tage": 1373,
+      "ergebnis": 36.886686190595434
+     },
+     "trend_auf": {
+      "tage": 128,
+      "ergebnis": 0.9887340723713645
+     },
+     "trend_ab": {
+      "tage": 147,
+      "ergebnis": -0.11991185897435885
+     },
+     "seitwaerts": {
+      "tage": 612,
+      "ergebnis": -0.17248017518874226
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2022,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.2575482169185961,
+      "trades": 4
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 1.7620512646251711,
+      "trades": 9
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.36092791319453243,
+      "trades": 3
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.025356306356785874,
+      "trades": 5
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 0.18508397656844977,
+      "trades": 2
+     }
+    ],
+    "oos_gesamt": 2.3912440457145925,
+    "oos_pf": 2.829794924528866,
+    "oos_trades": 23,
+    "top3_anteil_gewinn": 0.7345999903221831,
+    "erwartung_untergrenze_5pct": -0.010366987244445389,
+    "oos_start": "2022-01-01",
+    "oos_max_dd": -0.4562926220089517,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 2.1409734529232805,
+    "oos_pf": 2.699940381702447,
+    "bestanden": true
+   }
+  },
+  "9 Marktphasen-Strategie": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.0024083159493032413,
+    "cagr": -0.0003909033736403389,
+    "max_dd": -0.6280653518539414,
+    "sharpe": 0.1449542094115833,
+    "sortino": 0.2214549206862634,
+    "trades": 31,
+    "trefferquote": 0.2903225806451613,
+    "profit_factor": 1.3180520396673865,
+    "erwartung": 0.022467392467529407,
+    "schnitt_gewinn": 0.3207053675391254,
+    "schnitt_verlust": -0.09953905187994168,
+    "investiert": 0.13904931141714794,
+    "phasen": {
+     "wild": {
+      "tage": 1363,
+      "ergebnis": -0.05983071388077743
+     },
+     "trend_auf": {
+      "tage": 128,
+      "ergebnis": 1.4688886040647393
+     },
+     "trend_ab": {
+      "tage": 147,
+      "ergebnis": 0.0
+     },
+     "seitwaerts": {
+      "tage": 612,
+      "ergebnis": -0.5702209260341178
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2022,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.23424375135602338,
+      "trades": 3
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.2660220903492525,
+      "trades": 6
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.5075274158097862,
+      "trades": 8
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.09554519913516502,
+      "trades": 8
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": -0.32766072122566736,
+      "trades": 6
+     }
+    ],
+    "oos_gesamt": -0.11126475364562416,
+    "oos_pf": 1.2569138700706304,
+    "oos_trades": 31,
+    "top3_anteil_gewinn": 0.7451820996299736,
+    "erwartung_untergrenze_5pct": -0.04648330990088222,
+    "oos_start": "2022-01-01",
+    "oos_max_dd": -0.6164786206699708,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.20122888862058508,
+    "oos_pf": 1.2008517778302883,
+    "bestanden": false
+   }
+  },
+  "10 Mehrfach-Zeitrahmen (Woche+Tag)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 13.671418767153597,
+    "cagr": 0.5910634682776224,
+    "max_dd": -0.5399399275051313,
+    "sharpe": 1.0731633681122328,
+    "sortino": 1.857647394775535,
+    "trades": 44,
+    "trefferquote": 0.4090909090909091,
+    "profit_factor": 3.3352217225391234,
+    "erwartung": 0.13431708915423626,
+    "schnitt_gewinn": 0.46893001498154585,
+    "schnitt_verlust": -0.09733801334159348,
+    "investiert": 0.28422548555187116,
+    "phasen": {
+     "wild": {
+      "tage": 1223,
+      "ergebnis": 12.573972183687832
+     },
+     "trend_auf": {
+      "tage": 128,
+      "ergebnis": 0.7659633547101392
+     },
+     "trend_ab": {
+      "tage": 147,
+      "ergebnis": 0.0
+     },
+     "seitwaerts": {
+      "tage": 612,
+      "ergebnis": -0.3879548354701058
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2022,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.12233748643315889,
+      "trades": 1
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 1.0613558625744344,
+      "trades": 10
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.09661590856545854,
+      "trades": 10
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": -0.013851157460117447,
+      "trades": 6
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 0.00032148758774019903,
+      "trades": 7
+     }
+    ],
+    "oos_gesamt": 0.9571185402108566,
+    "oos_pf": 1.849601444063828,
+    "oos_trades": 34,
+    "top3_anteil_gewinn": 0.6659029536672403,
+    "erwartung_untergrenze_5pct": -0.021943995428420383,
+    "oos_start": "2022-01-01",
+    "oos_max_dd": -0.485987230572965,
+    "jahre_nicht_negativ": 3,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.7576698842390845,
+    "oos_pf": 1.755299053533068,
+    "bestanden": false
+   }
+  }
+ },
+ "DOGEUSDT": {
+  "_kaufen_halten_testzeitraum": {
+   "ab": "2021-01-01",
+   "rendite": 7.691901408450704,
+   "max_dd": -0.9353889420428517
+  },
+  "Kaufen und Halten (Vergleich)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 13.068477454337863,
+    "cagr": 0.42719131289517254,
+    "max_dd": -0.9353889420428518,
+    "sharpe": 0.6968781190995816,
+    "sortino": 1.9675908219561447,
+    "trades": 1,
+    "trefferquote": 1.0,
+    "profit_factor": Infinity,
+    "erwartung": 13.068477454337863,
+    "schnitt_gewinn": 13.068477454337863,
+    "schnitt_verlust": 0.0,
+    "investiert": 1.0,
+    "phasen": {
+     "trend_ab": {
+      "tage": 354,
+      "ergebnis": -0.7073193807037856
+     },
+     "seitwaerts": {
+      "tage": 914,
+      "ergebnis": 1.7271922218446023
+     },
+     "trend_auf": {
+      "tage": 168,
+      "ergebnis": 2.324535555908869
+     },
+     "wild": {
+      "tage": 1248,
+      "ergebnis": 5.3666722563483065
+     }
+    }
+   },
+   "walk_forward": null,
+   "walk_forward_doppelte_kosten": null
+  },
+  "1 Trendfolge (Trend-Mix 50/100/200)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 52.053068148778316,
+    "cagr": 0.779940410693581,
+    "max_dd": -0.8818454513243119,
+    "sharpe": 0.7526433420821559,
+    "sortino": 2.6620220474261522,
+    "trades": 53,
+    "trefferquote": 0.09433962264150944,
+    "profit_factor": 41.383380001829984,
+    "erwartung": 1.3190983662638056,
+    "schnitt_gewinn": 14.328685188144068,
+    "schnitt_verlust": -0.03606692768205509,
+    "investiert": 0.560461416070008,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 810,
+      "ergebnis": 0.33509346048638955
+     },
+     "trend_auf": {
+      "tage": 154,
+      "ergebnis": 2.247379229827125
+     },
+     "wild": {
+      "tage": 1248,
+      "ergebnis": 11.46170500112197
+     },
+     "trend_ab": {
+      "tage": 301,
+      "ergebnis": -0.012911671085190868
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2021,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 32.853194151907736,
+      "trades": 7
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": -0.3194565805994025,
+      "trades": 12
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": -0.08401511189382449,
+      "trades": 9
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": 1.1412485062534894,
+      "trades": 6
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": -0.39439403264696615,
+      "trades": 6
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": -0.20261117264794737,
+      "trades": 10
+     }
+    ],
+    "oos_gesamt": 20.82082491647945,
+    "oos_pf": 23.686848585763,
+    "oos_trades": 50,
+    "top3_anteil_gewinn": 0.9999736016417301,
+    "erwartung_untergrenze_5pct": -0.03532718466999925,
+    "oos_start": "2021-01-01",
+    "oos_max_dd": -0.886797940745606,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 18.314635264679342,
+    "oos_pf": 22.331016613438543,
+    "bestanden": false
+   }
+  },
+  "2 Momentum": {
+   "voll_mit_erstem_parameter": {
+    "netto": 11.860728350426834,
+    "cagr": 0.45988607326866693,
+    "max_dd": -0.9486156386423907,
+    "sharpe": 0.6559333886431459,
+    "sortino": 2.209091285913577,
+    "trades": 67,
+    "trefferquote": 0.26865671641791045,
+    "profit_factor": 6.826393631217184,
+    "erwartung": 0.344339255268417,
+    "schnitt_gewinn": 1.5016901726379004,
+    "schnitt_verlust": -0.08081006131629116,
+    "investiert": 0.4383116883116883,
+    "phasen": {
+     "wild": {
+      "tage": 1229,
+      "ergebnis": 6.575085801108607
+     },
+     "seitwaerts": {
+      "tage": 797,
+      "ergebnis": -0.31992573057659957
+     },
+     "trend_auf": {
+      "tage": 139,
+      "ergebnis": 1.8106827261889076
+     },
+     "trend_ab": {
+      "tage": 298,
+      "ergebnis": -0.11180189883152092
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2021,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 35.451747645346416,
+      "trades": 1
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.15373770869314896,
+      "trades": 2
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.44458008202295485,
+      "trades": 14
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": 2.405237872784079,
+      "trades": 2
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.5709562557793604,
+      "trades": 6
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.23768756875655905,
+      "trades": 3
+     }
+    ],
+    "oos_gesamt": 18.08212891156219,
+    "oos_pf": 16.36709880949385,
+    "oos_trades": 28,
+    "top3_anteil_gewinn": 0.9803413104043256,
+    "erwartung_untergrenze_5pct": -0.05141182075248972,
+    "oos_start": "2021-01-01",
+    "oos_max_dd": -0.9028808922000938,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 16.488837212106944,
+    "oos_pf": 15.923039081394304,
+    "bestanden": false
+   }
+  },
+  "3 Ausbruch (Donchian)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 32.90717650105689,
+    "cagr": 0.6235226188334653,
+    "max_dd": -0.6058863827045814,
+    "sharpe": 0.9197941602460086,
+    "sortino": 1.9519856427221656,
+    "trades": 48,
+    "trefferquote": 0.4791666666666667,
+    "profit_factor": 4.720485046436243,
+    "erwartung": 0.16143497206840796,
+    "schnitt_gewinn": 0.42746256470714566,
+    "schnitt_verlust": -0.08331041315923075,
+    "investiert": 0.30331574981160514,
+    "phasen": {
+     "trend_ab": {
+      "tage": 349,
+      "ergebnis": 0.0
+     },
+     "seitwaerts": {
+      "tage": 888,
+      "ergebnis": 3.4133348632005394
+     },
+     "trend_auf": {
+      "tage": 168,
+      "ergebnis": 2.713340208057087
+     },
+     "wild": {
+      "tage": 1248,
+      "ergebnis": 1.068997690451821
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2021,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 3.9320129910578396,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": -0.18043995308975358,
+      "trades": 6
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": 0.1400437977442457,
+      "trades": 6
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": 2.8559110522422073,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": -0.036131108290741065,
+      "trades": 6
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": -0.1427420837260568,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": 13.681925024862835,
+    "oos_pf": 5.019050809654746,
+    "oos_trades": 35,
+    "top3_anteil_gewinn": 0.8592306990728268,
+    "erwartung_untergrenze_5pct": -0.0027838207432088202,
+    "oos_start": "2021-01-01",
+    "oos_max_dd": -0.7385292204344502,
+    "jahre_nicht_negativ": 3,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 12.116512034407345,
+    "oos_pf": 4.809486486661192,
+    "bestanden": true
+   }
+  },
+  "4 Ruecksetzer (Pullback)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 2.652134951744166,
+    "cagr": 0.2069088122681244,
+    "max_dd": -0.46954024980297915,
+    "sharpe": 0.3590705484602639,
+    "sortino": 4.562655642033438,
+    "trades": 21,
+    "trefferquote": 0.47619047619047616,
+    "profit_factor": 5.0619647817757345,
+    "erwartung": 0.17685067266352839,
+    "schnitt_gewinn": 0.4628166520331159,
+    "schnitt_verlust": -0.08311839949064205,
+    "investiert": 0.01869530628480509,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 810,
+      "ergebnis": 0.05317365779396899
+     },
+     "trend_auf": {
+      "tage": 154,
+      "ergebnis": 0.0
+     },
+     "wild": {
+      "tage": 1248,
+      "ergebnis": 2.3979622605618944
+     },
+     "trend_ab": {
+      "tage": 301,
+      "ergebnis": 0.020535879427652226
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2021,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.4457204086569361,
+      "trades": 28
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.20700987523906245,
+      "trades": 3
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.0,
+      "trades": 0
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.054200440065892086,
+      "trades": 4
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.051282710158112366,
+      "trades": 3
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.0,
+      "trades": 0
+     }
+    ],
+    "oos_gesamt": -0.6056039196241307,
+    "oos_pf": 0.713012606115185,
+    "oos_trades": 38,
+    "top3_anteil_gewinn": 0.4183643916421734,
+    "erwartung_untergrenze_5pct": -0.04849095813990292,
+    "oos_start": "2021-01-01",
+    "oos_max_dd": -0.6850537929603158,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.6536912060561155,
+    "oos_pf": 0.667314304851129,
+    "bestanden": false
+   }
+  },
+  "5 Mean Reversion (Bollinger)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.4928425904221949,
+    "cagr": -0.08803827123308494,
+    "max_dd": -0.9233452234232608,
+    "sharpe": 0.22899565783316547,
+    "sortino": 1.0161289930772555,
+    "trades": 112,
+    "trefferquote": 0.41964285714285715,
+    "profit_factor": 1.3627491101656672,
+    "erwartung": 0.02109760181107411,
+    "schnitt_gewinn": 0.18886992480968223,
+    "schnitt_verlust": -0.10021469328022717,
+    "investiert": 0.3596132391223503,
+    "phasen": {
+     "trend_ab": {
+      "tage": 354,
+      "ergebnis": -0.6013454572973047
+     },
+     "seitwaerts": {
+      "tage": 914,
+      "ergebnis": -0.7274593383116728
+     },
+     "trend_auf": {
+      "tage": 168,
+      "ergebnis": 0.0
+     },
+     "wild": {
+      "tage": 1248,
+      "ergebnis": 3.667826998848934
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2021,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 2.168994156773976,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.27602563923507506,
+      "trades": 13
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.06758518797048829,
+      "trades": 10
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.18059141208794405,
+      "trades": 10
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.38303218614745804,
+      "trades": 11
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.4425868554704293,
+      "trades": 12
+     }
+    ],
+    "oos_gesamt": -0.3097802383234717,
+    "oos_pf": 1.621619561004102,
+    "oos_trades": 61,
+    "top3_anteil_gewinn": 0.7396351368155744,
+    "erwartung_untergrenze_5pct": -0.04015688443914146,
+    "oos_start": "2021-01-01",
+    "oos_max_dd": -0.913992977115568,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.43739445239278507,
+    "oos_pf": 1.5462353557592066,
+    "bestanden": false
+   }
+  },
+  "6 Volatilitaets-Ausbruch": {
+   "voll_mit_erstem_parameter": {
+    "netto": 25.529055354501352,
+    "cagr": 0.5669927475085534,
+    "max_dd": -0.7739063314648549,
+    "sharpe": 0.877546903602709,
+    "sortino": 1.9367685842096687,
+    "trades": 50,
+    "trefferquote": 0.42,
+    "profit_factor": 4.0164185893217885,
+    "erwartung": 0.16363372067021545,
+    "schnitt_gewinn": 0.5187652478137057,
+    "schnitt_verlust": -0.09353048864058788,
+    "investiert": 0.2484984984984985,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 895,
+      "ergebnis": 1.6094315693028292
+     },
+     "trend_ab": {
+      "tage": 352,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 168,
+      "ergebnis": 2.185137125248311
+     },
+     "wild": {
+      "tage": 1248,
+      "ergebnis": 2.191888702043608
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2021,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 4.810364100556357,
+      "trades": 9
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.26246295149819576,
+      "trades": 7
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.06898709195578046,
+      "trades": 6
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 2.3897321856416833,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": -0.16176663725313722,
+      "trades": 8
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "m": 1.0
+      },
+      "rendite": 0.05053532252400195,
+      "trades": 6
+     }
+    ],
+    "oos_gesamt": 10.909235406747435,
+    "oos_pf": 3.7143753443935688,
+    "oos_trades": 43,
+    "top3_anteil_gewinn": 0.7755403953311695,
+    "erwartung_untergrenze_5pct": 0.0008279233092052381,
+    "oos_start": "2021-01-01",
+    "oos_max_dd": -0.7739063314648551,
+    "jahre_nicht_negativ": 3,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 9.386582276832247,
+    "oos_pf": 3.5726092509397676,
+    "bestanden": true
+   }
+  },
+  "7 Volumen-Signal": {
+   "voll_mit_erstem_parameter": {
+    "netto": 11.905281520099807,
+    "cagr": 0.4196735390478121,
+    "max_dd": -0.8269542571831421,
+    "sharpe": 0.7667434570772395,
+    "sortino": 1.6734505560175397,
+    "trades": 51,
+    "trefferquote": 0.3333333333333333,
+    "profit_factor": 3.4982617650081447,
+    "erwartung": 0.15539006988058224,
+    "schnitt_gewinn": 0.6527680338454194,
+    "schnitt_verlust": -0.09329891210183631,
+    "investiert": 0.21246246246246248,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 895,
+      "ergebnis": 0.7926759504692509
+     },
+     "trend_ab": {
+      "tage": 352,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 168,
+      "ergebnis": 2.0093444530828486
+     },
+     "wild": {
+      "tage": 1248,
+      "ergebnis": 1.3921796420052677
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2021,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": 1.337580638905607,
+      "trades": 11
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.38609266699107014,
+      "trades": 9
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "f": 2.0
+      },
+      "rendite": -0.27277473557916143,
+      "trades": 7
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "f": 3.0
+      },
+      "rendite": 3.893179576372825,
+      "trades": 3
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "f": 3.0
+      },
+      "rendite": -0.10713438702129385,
+      "trades": 3
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "f": 3.0
+      },
+      "rendite": 0.04035016536721492,
+      "trades": 4
+     }
+    ],
+    "oos_gesamt": 3.743459238179347,
+    "oos_pf": 3.453328033312554,
+    "oos_trades": 37,
+    "top3_anteil_gewinn": 0.9046944592819988,
+    "erwartung_untergrenze_5pct": -0.037602031440639776,
+    "oos_start": "2021-01-01",
+    "oos_max_dd": -0.8269542571831422,
+    "jahre_nicht_negativ": 3,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 3.1713799467191093,
+    "oos_pf": 3.316339237216001,
+    "bestanden": true
+   }
+  },
+  "9 Marktphasen-Strategie": {
+   "voll_mit_erstem_parameter": {
+    "netto": 1.3102763178148322,
+    "cagr": 0.12205479687822951,
+    "max_dd": -0.37761671150546317,
+    "sharpe": 0.48511812358237166,
+    "sortino": 0.9043107068283934,
+    "trades": 38,
+    "trefferquote": 0.3684210526315789,
+    "profit_factor": 1.7824848435293679,
+    "erwartung": 0.03660554047478276,
+    "schnitt_gewinn": 0.2263353014577759,
+    "schnitt_verlust": -0.07407015343196324,
+    "investiert": 0.17520723436322533,
+    "phasen": {
+     "trend_ab": {
+      "tage": 349,
+      "ergebnis": -0.10592922413617278
+     },
+     "seitwaerts": {
+      "tage": 888,
+      "ergebnis": -0.1344807536555287
+     },
+     "trend_auf": {
+      "tage": 168,
+      "ergebnis": 2.266441817873627
+     },
+     "wild": {
+      "tage": 1248,
+      "ergebnis": -0.08601226003910145
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2021,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.14811164827325574,
+      "trades": 1
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.915492769291546,
+      "trades": 5
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.16306053198391224,
+      "trades": 8
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.45055938738104273,
+      "trades": 10
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.23623712573996136,
+      "trades": 2
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.32377236927650144,
+      "trades": 7
+     }
+    ],
+    "oos_gesamt": 0.656103417694619,
+    "oos_pf": 1.6002502093119002,
+    "oos_trades": 33,
+    "top3_anteil_gewinn": 0.5303929832324433,
+    "erwartung_untergrenze_5pct": -0.019662853836902753,
+    "oos_start": "2021-01-01",
+    "oos_max_dd": -0.36927511641043764,
+    "jahre_nicht_negativ": 3,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.4884532289379522,
+    "oos_pf": 1.507168789527945,
+    "bestanden": true
+   }
+  },
+  "10 Mehrfach-Zeitrahmen (Woche+Tag)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 16.096909729580116,
+    "cagr": 0.5100925063275497,
+    "max_dd": -0.7921540992240625,
+    "sharpe": 0.8359089551071828,
+    "sortino": 1.8174193483213685,
+    "trades": 51,
+    "trefferquote": 0.3333333333333333,
+    "profit_factor": 4.116876249941178,
+    "erwartung": 0.15663114794062452,
+    "schnitt_gewinn": 0.6206512558558743,
+    "schnitt_verlust": -0.0753789060170004,
+    "investiert": 0.23349244232299124,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 810,
+      "ergebnis": 0.5985762819624374
+     },
+     "trend_auf": {
+      "tage": 154,
+      "ergebnis": 2.3970597463579386
+     },
+     "wild": {
+      "tage": 1248,
+      "ergebnis": 2.148335949531956
+     },
+     "trend_ab": {
+      "tage": 301,
+      "ergebnis": 0.0
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2021,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": 3.5427774051307974,
+      "trades": 10
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": -0.15552357699061758,
+      "trades": 6
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": -0.24259445129568136,
+      "trades": 8
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 3.578743991595786,
+      "trades": 5
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.26139525303806155,
+      "trades": 5
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.18042400895576294,
+      "trades": 3
+     }
+    ],
+    "oos_gesamt": 7.053509071869755,
+    "oos_pf": 4.143349541514083,
+    "oos_trades": 37,
+    "top3_anteil_gewinn": 0.8838605925142846,
+    "erwartung_untergrenze_5pct": -0.01719911707929709,
+    "oos_start": "2021-01-01",
+    "oos_max_dd": -0.792154099224063,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 6.157064917602976,
+    "oos_pf": 3.972080886570012,
+    "bestanden": false
+   }
+  }
+ },
+ "LTCUSDT": {
+  "_kaufen_halten_testzeitraum": {
+   "ab": "2020-01-01",
+   "rendite": -0.1374339259971168,
+   "max_dd": -0.9167612171222279
+  },
+  "Kaufen und Halten (Vergleich)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.8684062041116016,
+    "cagr": -0.20191745160326158,
+    "max_dd": -0.9344318181818183,
+    "sharpe": 0.20562987080172732,
+    "sortino": 0.29675833869301627,
+    "trades": 1,
+    "trefferquote": 0.0,
+    "profit_factor": 0.0,
+    "erwartung": -0.8684062041116016,
+    "schnitt_gewinn": 0.0,
+    "schnitt_verlust": -0.8684062041116016,
+    "investiert": 1.0,
+    "phasen": {
+     "wild": {
+      "tage": 1522,
+      "ergebnis": -0.8285864160931509
+     },
+     "seitwaerts": {
+      "tage": 1225,
+      "ergebnis": 1.7114301337360365
+     },
+     "trend_ab": {
+      "tage": 298,
+      "ergebnis": -0.6482145553831836
+     },
+     "trend_auf": {
+      "tage": 208,
+      "ergebnis": -0.05808432475116321
+     }
+    }
+   },
+   "walk_forward": null,
+   "walk_forward_doppelte_kosten": null
+  },
+  "1 Trendfolge (Trend-Mix 50/100/200)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.5291731236508451,
+    "cagr": -0.08531900038583484,
+    "max_dd": -0.9445846105510366,
+    "sharpe": 0.1486088225588723,
+    "sortino": 0.21124001748796822,
+    "trades": 94,
+    "trefferquote": 0.05319148936170213,
+    "profit_factor": 1.2805038379705473,
+    "erwartung": 0.008563150906173524,
+    "schnitt_gewinn": 0.7349089280931584,
+    "schnitt_verlust": -0.032242791632421136,
+    "investiert": 0.5167045085955239,
+    "phasen": {
+     "wild": {
+      "tage": 1369,
+      "ergebnis": -0.33118345910225766
+     },
+     "seitwaerts": {
+      "tage": 1223,
+      "ergebnis": -0.08080731507643579
+     },
+     "trend_ab": {
+      "tage": 282,
+      "ergebnis": -0.18014207685295902
+     },
+     "trend_auf": {
+      "tage": 208,
+      "ergebnis": -0.0658662078496246
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.5810231576616314,
+      "trades": 17
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.09574573055849789,
+      "trades": 6
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": -0.44946550779437355,
+      "trades": 12
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.35608738787145255,
+      "trades": 10
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 0.016645991989777897,
+      "trades": 18
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.5788196564880899,
+      "trades": 13
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.07168745244696362,
+      "trades": 13
+     }
+    ],
+    "oos_gesamt": -0.7985476525856418,
+    "oos_pf": 0.7388619977645993,
+    "oos_trades": 89,
+    "top3_anteil_gewinn": 0.890618001867621,
+    "erwartung_untergrenze_5pct": -0.033704892504927114,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.9559905264373888,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.8381815654958752,
+    "oos_pf": 0.6879623843875466,
+    "bestanden": false
+   }
+  },
+  "2 Momentum": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.36872346130979783,
+    "cagr": -0.05385466098970493,
+    "max_dd": -0.9465735178279144,
+    "sharpe": 0.24791226533529515,
+    "sortino": 0.3586794496442121,
+    "trades": 92,
+    "trefferquote": 0.25,
+    "profit_factor": 1.505788209890771,
+    "erwartung": 0.023539909554237386,
+    "schnitt_gewinn": 0.2803238001638721,
+    "schnitt_verlust": -0.06205472064897418,
+    "investiert": 0.47576656775469833,
+    "phasen": {
+     "wild": {
+      "tage": 1342,
+      "ergebnis": -0.5730159831578627
+     },
+     "seitwaerts": {
+      "tage": 1206,
+      "ergebnis": 1.317152582149133
+     },
+     "trend_ab": {
+      "tage": 276,
+      "ergebnis": -0.2331649046524622
+     },
+     "trend_auf": {
+      "tage": 208,
+      "ergebnis": -0.16794618301541742
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 0.2774529083031294,
+      "trades": 11
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": -0.1479774454898971,
+      "trades": 9
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": -0.5201929456957747,
+      "trades": 16
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.20988189687617498,
+      "trades": 11
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": 0.18321118393245395,
+      "trades": 7
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.6414365224701165,
+      "trades": 11
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "l": 120
+      },
+      "rendite": -0.20313343773216086,
+      "trades": 1
+     }
+    ],
+    "oos_gesamt": -0.8605018163384646,
+    "oos_pf": 0.7522465581777465,
+    "oos_trades": 66,
+    "top3_anteil_gewinn": 0.77421676542606,
+    "erwartung_untergrenze_5pct": -0.051350948585149686,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.9649684539505515,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.8858675885518281,
+    "oos_pf": 0.7133616534313082,
+    "bestanden": false
+   }
+  },
+  "3 Ausbruch (Donchian)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.6915738054861924,
+    "cagr": -0.12471974297768929,
+    "max_dd": -0.8941913585586556,
+    "sharpe": 0.002652282759160129,
+    "sortino": 0.004006138192784459,
+    "trades": 75,
+    "trefferquote": 0.30666666666666664,
+    "profit_factor": 0.9526474941636572,
+    "erwartung": -0.0028144859770702774,
+    "schnitt_gewinn": 0.1846382944025469,
+    "schnitt_verlust": -0.0857262926834394,
+    "investiert": 0.32454235184610614,
+    "phasen": {
+     "wild": {
+      "tage": 1491,
+      "ergebnis": -0.6331684756353778
+     },
+     "seitwaerts": {
+      "tage": 1225,
+      "ergebnis": 0.13738353106051804
+     },
+     "trend_ab": {
+      "tage": 298,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 208,
+      "ergebnis": -0.2607732580314509
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "n": 55,
+       "m": 10
+      },
+      "rendite": 0.4167019608101854,
+      "trades": 6
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "n": 55,
+       "m": 10
+      },
+      "rendite": -0.4932409873964464,
+      "trades": 7
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.3911464527398957,
+      "trades": 6
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.3646867128628416,
+      "trades": 8
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.04956059723392903,
+      "trades": 5
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.4403860120300479,
+      "trades": 8
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.02220581544500666,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": -0.8332694502529716,
+    "oos_pf": 0.5454463023153796,
+    "oos_trades": 45,
+    "top3_anteil_gewinn": 0.4968195399616286,
+    "erwartung_untergrenze_5pct": -0.060959629388476835,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.9303578813748589,
+    "jahre_nicht_negativ": 3,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.856539552067447,
+    "oos_pf": 0.5164907880316187,
+    "bestanden": false
+   }
+  },
+  "4 Ruecksetzer (Pullback)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 0.0483606491942854,
+    "cagr": 0.005606998696209287,
+    "max_dd": -0.29088373757375197,
+    "sharpe": 0.11041837927561476,
+    "sortino": 0.16642614153147145,
+    "trades": 17,
+    "trefferquote": 0.5294117647058824,
+    "profit_factor": 1.2063502796423329,
+    "erwartung": 0.007277951554631016,
+    "schnitt_gewinn": 0.0803681441534471,
+    "schnitt_verlust": -0.07494851511903708,
+    "investiert": 0.01167693804735647,
+    "phasen": {
+     "wild": {
+      "tage": 1369,
+      "ergebnis": -0.021457444437291584
+     },
+     "seitwaerts": {
+      "tage": 1223,
+      "ergebnis": 0.005326139144742559
+     },
+     "trend_ab": {
+      "tage": 282,
+      "ergebnis": 0.05671024852630224
+     },
+     "trend_auf": {
+      "tage": 208,
+      "ergebnis": 0.008481880662293051
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.0,
+      "trades": 0
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.0975301009673758,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.013232676479468353,
+      "trades": 1
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.023866524506251152,
+      "trades": 2
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.03387573293029855,
+      "trades": 1
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": -0.07573990337722258,
+      "trades": 2
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "rsi": 10
+      },
+      "rendite": 0.02068026417036095,
+      "trades": 1
+     }
+    ],
+    "oos_gesamt": -0.15216965952048678,
+    "oos_pf": 0.6841053506070726,
+    "oos_trades": 12,
+    "top3_anteil_gewinn": 0.7867944094534662,
+    "erwartung_untergrenze_5pct": -0.04289380783349083,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.29088373757375197,
+    "jahre_nicht_negativ": 3,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.18527948141232153,
+    "oos_pf": 0.6118901719119292,
+    "bestanden": false
+   }
+  },
+  "5 Mean Reversion (Bollinger)": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.9617403190660002,
+    "cagr": -0.3062199783107963,
+    "max_dd": -0.9810482829553435,
+    "sharpe": -0.46574664576736846,
+    "sortino": -0.621010741898262,
+    "trades": 148,
+    "trefferquote": 0.4594594594594595,
+    "profit_factor": 0.7328055214435842,
+    "erwartung": -0.0157033406999554,
+    "schnitt_gewinn": 0.09373593364119234,
+    "schnitt_verlust": -0.10872672388993099,
+    "investiert": 0.3370165745856354,
+    "phasen": {
+     "wild": {
+      "tage": 1522,
+      "ergebnis": -0.9136614049814585
+     },
+     "seitwaerts": {
+      "tage": 1225,
+      "ergebnis": -0.172219931549338
+     },
+     "trend_ab": {
+      "tage": 298,
+      "ergebnis": -0.46467022230455346
+     },
+     "trend_auf": {
+      "tage": 208,
+      "ergebnis": 0.0
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.04390149069049287,
+      "trades": 3
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.11832552331821833,
+      "trades": 7
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.49150771794316717,
+      "trades": 14
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.2144174723729575,
+      "trades": 7
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.23999006167894055,
+      "trades": 6
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": 0.04174064924298326,
+      "trades": 5
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "k": 2.5
+      },
+      "rendite": -0.14773607800287003,
+      "trades": 6
+     }
+    ],
+    "oos_gesamt": -0.20634446997581102,
+    "oos_pf": 1.0386533911697005,
+    "oos_trades": 48,
+    "top3_anteil_gewinn": 0.2939320912757697,
+    "erwartung_untergrenze_5pct": -0.02460359922107575,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5944318856112927,
+    "jahre_nicht_negativ": 5,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.32476752937278563,
+    "oos_pf": 0.9776046846957906,
+    "bestanden": false
+   }
+  },
+  "6 Volatilitaets-Ausbruch": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.4821278521262222,
+    "cagr": -0.07159765179220823,
+    "max_dd": -0.8583910621113833,
+    "sharpe": 0.08301611721913102,
+    "sortino": 0.12416975020330233,
+    "trades": 64,
+    "trefferquote": 0.328125,
+    "profit_factor": 1.0291250075420897,
+    "erwartung": 0.0017281017549392857,
+    "schnitt_gewinn": 0.18609387344728362,
+    "schnitt_verlust": -0.08831099604829865,
+    "investiert": 0.244045777915249,
+    "phasen": {
+     "wild": {
+      "tage": 1501,
+      "ergebnis": -0.5444791955930774
+     },
+     "seitwaerts": {
+      "tage": 1225,
+      "ergebnis": 0.571844259114221
+     },
+     "trend_ab": {
+      "tage": 298,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 208,
+      "ergebnis": -0.2767227174698359
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 1.279999607047205,
+      "trades": 5
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.6685217338437883,
+      "trades": 8
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.06426599903228947,
+      "trades": 3
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.17384823337443456,
+      "trades": 3
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.08173289852441878,
+      "trades": 6
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.20224531532596568,
+      "trades": 5
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.16387063369425414,
+      "trades": 3
+     }
+    ],
+    "oos_gesamt": -0.5018671580693215,
+    "oos_pf": 0.8501976050725539,
+    "oos_trades": 33,
+    "top3_anteil_gewinn": 0.6649993119511183,
+    "erwartung_untergrenze_5pct": -0.05318135354905226,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.8617712095020975,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.5536366134006164,
+    "oos_pf": 0.806820304958794,
+    "bestanden": false
+   }
+  },
+  "7 Volumen-Signal": {
+   "voll_mit_erstem_parameter": {
+    "netto": -0.18373495513278493,
+    "cagr": -0.022659495617949776,
+    "max_dd": -0.802091636328895,
+    "sharpe": 0.17191995434897392,
+    "sortino": 0.26016515508973936,
+    "trades": 49,
+    "trefferquote": 0.3469387755102041,
+    "profit_factor": 1.1409234824187113,
+    "erwartung": 0.00792518720516058,
+    "schnitt_gewinn": 0.18493956873003484,
+    "schnitt_verlust": -0.08611370297992887,
+    "investiert": 0.18589545313949893,
+    "phasen": {
+     "wild": {
+      "tage": 1501,
+      "ergebnis": -0.53074151633494
+     },
+     "seitwaerts": {
+      "tage": 1225,
+      "ergebnis": 0.8663884500272478
+     },
+     "trend_ab": {
+      "tage": 298,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 208,
+      "ergebnis": -0.06799760609249528
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "f": 3.0
+      },
+      "rendite": 0.6148455990957524,
+      "trades": 4
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "f": 3.0
+      },
+      "rendite": -0.27891740721452496,
+      "trades": 3
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "f": 3.0
+      },
+      "rendite": -0.19595459728056508,
+      "trades": 2
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "f": 3.0
+      },
+      "rendite": -0.1033709515187502,
+      "trades": 1
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "f": 3.0
+      },
+      "rendite": 0.21128565043647218,
+      "trades": 4
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "f": 3.0
+      },
+      "rendite": -0.25055923827391613,
+      "trades": 4
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "f": 3.0
+      },
+      "rendite": -0.19616807032713768,
+      "trades": 2
+     }
+    ],
+    "oos_gesamt": -0.38742604218462184,
+    "oos_pf": 0.7877095125463947,
+    "oos_trades": 20,
+    "top3_anteil_gewinn": 0.8284547648727196,
+    "erwartung_untergrenze_5pct": -0.06469267011686794,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.708124337514838,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.4279211862561446,
+    "oos_pf": 0.7483530817965096,
+    "bestanden": false
+   }
+  },
+  "9 Marktphasen-Strategie": {
+   "voll_mit_erstem_parameter": {
+    "netto": 0.26401213238700505,
+    "cagr": 0.026888235119918225,
+    "max_dd": -0.5668693462190968,
+    "sharpe": 0.24488602270239507,
+    "sortino": 0.37018867008962536,
+    "trades": 47,
+    "trefferquote": 0.425531914893617,
+    "profit_factor": 1.2896419636866578,
+    "erwartung": 0.01425501201233773,
+    "schnitt_gewinn": 0.14915682246948933,
+    "schnitt_verlust": -0.08567225499295975,
+    "investiert": 0.18181818181818182,
+    "phasen": {
+     "wild": {
+      "tage": 1491,
+      "ergebnis": -0.10045533248865968
+     },
+     "seitwaerts": {
+      "tage": 1225,
+      "ergebnis": 0.6506699521939254
+     },
+     "trend_ab": {
+      "tage": 298,
+      "ergebnis": -0.048945175991114476
+     },
+     "trend_auf": {
+      "tage": 208,
+      "ergebnis": -0.10491823298215086
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.17788749670259052,
+      "trades": 4
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.19104211860283415,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.3449138348549212,
+      "trades": 8
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.22586552617211952,
+      "trades": 7
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.7067578521732367,
+      "trades": 6
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.08720918047239845,
+      "trades": 5
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.11252792456178196,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": 0.1716165132562073,
+    "oos_pf": 1.2723949528452785,
+    "oos_trades": 40,
+    "top3_anteil_gewinn": 0.4146838551049796,
+    "erwartung_untergrenze_5pct": -0.02235150319935588,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.5529211979272883,
+    "jahre_nicht_negativ": 4,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.029533055798555363,
+    "oos_pf": 1.1967907157034101,
+    "bestanden": false
+   }
+  },
+  "10 Mehrfach-Zeitrahmen (Woche+Tag)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 0.7000771200677247,
+    "cagr": 0.06484268441029628,
+    "max_dd": -0.7646788875617989,
+    "sharpe": 0.3685189824780575,
+    "sortino": 0.5830023350838512,
+    "trades": 63,
+    "trefferquote": 0.3333333333333333,
+    "profit_factor": 1.4288734750823118,
+    "erwartung": 0.019647642172988308,
+    "schnitt_gewinn": 0.19637955980026606,
+    "schnitt_verlust": -0.06871831664065056,
+    "investiert": 0.24716185533571197,
+    "phasen": {
+     "wild": {
+      "tage": 1369,
+      "ergebnis": -0.256602496804859
+     },
+     "seitwaerts": {
+      "tage": 1223,
+      "ergebnis": 1.7582122267137894
+     },
+     "trend_ab": {
+      "tage": 282,
+      "ergebnis": 0.0
+     },
+     "trend_auf": {
+      "tage": 208,
+      "ergebnis": -0.17087531526557165
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 2020,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.6127943398029185,
+      "trades": 7
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.2715018325102023,
+      "trades": 8
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": -0.1043974258007132,
+      "trades": 7
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.3127825805807707,
+      "trades": 8
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.27889165633595603,
+      "trades": 6
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.3266545546578564,
+      "trades": 8
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.02587561547493844,
+      "trades": 3
+     }
+    ],
+    "oos_gesamt": -0.39339911105478576,
+    "oos_pf": 0.9509357600499634,
+    "oos_trades": 47,
+    "top3_anteil_gewinn": 0.511455496644816,
+    "erwartung_untergrenze_5pct": -0.03321103173583434,
+    "oos_start": "2020-01-01",
+    "oos_max_dd": -0.7841214649669497,
+    "jahre_nicht_negativ": 2,
+    "bestanden": false
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.4668954300607754,
+    "oos_pf": 0.8992363576677471,
+    "bestanden": false
+   }
+  }
+ }
+}

@@ -99,7 +99,7 @@ def _geschichte(z):
             f"(ueber 1 = Plus). Die Bots steigen in einer Phase nicht ein, in der ihre Regel frueher mit mind. 30 Trades "
             f"verloren hat.</p>" + "".join(teile))
 
-def erstellen(st, ordner, datei="uebersicht.html"):
+def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
     import dauer_arena as d, historie
     zeugnis = historie.laden(d.ZEUGNIS_DATEI)
     e = html.escape
@@ -181,7 +181,7 @@ def erstellen(st, ordner, datei="uebersicht.html"):
 
     g = a.get("gemeinschaft", {})
     sperren = ", ".join(e(k.replace("USDT|", " ")) for k in sorted(g.get("gesperrt_bis", {})))
-    weitere = []
+    weitere = [e(x) for x in extra_texte if x]
     try:
         import arena, nebenkonto
         for x in (arena.text(st, kurz=False), nebenkonto.text(st)):
@@ -237,7 +237,7 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 <h2>Friedhof</h2>{friedhof}
 <details><summary>Gemeinsam gelernt ({g.get('sperren_gesamt', 0)} Sperren bisher)</summary><p>{('Gerade fuer alle gesperrt: ' + sperren) if sperren else 'Zurzeit keine Sperre.'}</p>
 <p class="leise">Verlieren alle Bots zusammen 7 von 10 Trades auf einem Coin in einer Richtung, ist diese Kombination 24 Stunden fuer alle gesperrt.</p></details>
-<details><summary>Weitere Spielgeld-Konten (taeglich)</summary>{''.join(f'<pre>{w}</pre>' for w in weitere) or '-'}</details>
+<details open><summary>Bitcoin-Hauptbot und taegliche Konten</summary>{''.join(f'<pre>{w}</pre>' for w in weitere) or '-'}</details>
 <p class="leise">Die Bots entscheiden bei jeder neuen 4-Stunden-Kerze (6x am Tag). Kurse und Plus/Minus der offenen Positionen laufen hier live mit.
 Am PC laedt sich die Seite alle 5 Minuten neu und zeigt dann auch neue Trades.</p>
 <script>

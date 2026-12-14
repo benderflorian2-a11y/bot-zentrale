@@ -1,0 +1,2739 @@
+{
+ "NASDAQ100": {
+  "_kaufen_halten_testzeitraum": {
+   "ab": "1992-01-02",
+   "rendite": 79.54845966943635,
+   "max_dd": -0.8289721195477743
+  },
+  "Kaufen und Halten (Vergleich)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 204.7966057537408,
+    "cagr": 0.13900018769870437,
+    "max_dd": -0.8289721195477742,
+    "sharpe": 0.6284422992563939,
+    "sortino": 0.9037924499974589,
+    "trades": 1,
+    "trefferquote": 1.0,
+    "profit_factor": Infinity,
+    "erwartung": 204.7966057537408,
+    "schnitt_gewinn": 204.7966057537408,
+    "schnitt_verlust": 0.0,
+    "investiert": 1.0,
+    "phasen": {
+     "trend_auf": {
+      "tage": 2603,
+      "ergebnis": 1.8181501838301868
+     },
+     "seitwaerts": {
+      "tage": 6985,
+      "ergebnis": 27.737863554209166
+     },
+     "trend_ab": {
+      "tage": 631,
+      "ergebnis": 1.6006791051956175
+     },
+     "wild": {
+      "tage": 66,
+      "ergebnis": -0.08385555150382451
+     }
+    }
+   },
+   "walk_forward": null,
+   "walk_forward_doppelte_kosten": null
+  },
+  "1 Trendfolge (Trend-Mix 50/100/200)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 45.36031339743737,
+    "cagr": 0.10029598641041493,
+    "max_dd": -0.4409542345466966,
+    "sharpe": 0.6696843837447777,
+    "sortino": 0.9457904693654353,
+    "trades": 149,
+    "trefferquote": 0.3624161073825503,
+    "profit_factor": 4.191781585690333,
+    "erwartung": 0.034350348339339386,
+    "schnitt_gewinn": 0.1244770062610808,
+    "schnitt_verlust": -0.016879541426703098,
+    "investiert": 0.8290657439446367,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 6917,
+      "ergebnis": 19.82283899657076
+     },
+     "trend_auf": {
+      "tage": 2539,
+      "ergebnis": 1.274293636330833
+     },
+     "trend_ab": {
+      "tage": 592,
+      "ergebnis": 0.05316098853158291
+     },
+     "wild": {
+      "tage": 66,
+      "ergebnis": -0.07046633696338112
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 1992,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": 0.03311790940325632,
+      "trades": 12
+     },
+     {
+      "jahr": 1993,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": -0.0411525369689385,
+      "trades": 6
+     },
+     {
+      "jahr": 1994,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": -0.01321255943279287,
+      "trades": 8
+     },
+     {
+      "jahr": 1995,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": 0.3432296816609981,
+      "trades": 1
+     },
+     {
+      "jahr": 1996,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": 0.25330288551401803,
+      "trades": 5
+     },
+     {
+      "jahr": 1997,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": 0.17774731088734064,
+      "trades": 2
+     },
+     {
+      "jahr": 1998,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": 0.48741986394112,
+      "trades": 5
+     },
+     {
+      "jahr": 1999,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": 0.7554160150621672,
+      "trades": 1
+     },
+     {
+      "jahr": 2000,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": -0.23215354248582887,
+      "trades": 10
+     },
+     {
+      "jahr": 2001,
+      "parameter": {
+       "stop": 0.08
+      },
+      "rendite": -0.09482743229020707,
+      "trades": 7
+     },
+     {
+      "jahr": 2002,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.05738554585482991,
+      "trades": 6
+     },
+     {
+      "jahr": 2003,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.31998658021876736,
+      "trades": 7
+     },
+     {
+      "jahr": 2004,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.02988477336181128,
+      "trades": 8
+     },
+     {
+      "jahr": 2005,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.03758536554040348,
+      "trades": 8
+     },
+     {
+      "jahr": 2006,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.02202234681982307,
+      "trades": 2
+     },
+     {
+      "jahr": 2007,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.04410308514536987,
+      "trades": 1
+     },
+     {
+      "jahr": 2008,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.07687656321734593,
+      "trades": 6
+     },
+     {
+      "jahr": 2009,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.4102506613402155,
+      "trades": 5
+     },
+     {
+      "jahr": 2010,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.023915045006690727,
+      "trades": 8
+     },
+     {
+      "jahr": 2011,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.13296750361464438,
+      "trades": 9
+     },
+     {
+      "jahr": 2012,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.05138308384991386,
+      "trades": 6
+     },
+     {
+      "jahr": 2013,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.2731926779319924,
+      "trades": 1
+     },
+     {
+      "jahr": 2014,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.0756593923294735,
+      "trades": 2
+     },
+     {
+      "jahr": 2015,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.08102224603876684,
+      "trades": 2
+     },
+     {
+      "jahr": 2016,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.03761201090719801,
+      "trades": 8
+     },
+     {
+      "jahr": 2017,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.2796228761391042,
+      "trades": 1
+     },
+     {
+      "jahr": 2018,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": -0.004227277187289213,
+      "trades": 4
+     },
+     {
+      "jahr": 2019,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.13633279974723722,
+      "trades": 2
+     },
+     {
+      "jahr": 2020,
+      "parameter": {
+       "stop": 0.12
+      },
+      "rendite": 0.3585085458509507,
+      "trades": 3
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 0.18181486673211844,
+      "trades": 1
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": -0.1846753322664927,
+      "trades": 7
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 0.3085403628783512,
+      "trades": 2
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 0.18257163340241678,
+      "trades": 1
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 0.14819809566342745,
+      "trades": 2
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "stop": 0.15
+      },
+      "rendite": 0.02548801695866154,
+      "trades": 3
+     }
+    ],
+    "oos_gesamt": 21.160850595330093,
+    "oos_pf": 2.7129021227989396,
+    "oos_trades": 162,
+    "top3_anteil_gewinn": 0.26865222772312036,
+    "erwartung_untergrenze_5pct": 0.010589937916205569,
+    "oos_start": "1992-01-02",
+    "oos_max_dd": -0.3870264405636865,
+    "jahre_nicht_negativ": 22,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 13.237502220997351,
+    "oos_pf": 2.3891371162202715,
+    "bestanden": true
+   }
+  },
+  "2 Momentum": {
+   "voll_mit_erstem_parameter": {
+    "netto": 44.590364261629325,
+    "cagr": 0.10035705564973685,
+    "max_dd": -0.5343771742648082,
+    "sharpe": 0.6366896783801963,
+    "sortino": 0.8997547756526021,
+    "trades": 237,
+    "trefferquote": 0.459915611814346,
+    "profit_factor": 2.5721487456246943,
+    "erwartung": 0.019313598353473144,
+    "schnitt_gewinn": 0.06870486491082327,
+    "schnitt_verlust": -0.02274615207427032,
+    "investiert": 0.6951813214108296,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 6883,
+      "ergebnis": 22.37211918533132
+     },
+     "trend_auf": {
+      "tage": 2523,
+      "ergebnis": 1.0526216334378335
+     },
+     "trend_ab": {
+      "tage": 592,
+      "ergebnis": -0.04873705491718261
+     },
+     "wild": {
+      "tage": 66,
+      "ergebnis": 0.0
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 1992,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 0.07678273908101163,
+      "trades": 6
+     },
+     {
+      "jahr": 1993,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": -0.0067208861799905595,
+      "trades": 13
+     },
+     {
+      "jahr": 1994,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": -0.0023790223838298097,
+      "trades": 6
+     },
+     {
+      "jahr": 1995,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 0.41212333776886845,
+      "trades": 8
+     },
+     {
+      "jahr": 1996,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 0.05634785225507333,
+      "trades": 5
+     },
+     {
+      "jahr": 1997,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 0.08853394750388643,
+      "trades": 5
+     },
+     {
+      "jahr": 1998,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 0.5767077839158841,
+      "trades": 7
+     },
+     {
+      "jahr": 1999,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": 0.8828373463862049,
+      "trades": 3
+     },
+     {
+      "jahr": 2000,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": -0.1680001464204408,
+      "trades": 11
+     },
+     {
+      "jahr": 2001,
+      "parameter": {
+       "l": 60
+      },
+      "rendite": -0.25041532839967173,
+      "trades": 5
+     },
+     {
+      "jahr": 2002,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.0,
+      "trades": 0
+     },
+     {
+      "jahr": 2003,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.23492014030093666,
+      "trades": 1
+     },
+     {
+      "jahr": 2004,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.08216141797028964,
+      "trades": 4
+     },
+     {
+      "jahr": 2005,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.01967668612874851,
+      "trades": 8
+     },
+     {
+      "jahr": 2006,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.04446419722204964,
+      "trades": 8
+     },
+     {
+      "jahr": 2007,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.18385846638285352,
+      "trades": 1
+     },
+     {
+      "jahr": 2008,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.27199953195694415,
+      "trades": 13
+     },
+     {
+      "jahr": 2009,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.07206101369489404,
+      "trades": 2
+     },
+     {
+      "jahr": 2010,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.17434787724598522,
+      "trades": 1
+     },
+     {
+      "jahr": 2011,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.02218268613544061,
+      "trades": 2
+     },
+     {
+      "jahr": 2012,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.14483844252269584,
+      "trades": 1
+     },
+     {
+      "jahr": 2013,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.3065527750166579,
+      "trades": 1
+     },
+     {
+      "jahr": 2014,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.18758540452411365,
+      "trades": 1
+     },
+     {
+      "jahr": 2015,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.005341714507810291,
+      "trades": 2
+     },
+     {
+      "jahr": 2016,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.07996991993579039,
+      "trades": 9
+     },
+     {
+      "jahr": 2017,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.30107803385233733,
+      "trades": 1
+     },
+     {
+      "jahr": 2018,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.0226460471126102,
+      "trades": 2
+     },
+     {
+      "jahr": 2019,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.1791387179726689,
+      "trades": 6
+     },
+     {
+      "jahr": 2020,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.6706222160693807,
+      "trades": 5
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.2843006366456451,
+      "trades": 1
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": -0.23584536629080421,
+      "trades": 4
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.24139525076313695,
+      "trades": 2
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.2688124975066377,
+      "trades": 1
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.14043602891857043,
+      "trades": 2
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "l": 250
+      },
+      "rendite": 0.06424687130174678,
+      "trades": 1
+     }
+    ],
+    "oos_gesamt": 33.390368894959764,
+    "oos_pf": 2.638396027084521,
+    "oos_trades": 148,
+    "top3_anteil_gewinn": 0.23524200116683702,
+    "erwartung_untergrenze_5pct": 0.015052546390407293,
+    "oos_start": "1992-01-02",
+    "oos_max_dd": -0.5057483203827406,
+    "jahre_nicht_negativ": 25,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 34.37916429553281,
+    "oos_pf": 2.7249203926068883,
+    "bestanden": true
+   }
+  },
+  "3 Ausbruch (Donchian)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 3.481439050047898,
+    "cagr": 0.03754640241764973,
+    "max_dd": -0.601908016709937,
+    "sharpe": 0.34341011039134667,
+    "sortino": 0.4786216095155924,
+    "trades": 276,
+    "trefferquote": 0.427536231884058,
+    "profit_factor": 1.455811573370306,
+    "erwartung": 0.00701260774494285,
+    "schnitt_gewinn": 0.05238735132935265,
+    "schnitt_verlust": -0.026874858982654338,
+    "investiert": 0.4463188688444661,
+    "phasen": {
+     "trend_auf": {
+      "tage": 2572,
+      "ergebnis": 1.0867263170273924
+     },
+     "seitwaerts": {
+      "tage": 6985,
+      "ergebnis": 1.4982802963521316
+     },
+     "trend_ab": {
+      "tage": 631,
+      "ergebnis": -0.013010057297561217
+     },
+     "wild": {
+      "tage": 66,
+      "ergebnis": -0.12816836697668743
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 1992,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": -0.0008830039602727435,
+      "trades": 7
+     },
+     {
+      "jahr": 1993,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": -0.05025840725156927,
+      "trades": 6
+     },
+     {
+      "jahr": 1994,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": -0.04974531537427418,
+      "trades": 7
+     },
+     {
+      "jahr": 1995,
+      "parameter": {
+       "n": 20,
+       "m": 10
+      },
+      "rendite": 0.08207946998367577,
+      "trades": 9
+     },
+     {
+      "jahr": 1996,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.1351161585199918,
+      "trades": 5
+     },
+     {
+      "jahr": 1997,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.17083816099985305,
+      "trades": 5
+     },
+     {
+      "jahr": 1998,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.5075250523283692,
+      "trades": 4
+     },
+     {
+      "jahr": 1999,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.2178140568298046,
+      "trades": 7
+     },
+     {
+      "jahr": 2000,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.1821170847182203,
+      "trades": 5
+     },
+     {
+      "jahr": 2001,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.32990163084255175,
+      "trades": 6
+     },
+     {
+      "jahr": 2002,
+      "parameter": {
+       "n": 55,
+       "m": 20
+      },
+      "rendite": -0.17603368652577434,
+      "trades": 2
+     },
+     {
+      "jahr": 2003,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.13507301446358655,
+      "trades": 6
+     },
+     {
+      "jahr": 2004,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.1337734990261017,
+      "trades": 4
+     },
+     {
+      "jahr": 2005,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.03576897315349781,
+      "trades": 4
+     },
+     {
+      "jahr": 2006,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.04894369606943627,
+      "trades": 4
+     },
+     {
+      "jahr": 2007,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.032780893274763634,
+      "trades": 6
+     },
+     {
+      "jahr": 2008,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.01079262377201995,
+      "trades": 3
+     },
+     {
+      "jahr": 2009,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.2966495716579751,
+      "trades": 4
+     },
+     {
+      "jahr": 2010,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.1167140699329825,
+      "trades": 5
+     },
+     {
+      "jahr": 2011,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.15467899268787677,
+      "trades": 5
+     },
+     {
+      "jahr": 2012,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.17380473336842805,
+      "trades": 4
+     },
+     {
+      "jahr": 2013,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.0720385729165467,
+      "trades": 8
+     },
+     {
+      "jahr": 2014,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.04637367403098591,
+      "trades": 7
+     },
+     {
+      "jahr": 2015,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.012511762126642845,
+      "trades": 3
+     },
+     {
+      "jahr": 2016,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.0002608356704956183,
+      "trades": 5
+     },
+     {
+      "jahr": 2017,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.1520849646172573,
+      "trades": 5
+     },
+     {
+      "jahr": 2018,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.004205881230223918,
+      "trades": 3
+     },
+     {
+      "jahr": 2019,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.18288561520258484,
+      "trades": 4
+     },
+     {
+      "jahr": 2020,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.26797915498754166,
+      "trades": 5
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.07673991526589408,
+      "trades": 6
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": -0.08438855078001939,
+      "trades": 4
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.2701862348240225,
+      "trades": 5
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.10742835308842125,
+      "trades": 4
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.11920110504761894,
+      "trades": 4
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "n": 20,
+       "m": 20
+      },
+      "rendite": 0.0394557797152264,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": 5.65910356628923,
+    "oos_pf": 1.7600077574308717,
+    "oos_trades": 176,
+    "top3_anteil_gewinn": 0.1919810801812337,
+    "erwartung_untergrenze_5pct": 0.004126597473933546,
+    "oos_start": "1992-01-02",
+    "oos_max_dd": -0.5841204544509118,
+    "jahre_nicht_negativ": 25,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 3.5742937778418877,
+    "oos_pf": 1.595835284277138,
+    "bestanden": true
+   }
+  },
+  "4 Ruecksetzer (Pullback)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 0.2685826554092565,
+    "cagr": 0.005944525823275315,
+    "max_dd": -0.17528304428276265,
+    "sharpe": 0.14351464961212698,
+    "sortino": 0.20894456661405614,
+    "trades": 110,
+    "trefferquote": 0.6090909090909091,
+    "profit_factor": 1.3178276182622224,
+    "erwartung": 0.0025430216087033676,
+    "schnitt_gewinn": 0.01731150815090059,
+    "schnitt_verlust": -0.020468341143092306,
+    "investiert": 0.036282748393475034,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 6917,
+      "ergebnis": 0.023764614869984824
+     },
+     "trend_auf": {
+      "tage": 2539,
+      "ergebnis": -0.002605011478675756
+     },
+     "trend_ab": {
+      "tage": 592,
+      "ergebnis": 0.24237147925220537
+     },
+     "wild": {
+      "tage": 66,
+      "ergebnis": 0.0
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 1992,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.03312928274680926,
+      "trades": 10
+     },
+     {
+      "jahr": 1993,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.141881628618433,
+      "trades": 19
+     },
+     {
+      "jahr": 1994,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.03781438679856963,
+      "trades": 10
+     },
+     {
+      "jahr": 1995,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.17670789666197728,
+      "trades": 18
+     },
+     {
+      "jahr": 1996,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.06808120707630305,
+      "trades": 17
+     },
+     {
+      "jahr": 1997,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.13578699751423362,
+      "trades": 21
+     },
+     {
+      "jahr": 1998,
+      "parameter": {
+       "rsi": 20
+      },
+      "rendite": -0.2060714924610183,
+      "trades": 10
+     },
+     {
+      "jahr": 1999,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.18965720157911736,
+      "trades": 15
+     },
+     {
+      "jahr": 2000,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.10208649354776644,
+      "trades": 13
+     },
+     {
+      "jahr": 2001,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.0,
+      "trades": 0
+     },
+     {
+      "jahr": 2002,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.0,
+      "trades": 0
+     },
+     {
+      "jahr": 2003,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.2305442612000439,
+      "trades": 13
+     },
+     {
+      "jahr": 2004,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.02605079874204519,
+      "trades": 11
+     },
+     {
+      "jahr": 2005,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.04101761333660858,
+      "trades": 17
+     },
+     {
+      "jahr": 2006,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.031903177873018995,
+      "trades": 15
+     },
+     {
+      "jahr": 2007,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.07018710691015229,
+      "trades": 20
+     },
+     {
+      "jahr": 2008,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.02492105318794624,
+      "trades": 3
+     },
+     {
+      "jahr": 2009,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.18895269094976497,
+      "trades": 16
+     },
+     {
+      "jahr": 2010,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.05164477530951361,
+      "trades": 12
+     },
+     {
+      "jahr": 2011,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.07613099849559679,
+      "trades": 14
+     },
+     {
+      "jahr": 2012,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.03444412313951495,
+      "trades": 13
+     },
+     {
+      "jahr": 2013,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.12386812787270052,
+      "trades": 17
+     },
+     {
+      "jahr": 2014,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.04678919346705945,
+      "trades": 19
+     },
+     {
+      "jahr": 2015,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.051716231807604096,
+      "trades": 21
+     },
+     {
+      "jahr": 2016,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.07163514676313709,
+      "trades": 10
+     },
+     {
+      "jahr": 2017,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.03460003858841576,
+      "trades": 14
+     },
+     {
+      "jahr": 2018,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.00023667372055280467,
+      "trades": 13
+     },
+     {
+      "jahr": 2019,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.007482822235313713,
+      "trades": 11
+     },
+     {
+      "jahr": 2020,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.08215004058234276,
+      "trades": 15
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.08575305415494827,
+      "trades": 20
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.08975237197121555,
+      "trades": 2
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.09096439187948224,
+      "trades": 15
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.18646155970595224,
+      "trades": 20
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": -0.03122254118675971,
+      "trades": 13
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "rsi": 30
+      },
+      "rendite": 0.026712451850166907,
+      "trades": 19
+     }
+    ],
+    "oos_gesamt": 1.42073800349751,
+    "oos_pf": 1.2931400930514185,
+    "oos_trades": 476,
+    "top3_anteil_gewinn": 0.05889936839181504,
+    "erwartung_untergrenze_5pct": 0.00037991147850470507,
+    "oos_start": "1992-01-02",
+    "oos_max_dd": -0.29191301758974675,
+    "jahre_nicht_negativ": 21,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": -0.3540481999226265,
+    "oos_pf": 0.8657454950631235,
+    "bestanden": false
+   }
+  },
+  "5 Mean Reversion (Bollinger)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 0.48112366527054884,
+    "cagr": 0.00966603437077218,
+    "max_dd": -0.7723472132190659,
+    "sharpe": 0.1426878340231988,
+    "sortino": 0.2025731531905275,
+    "trades": 263,
+    "trefferquote": 0.6996197718631179,
+    "profit_factor": 1.168562437226222,
+    "erwartung": 0.0032828197976801986,
+    "schnitt_gewinn": 0.03252940273132767,
+    "schnitt_verlust": -0.06483580374397974,
+    "investiert": 0.2499514091350826,
+    "phasen": {
+     "trend_auf": {
+      "tage": 2603,
+      "ergebnis": -0.031989445267910366
+     },
+     "seitwaerts": {
+      "tage": 6985,
+      "ergebnis": -0.24625169228428723
+     },
+     "trend_ab": {
+      "tage": 631,
+      "ergebnis": 1.0526208641430852
+     },
+     "wild": {
+      "tage": 66,
+      "ergebnis": -0.011045890858888407
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 1992,
+      "parameter": {
+       "k": 1.5
+      },
+      "rendite": 0.135415350493318,
+      "trades": 6
+     },
+     {
+      "jahr": 1993,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.09423458522149519,
+      "trades": 5
+     },
+     {
+      "jahr": 1994,
+      "parameter": {
+       "k": 1.5
+      },
+      "rendite": 0.04585460827920129,
+      "trades": 7
+     },
+     {
+      "jahr": 1995,
+      "parameter": {
+       "k": 1.5
+      },
+      "rendite": 0.1247697262329146,
+      "trades": 3
+     },
+     {
+      "jahr": 1996,
+      "parameter": {
+       "k": 1.5
+      },
+      "rendite": 0.138391474685029,
+      "trades": 6
+     },
+     {
+      "jahr": 1997,
+      "parameter": {
+       "k": 1.5
+      },
+      "rendite": -0.12233117681417871,
+      "trades": 6
+     },
+     {
+      "jahr": 1998,
+      "parameter": {
+       "k": 1.5
+      },
+      "rendite": 0.1025449751559766,
+      "trades": 5
+     },
+     {
+      "jahr": 1999,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.04178935226408709,
+      "trades": 1
+     },
+     {
+      "jahr": 2000,
+      "parameter": {
+       "k": 1.5
+      },
+      "rendite": -0.1969024883787862,
+      "trades": 11
+     },
+     {
+      "jahr": 2001,
+      "parameter": {
+       "k": 1.5
+      },
+      "rendite": -0.29657339754921797,
+      "trades": 14
+     },
+     {
+      "jahr": 2002,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.12333626547143117,
+      "trades": 7
+     },
+     {
+      "jahr": 2003,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.04916667080475068,
+      "trades": 2
+     },
+     {
+      "jahr": 2004,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.024321506911875845,
+      "trades": 4
+     },
+     {
+      "jahr": 2005,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.03630524198484664,
+      "trades": 6
+     },
+     {
+      "jahr": 2006,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.01996638616410762,
+      "trades": 4
+     },
+     {
+      "jahr": 2007,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.04621842206555127,
+      "trades": 3
+     },
+     {
+      "jahr": 2008,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.3061923167456977,
+      "trades": 7
+     },
+     {
+      "jahr": 2009,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.1292877104389336,
+      "trades": 4
+     },
+     {
+      "jahr": 2010,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.11040620557947123,
+      "trades": 4
+     },
+     {
+      "jahr": 2011,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.04425497546572066,
+      "trades": 7
+     },
+     {
+      "jahr": 2012,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.06688952072394827,
+      "trades": 4
+     },
+     {
+      "jahr": 2013,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.14170234066810972,
+      "trades": 6
+     },
+     {
+      "jahr": 2014,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.05260053536333098,
+      "trades": 6
+     },
+     {
+      "jahr": 2015,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.1336637029944956,
+      "trades": 4
+     },
+     {
+      "jahr": 2016,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.11499596356544961,
+      "trades": 6
+     },
+     {
+      "jahr": 2017,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.04346663730656197,
+      "trades": 2
+     },
+     {
+      "jahr": 2018,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.1310307383516316,
+      "trades": 6
+     },
+     {
+      "jahr": 2019,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.07504143569111466,
+      "trades": 3
+     },
+     {
+      "jahr": 2020,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.19586235581970257,
+      "trades": 4
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.08098652418929486,
+      "trades": 5
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.12375411412306991,
+      "trades": 8
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.11280217267472703,
+      "trades": 3
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.009338428866441317,
+      "trades": 2
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": 0.100832646469321,
+      "trades": 3
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "k": 2.0
+      },
+      "rendite": -0.07284429412875237,
+      "trades": 6
+     }
+    ],
+    "oos_gesamt": 0.6210973160922271,
+    "oos_pf": 1.2330946599478445,
+    "oos_trades": 180,
+    "top3_anteil_gewinn": 0.11191636940857463,
+    "erwartung_untergrenze_5pct": -0.0033124476427829576,
+    "oos_start": "1992-01-02",
+    "oos_max_dd": -0.6183498796725262,
+    "jahre_nicht_negativ": 24,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.02406992552182441,
+    "oos_pf": 1.0971272910870522,
+    "bestanden": false
+   }
+  },
+  "6 Volatilitaets-Ausbruch": {
+   "voll_mit_erstem_parameter": {
+    "netto": 1.907674760276591,
+    "cagr": 0.02654925083155768,
+    "max_dd": -0.6119318276761063,
+    "sharpe": 0.2534933662784011,
+    "sortino": 0.3532543101124324,
+    "trades": 564,
+    "trefferquote": 0.4024822695035461,
+    "profit_factor": 1.2405693877945054,
+    "erwartung": 0.002836853331768349,
+    "schnitt_gewinn": 0.03634718881472923,
+    "schnitt_verlust": -0.01973539045052281,
+    "investiert": 0.5395031660983926,
+    "phasen": {
+     "trend_auf": {
+      "tage": 2582,
+      "ergebnis": 1.1376655300661112
+     },
+     "seitwaerts": {
+      "tage": 6985,
+      "ergebnis": 0.6491828479404462
+     },
+     "trend_ab": {
+      "tage": 631,
+      "ergebnis": 0.0
+     },
+     "wild": {
+      "tage": 66,
+      "ergebnis": -0.17522162990147094
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 1992,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.05051190185525056,
+      "trades": 11
+     },
+     {
+      "jahr": 1993,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.1374063343376376,
+      "trades": 11
+     },
+     {
+      "jahr": 1994,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.06649886581473263,
+      "trades": 10
+     },
+     {
+      "jahr": 1995,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.021887149042628673,
+      "trades": 12
+     },
+     {
+      "jahr": 1996,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.34304238289950084,
+      "trades": 12
+     },
+     {
+      "jahr": 1997,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.09318861439764192,
+      "trades": 9
+     },
+     {
+      "jahr": 1998,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.38232858387055124,
+      "trades": 10
+     },
+     {
+      "jahr": 1999,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.5346484771989237,
+      "trades": 11
+     },
+     {
+      "jahr": 2000,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.1445717467385622,
+      "trades": 11
+     },
+     {
+      "jahr": 2001,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.14083972858952298,
+      "trades": 5
+     },
+     {
+      "jahr": 2002,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.023731059057592763,
+      "trades": 5
+     },
+     {
+      "jahr": 2003,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.021032542646290286,
+      "trades": 19
+     },
+     {
+      "jahr": 2004,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.06602803562978798,
+      "trades": 11
+     },
+     {
+      "jahr": 2005,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.016568339566716772,
+      "trades": 9
+     },
+     {
+      "jahr": 2006,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.029164072898339333,
+      "trades": 10
+     },
+     {
+      "jahr": 2007,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.057351016943027355,
+      "trades": 13
+     },
+     {
+      "jahr": 2008,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.04385105652670285,
+      "trades": 6
+     },
+     {
+      "jahr": 2009,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.14346246938100138,
+      "trades": 12
+     },
+     {
+      "jahr": 2010,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.1648606852815877,
+      "trades": 8
+     },
+     {
+      "jahr": 2011,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.07965493941419766,
+      "trades": 10
+     },
+     {
+      "jahr": 2012,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.04793321703630493,
+      "trades": 11
+     },
+     {
+      "jahr": 2013,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.037338685988531184,
+      "trades": 17
+     },
+     {
+      "jahr": 2014,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.06595188888640746,
+      "trades": 16
+     },
+     {
+      "jahr": 2015,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.13601265905637383,
+      "trades": 20
+     },
+     {
+      "jahr": 2016,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.0038449134979926525,
+      "trades": 10
+     },
+     {
+      "jahr": 2017,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.10584506986951148,
+      "trades": 18
+     },
+     {
+      "jahr": 2018,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.1430421286151422,
+      "trades": 11
+     },
+     {
+      "jahr": 2019,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.050853698534687686,
+      "trades": 10
+     },
+     {
+      "jahr": 2020,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.16592435806678374,
+      "trades": 9
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.006901566446133156,
+      "trades": 16
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.054479815323028924,
+      "trades": 3
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.22564918523431543,
+      "trades": 10
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": -0.014948401149490032,
+      "trades": 11
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.027352803478940757,
+      "trades": 13
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "m": 1.5
+      },
+      "rendite": 0.08158450749148582,
+      "trades": 11
+     }
+    ],
+    "oos_gesamt": 1.4130005427611825,
+    "oos_pf": 1.2682294980307451,
+    "oos_trades": 391,
+    "top3_anteil_gewinn": 0.1594920196475055,
+    "erwartung_untergrenze_5pct": -0.00041394689858709823,
+    "oos_start": "1992-01-02",
+    "oos_max_dd": -0.4676875730453127,
+    "jahre_nicht_negativ": 18,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.060967065396788644,
+    "oos_pf": 1.0801715913888241,
+    "bestanden": false
+   }
+  },
+  "7 Volumen-Signal": {
+   "hinweis": "keine Volumendaten"
+  },
+  "9 Marktphasen-Strategie": {
+   "voll_mit_erstem_parameter": {
+    "netto": 19.78324297282857,
+    "cagr": 0.07740917226762067,
+    "max_dd": -0.4671820063804045,
+    "sharpe": 0.5091995028598575,
+    "sortino": 0.7150077722236156,
+    "trades": 165,
+    "trefferquote": 0.43636363636363634,
+    "profit_factor": 2.372477042861247,
+    "erwartung": 0.02509232359640455,
+    "schnitt_gewinn": 0.09940065754586652,
+    "schnitt_verlust": -0.03243670913866278,
+    "investiert": 0.6439785470502194,
+    "phasen": {
+     "trend_auf": {
+      "tage": 2572,
+      "ergebnis": 1.1342932179758227
+     },
+     "seitwaerts": {
+      "tage": 6985,
+      "ergebnis": 8.983545422301686
+     },
+     "trend_ab": {
+      "tage": 631,
+      "ergebnis": -0.023642325918563856
+     },
+     "wild": {
+      "tage": 66,
+      "ergebnis": 0.0
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 1992,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.05262944579426598,
+      "trades": 6
+     },
+     {
+      "jahr": 1993,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.02902580975201985,
+      "trades": 7
+     },
+     {
+      "jahr": 1994,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.047438572667708456,
+      "trades": 4
+     },
+     {
+      "jahr": 1995,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.27562535854053904,
+      "trades": 3
+     },
+     {
+      "jahr": 1996,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.23478274028616508,
+      "trades": 6
+     },
+     {
+      "jahr": 1997,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.11427211107640556,
+      "trades": 3
+     },
+     {
+      "jahr": 1998,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.24831681860184585,
+      "trades": 4
+     },
+     {
+      "jahr": 1999,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.9974882144532737,
+      "trades": 1
+     },
+     {
+      "jahr": 2000,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.3488495711920808,
+      "trades": 6
+     },
+     {
+      "jahr": 2001,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.036909274764881594,
+      "trades": 5
+     },
+     {
+      "jahr": 2002,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.014264503116965255,
+      "trades": 4
+     },
+     {
+      "jahr": 2003,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.2392653886305507,
+      "trades": 2
+     },
+     {
+      "jahr": 2004,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.13766173056986886,
+      "trades": 9
+     },
+     {
+      "jahr": 2005,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.11586133311365931,
+      "trades": 8
+     },
+     {
+      "jahr": 2006,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.03436594075814403,
+      "trades": 8
+     },
+     {
+      "jahr": 2007,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.06429811338381819,
+      "trades": 6
+     },
+     {
+      "jahr": 2008,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.10684687582460217,
+      "trades": 7
+     },
+     {
+      "jahr": 2009,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.37816325670790607,
+      "trades": 4
+     },
+     {
+      "jahr": 2010,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.04086088353364725,
+      "trades": 7
+     },
+     {
+      "jahr": 2011,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.0947939373474368,
+      "trades": 10
+     },
+     {
+      "jahr": 2012,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.09385383310016282,
+      "trades": 3
+     },
+     {
+      "jahr": 2013,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.2066207351984335,
+      "trades": 3
+     },
+     {
+      "jahr": 2014,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": 0.001637182771583534,
+      "trades": 10
+     },
+     {
+      "jahr": 2015,
+      "parameter": {
+       "eff": 0.2
+      },
+      "rendite": -0.03486597676663361,
+      "trades": 5
+     },
+     {
+      "jahr": 2016,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.03674407072765051,
+      "trades": 7
+     },
+     {
+      "jahr": 2017,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.26669314620439444,
+      "trades": 1
+     },
+     {
+      "jahr": 2018,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.018385831270974817,
+      "trades": 6
+     },
+     {
+      "jahr": 2019,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.13241810871698578,
+      "trades": 5
+     },
+     {
+      "jahr": 2020,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.215404469848963,
+      "trades": 4
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": -0.019511000760942476,
+      "trades": 9
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": -0.17434666125561038,
+      "trades": 7
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": -0.05252176406040232,
+      "trades": 6
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.19652679001526074,
+      "trades": 2
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.06496391786653999,
+      "trades": 3
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "eff": 0.3
+      },
+      "rendite": 0.04532147070966697,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": 5.8426014432215,
+    "oos_pf": 1.7619595101440249,
+    "oos_trades": 186,
+    "top3_anteil_gewinn": 0.29786442284470976,
+    "erwartung_untergrenze_5pct": 0.0026924854265802773,
+    "oos_start": "1992-01-02",
+    "oos_max_dd": -0.5567437849792995,
+    "jahre_nicht_negativ": 22,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 3.755567709625291,
+    "oos_pf": 1.6193166151253766,
+    "bestanden": true
+   }
+  },
+  "10 Mehrfach-Zeitrahmen (Woche+Tag)": {
+   "voll_mit_erstem_parameter": {
+    "netto": 2.4175123380140233,
+    "cagr": 0.03109002066070854,
+    "max_dd": -0.604650877323737,
+    "sharpe": 0.3051226356827091,
+    "sortino": 0.4252419194274387,
+    "trades": 294,
+    "trefferquote": 0.3979591836734694,
+    "profit_factor": 1.3841502385348607,
+    "erwartung": 0.0056066681589059105,
+    "schnitt_gewinn": 0.05076313623298487,
+    "schnitt_verlust": -0.02424252260192594,
+    "investiert": 0.420365793376174,
+    "phasen": {
+     "seitwaerts": {
+      "tage": 6917,
+      "ergebnis": 0.9534903210160377
+     },
+     "trend_auf": {
+      "tage": 2539,
+      "ergebnis": 0.991475047736115
+     },
+     "trend_ab": {
+      "tage": 592,
+      "ergebnis": 0.0
+     },
+     "wild": {
+      "tage": 66,
+      "ergebnis": -0.12153602108357586
+     }
+    }
+   },
+   "walk_forward": {
+    "jahre": [
+     {
+      "jahr": 1992,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": -0.006653936409735217,
+      "trades": 7
+     },
+     {
+      "jahr": 1993,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.10876510833500008,
+      "trades": 7
+     },
+     {
+      "jahr": 1994,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.005277501094191228,
+      "trades": 6
+     },
+     {
+      "jahr": 1995,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.10747708959504476,
+      "trades": 7
+     },
+     {
+      "jahr": 1996,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.17022325301564156,
+      "trades": 6
+     },
+     {
+      "jahr": 1997,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.10222053198239256,
+      "trades": 7
+     },
+     {
+      "jahr": 1998,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.377469409242045,
+      "trades": 6
+     },
+     {
+      "jahr": 1999,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.4037967030240326,
+      "trades": 8
+     },
+     {
+      "jahr": 2000,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.25752523078768486,
+      "trades": 7
+     },
+     {
+      "jahr": 2001,
+      "parameter": {
+       "w": 10
+      },
+      "rendite": -0.24214059345593475,
+      "trades": 6
+     },
+     {
+      "jahr": 2002,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.03632336239074818,
+      "trades": 4
+     },
+     {
+      "jahr": 2003,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.1036411830756585,
+      "trades": 10
+     },
+     {
+      "jahr": 2004,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.11268640984595746,
+      "trades": 10
+     },
+     {
+      "jahr": 2005,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.025776063822618545,
+      "trades": 5
+     },
+     {
+      "jahr": 2006,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.038346792571462895,
+      "trades": 5
+     },
+     {
+      "jahr": 2007,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.13396945778843383,
+      "trades": 11
+     },
+     {
+      "jahr": 2008,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.029615978011892308,
+      "trades": 4
+     },
+     {
+      "jahr": 2009,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.1203680161705254,
+      "trades": 10
+     },
+     {
+      "jahr": 2010,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.13849283649454125,
+      "trades": 6
+     },
+     {
+      "jahr": 2011,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.10847592229829883,
+      "trades": 8
+     },
+     {
+      "jahr": 2012,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.12654394393607427,
+      "trades": 5
+     },
+     {
+      "jahr": 2013,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.06999797179312428,
+      "trades": 13
+     },
+     {
+      "jahr": 2014,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.04949202537696107,
+      "trades": 9
+     },
+     {
+      "jahr": 2015,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.07694139603869576,
+      "trades": 7
+     },
+     {
+      "jahr": 2016,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.06938872468274626,
+      "trades": 9
+     },
+     {
+      "jahr": 2017,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.027705665889093956,
+      "trades": 10
+     },
+     {
+      "jahr": 2018,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.10577107654879092,
+      "trades": 7
+     },
+     {
+      "jahr": 2019,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.14363145552933188,
+      "trades": 6
+     },
+     {
+      "jahr": 2020,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.19706178811402242,
+      "trades": 9
+     },
+     {
+      "jahr": 2021,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.007557481718187153,
+      "trades": 10
+     },
+     {
+      "jahr": 2022,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.06610306425995782,
+      "trades": 3
+     },
+     {
+      "jahr": 2023,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.17827844144162297,
+      "trades": 9
+     },
+     {
+      "jahr": 2024,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": -0.01718229597450771,
+      "trades": 9
+     },
+     {
+      "jahr": 2025,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.011467457707857731,
+      "trades": 7
+     },
+     {
+      "jahr": 2026,
+      "parameter": {
+       "w": 20
+      },
+      "rendite": 0.04360507799748925,
+      "trades": 5
+     }
+    ],
+    "oos_gesamt": 0.7817502537689995,
+    "oos_pf": 1.2362695737491722,
+    "oos_trades": 258,
+    "top3_anteil_gewinn": 0.1929489114440643,
+    "erwartung_untergrenze_5pct": -0.0016569960744550831,
+    "oos_start": "1992-01-02",
+    "oos_max_dd": -0.6204169486358796,
+    "jahre_nicht_negativ": 20,
+    "bestanden": true
+   },
+   "walk_forward_doppelte_kosten": {
+    "oos_gesamt": 0.3421333050537356,
+    "oos_pf": 1.1547404982165705,
+    "bestanden": false
+   }
+  }
+ }
+}

@@ -1,0 +1,85 @@
+PHASE 1 - BESTANDSAUFNAHME TREND-BOT PROGRAMMSTAND 7  (10.12.2026)
+====================================================================
+Sicherung: trendbot_stand7_SICHERUNG_20261210.zip
+           SHA-256 b47d8c74f5b35f0b5baf55d974f2103e49769fe9f3240414ae6fb5ec1b92126b
+Umfang:    4.682 Zeilen Python (davon ~1.500 Tests), 145 Tests, alle bestanden (offline).
+
+ENTSCHEIDUNGEN FLORIAN (10.12.2026)
+  Dashboard: Telegram UND lokales Dashboard.  Datenquellen: nur kostenlose.  Basiswaehrung: Euro.
+  Broker fuer Aktien/ETFs: nicht beantwortet -> Aktien/ETFs zunaechst NUR Papier (Auftrag Phase 3 verlangt
+  ohnehin zuerst Paper-Broker).
+
+1. WAS BEREITS FUNKTIONIERT (getestet)
+  Handel        trend_bot.py: Tageslauf, Waechter (stuendlich), Bericht, Budget; nur BTC/USDT Binance Spot
+  Strategie     v5 (Trend-Mix 50/100/200 + Stop 8 %), v4, v2; Backtest mit Bot-Code, reproduzierbar
+  Risiko        risikomanager.py (zentrale Kaufpruefung, Fingerabdruck), risiko.py (Groesse, Limits, Notbremse)
+  Konto         konten.py Papier + Binance (Market, Stop-Market, Orderstatus), buchhaltung.py (Bot-Buch getrennt
+                von manuellen Bestaenden, Abgleich, Sperre bei Abweichung)
+  Freigabe      freigabe.py: Echtgeld nur nach Statistik + Walk-forward + Papiertagen + Satz + Hashes
+  Daten         marktdaten.py (Luecken, veraltet, Spruenge, Spread, Tiefe), daten/ Snapshot BTC/ETH
+  Validierung   validierung.py (Bootstrap, Monte-Carlo, Walk-forward), reproduzieren.py (10/10)
+  Nachrichten   nachrichten/: RSS Fed/EZB/SEC/CoinDesk/Cointelegraph, Finnhub/AlphaVantage/FRED/EDGAR optional,
+                FOMC-Termine, Cluster, Geruechte, Bestaetigung; kann nur Kaeufe pausieren
+  Extern        datenquellen/: Messari, Finviz, Myfxbook - alle AUS, Kostenfreigabe-Sperre
+  Sonstiges     scanner.py (Krypto, nur Beobachtung), zeitmaschine.py, stresstest.py, alarme.py, budget.py,
+                schnittstelle.py (Boersen-ABC), journal.py, kennzahlen.py, Telegram
+
+2. WAS FUER DEN AUFTRAG FEHLT
+  Phase 2   Aktien- und ETF-Architektur, mehrere Krypto-Paare im Handel, Asset-Stammdaten (Klasse, Boerse,
+            Waehrung, Handelszeiten, Mindestorder)
+  Phase 3   Schnittstelle kennt nur Market/Stop: es fehlen Limit, Order aendern/stornieren, Positionen,
+            Teilausfuehrungen als Normalfall, Faehigkeiten je Broker (nicht unterstuetzte Ordertypen)
+  Phase 4   zentraler Datenmanager (Quelle, Zeitstempel, Alter, Zeitzone, Handelsplatz, Qualitaet je Datensatz),
+            Cache, Quellenvergleich, Boersenkalender (NYSE, XETRA), Waehrungsumrechnung EUR
+  Phase 5   Unternehmensmeldungen je Aktie, Quartalszahlen, Insider; Alt-Nachrichten-Erkennung
+  Phase 6   Indikatorbibliothek (EMA, MACD, ATR, Bollinger, VWAP ...), Fundamentaldaten
+  Phase 7   Strategiebibliothek mit getrennter Validierung je Anlageklasse, Strategieauswahl nach Marktphase
+  Phase 8   Entry/Exit-Plan je Trade (Chance-Risiko, Kosten, "zu spaet"-Erkennung)
+  Phase 9   Portfolio-Risiko ueber mehrere Positionen/Klassen: max. Positionen, Korrelation, Konzentration,
+            Gesamtverlustlimit
+  Phase 10  ML-Untersuchung gegen regelbasierte Baseline
+  Phase 12  Shadow-Betrieb (Entscheidung ohne Order, Vergleich mit erreichbarem Preis)
+  Phase 14  lokales Dashboard
+  Phase 16  zentrale Kostenverwaltung je Anbieter
+
+3. BEKANNTE FEHLER UND TECHNISCHE RISIKEN
+  - Echte Binance-Orders nie getestet (HTTP 451 von hier). Testnetz-Schalter fehlt.
+  - keyring und Telegram auf Windows ungetestet.
+  - Gebuehren bei Stop-Ausfuehrungen geschaetzt.
+  - Kurssprung > 10 % unter Stop ueberschreitet Risikobudget je Trade (bei -30 %: 0,75 % statt 0,25 %).
+  - Mindestorder 10 USDT: bei 1.000 EUR und 0,25 % Risiko ist die Position nur ~25 EUR gross; mehrere
+    gleichzeitige Positionen ueber drei Anlageklassen werden dadurch sehr klein, Gebuehren je Aktienorder
+    (oft 1 EUR fest) koennten das Risikobudget uebersteigen.
+  - Zustand in einer JSON-Datei (zustand.json) - fuer viele Positionen zu einfach.
+  - Kostenlose Aktiendaten sehr begrenzt: Alpha Vantage 25 Abrufe/Tag (Schluessel noetig), Finnhub
+    60/Minute (Schluessel noetig). Von hier ohne Schluessel nur FRED-Indizes (ohne OHLC, ohne Dividenden)
+    und EZB-Wechselkurse erreichbar.
+  - Strategie v5 statistisch: BTC bestanden, ETH nicht (Unsicherheit), 96-98 % des Gewinns aus 5 Trades.
+
+4. ABHAENGIGKEITEN
+  Extern: requests, keyring, tzdata (requirements.txt). Sonst nur Standardbibliothek.
+  Intern (vereinfacht):
+    trend_bot -> marktdaten, risiko, risikomanager, konten(schnittstelle), buchhaltung, freigabe, journal,
+                 alarme, budget, kennzahlen, datenquellen.pruefung, nachrichten.system, strategien/*
+    validierung/reproduzieren/stresstest/zeitmaschine -> auswertung -> marktdaten, strategien
+    freigabe -> validierung (Pruefergebnisse), risiko
+
+5. ENTWICKLUNGSPLAN (Reihenfolge, jede Phase: dokumentieren, testen, alte Tests erneut)
+  A  Phase 3+4  Fundament: Asset-Stammdaten, Broker-Schnittstelle v2 + Papier-Broker multi-asset,
+                Datenmanager mit Qualitaetsstatus, Boersenkalender, EUR-Umrechnung, Kostenverwaltung (16)
+  B  Phase 9    Portfolio-Risikomanager ueber alle Klassen (bleibt oberste Instanz)
+  C  Phase 6+7  Indikatoren, Strategiebibliothek, getrennte Validierung (Krypto: Binance-Archiv;
+                ETF-Ersatz: NASDAQ-100 seit 1986 via FRED; Einzelaktien erst mit Alpha-Vantage-Schluessel)
+  D  Phase 8    Entry/Exit-Planer
+  E  Phase 2    Krypto-Universum, Aktien/ETF-Adapter (Papier)
+  F  Phase 12   Paper- und Shadow-Betrieb fuer alle Klassen
+  G  Phase 10   ML-Pruefung gegen Baseline (nur wenn messbarer Vorteil)
+  H  Phase 5    Marktintelligenz-Ausbau
+  I  Phase 14   Dashboard (lokal) + Telegram
+  J  Phase 13,15,17-19  Fehler-/Stresstests, Sicherheit, Abschlusspruefung, Doku, Version 8.0
+
+6. WAS DER AUFTRAG NICHT ERZWINGEN KANN (ehrlich)
+  - Ein Broker fuer Aktien/ETFs ist nicht gewaehlt -> kein echter Aktien-Adapter, nur Papier.
+  - Echte Profitabilitaet ist nicht nachweisbar, nur Backtest + Papier. 30 Papiertage reichen laut Auftrag nicht.
+  - Ohne Alpha-Vantage-Schluessel keine Einzelaktien-Historie -> Aktienstrategien bleiben unvalidiert
+    und damit gesperrt (Regel: nicht validiert = kein Handel).

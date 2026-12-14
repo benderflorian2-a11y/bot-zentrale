@@ -1,0 +1,43 @@
+INTEGRATION AUS "day-trader-skill" (J. Schincariol, MIT-Lizenz, v2.0)  -  10.12.2026
+==================================================================================
+Untersucht wurde der QUELLCODE (nicht nur die Beschreibungen) aller 11 Module. Das Paket ist ein
+Werkzeugkasten fuer US-Aktien-Daytrading (NYSE-Zeiten, Alpaca-Broker, Yahoo-/Stooq-Daten, Opening-
+Range-Breakout). Es gibt weiterhin nur EINEN Bot (trend_bot.py) - aus dem Paket wurde kein Code
+1:1 kopiert, sondern Ideen uebernommen und an Krypto-Spot mit Tageskerzen angepasst.
+
+UEBERNOMMEN UND ANGEPASST / VERBESSERT
+  Paket-Modul        bei uns                 Was anders/besser ist
+  trader-risk        risikomanager.py        alle Kaufsperren an EINER Stelle, letztes Wort; neue Regeln:
+                                             gueltiger Stop unter Kaufkurs, Hoechstverlust je Trade (inkl.
+                                             Gap-Reserve), Cash-Puffer, max. Positionsgroesse, max. Kaeufe/Tag;
+                                             Fingerabdruck: nur exakt die gepruefte Order wird gesendet;
+                                             Pruefungsfehler = Kauf gesperrt; Verkaeufe nie gesperrt
+  trader-timemachine zeitmaschine.py         5-Tage-Bloecke statt Einzel-Kerzen (Crash-Serien bleiben
+                                             zusammen); NEU: bedingte Variante nur aus Aufwaertstrend-Tagen
+                                             (die Lage, in der v5 investiert ist); Kurssprung -> Eroeffnungskurs
+  (Stresstests)      stresstest.py           echte Krisen (2018, 2020, 2021, 2022), kuenstliche Seitwaertsphase,
+                                             Kurssprung -15/-30/-50 % gegen Risikobudget und Notbremse
+  trader-alerts      alarme.py               24/7 statt Boersenzeiten; Kurs nahe Stop, Notbremse-Naehe,
+                                             Spread, Volumen, Quellen-Ausfall; jeder Anlass nur einmal
+  trader-budget      budget.py               nur Bot-Kapital (manuelle Bestaende zaehlen nie), Restbudgets
+                                             fuer Tagesverlust, offenes Risiko, Notbremse
+  trader-scanner     scanner.py (Muster)     gleiche Regeln: Ausbruch 20 Tage, Bullen-Flagge, 20-Tage-Schnitt
+                                             zurueckerobert, RSI ueberverkauft/-kauft, Erholung; beobachtet nur
+  trader-broker      schnittstelle.py        feste Boersen-Schnittstelle (Python-ABC): fehlende Funktion
+                                             faellt beim Start auf, nicht mitten im Handel
+  trader-analyst     Wochenbericht           Budget + "Warum nicht gehandelt" (haeufigste Sperrgruende)
+
+GETESTET UND NICHT UEBERNOMMEN (Skripte in forschung/, reproduzierbar)
+  trader-exit: Break-even-Stop, Trailing 15/20/25 %, ATR-Stop 3x/5x (auch mit Wiedereinstieg):
+    bei BTC keine Variante in BEIDEN Zeitraeumen besser als v5 (v5: 5,66x / 2,99x).
+  trader-entry (Mehrfach-Zeitrahmen): Wochentrend-Bestaetigung bei BTC etwas besser (6,16x / 3,07x),
+    bei ETH Einbruch auf 0,61x (2018-22) -> nicht stabil, waere Zufall.
+  Positionsgroesse nach echtem Stop-Abstand auch fuer Nachkaeufe: Gewinn BTC +9,1 % -> +1,7 % (0,25 % Risiko,
+    2018-2026). Eingebaut nur fuer NEUE Positionen (im Backtest ohne Unterschied).
+  Opening-Range-Daytrading (trader-entry/exit): in unseren Tests nach Kosten Verlust; das Paket-Beispiel
+    selbst ist laut eigener Zeitmaschine ein Muenzwurf.
+
+BEWUSST NICHT EINGEBAUT
+  Yahoo-/Stooq-Daten (inoffizielle Schnittstellen, Nutzungsbedingungen), Pelosi-/Kongress-Tracker (pdftotext,
+  kein getesteter Nutzen), Alpaca-Aktienorders und PDT-Regel (keine validierte Aktienstrategie), NYSE-Kalender.
+  Web-Dashboard: Florian hat "Telegram reicht" entschieden -> Uebersicht per Telegram und "budget"-Befehl.

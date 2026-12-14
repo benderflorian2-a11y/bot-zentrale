@@ -1,0 +1,42 @@
+EXTERNE DATENQUELLEN - STAND 10.12.2026
+=======================================
+Alle drei Anbieter sind eingebaut, getestet (Mock-APIs) und standardmaessig AUS.
+Kein Anbieter wurde mit echten Zugangsdaten getestet (keine vorhanden).
+
+MESSARI / BLOCKWORKS (Krypto)
+  Lage: Messari gehoert seit Juni 2026 zu Blockworks. Neue Schnittstelle: Blockworks Data API,
+        https://api.blockworks.com, Schluessel im Header X-Blockworks-API-Key. Die alte api.messari.io
+        wird nicht verwendet.
+  Kosten: Preisseite (Okt. 2026): Free und Pro (375 USD/Monat bei Jahreszahlung); Pro enthaelt nur
+        Assets-Endpunkte. Unlocks, News, Sentiment, On-Chain: Datentarife nur auf Anfrage (Vertrieb).
+        "Start for free" ist angeboten, Umfang nicht dokumentiert. Im Test war selbst die Asset-Liste
+        ohne Schluessel gesperrt ("requires authentication").
+  Im Bot: konfigurierbare Abfragen (Modellpfad, Wertfeld, Zeitfeld). Modell- und Feldnamen muessen
+        mit Schluessel aus docs.blockworks.com uebernommen werden - standardmaessig leer.
+  Nutzen fuer v5 (nur BTC): gering belegt. Bitcoin hat keine Token-Unlocks. Aehnliche Zusatzfilter
+        (Funding Rates, Fear & Greed) haben im Backtest keine Verbesserung gebracht. Ein Nutzen ist erst
+        messbar, wenn historische Daten des Anbieters fuer einen Backtest vorliegen.
+  Empfehlung: kein Abo abschliessen, solange der Bot nur BTC handelt.
+
+FINVIZ ELITE (Aktien, ETFs)
+  Offiziell: Export/API in Finviz Elite, 39,50 USD/Monat oder 299,50 USD/Jahr; Token unter
+        "API and Exports"; Limit 10 Anfragen je 5 Sekunden (429 + Retry-After 5); Echtzeit und
+        Pre-/Aftermarket in Elite. Kein Scraping, keine Browser-Automatisierung.
+  Im Bot: CSV-Export eines Screeners; Export-Adresse einstellbar (Standard elite.finviz.com/export.ashx,
+        vor Aktivierung im Konto pruefen). CSV hat keinen Zeitstempel -> Qualitaet hoechstens "fraglich".
+  Nutzen: derzeit keiner - der Bot hat kein Aktien-/ETF-Modul. Erst sinnvoll mit eigener Aktien-
+        Strategie, eigenem Backtest und eigenem Broker.
+  Empfehlung: kein Abo.
+
+MYFXBOOK (Forex, optional)
+  Offiziell: kostenlose API (v1.38), JSON/XML; Sitzung an die Login-IP gebunden, Ablauf nach 1 Monat;
+        Community-Outlook kostenlos 100 Abrufe je 24 h; zu viele Logins -> Sperre; damit gebaute
+        Software muss kostenlos sein. Passwort wird bei Login als URL-Parameter gesendet (HTTPS).
+  Im Bot: Sitzung gespeichert und wiederverwendet, genau ein neuer Login bei ungueltiger Sitzung,
+        Tageslimit dauerhaft gezaehlt. Fest deaktiviert, solange kein Forex-Modul existiert.
+  Nutzen: keiner fuer einen Krypto-Bot.
+
+FUER ALLE QUELLEN
+  Einheitlicher Datensatz: Quelle, Symbol, Kategorie, Wert, Erfassungszeit, Datenzeit, Aktualitaet,
+  Qualitaet, Abrufstatus. Dubletten werden entfernt, Widersprueche zwischen Quellen (>2 %) sperren Kaeufe.
+  Ausfall, veraltete Daten oder Ratenlimit einer AKTIVEN Quelle -> kein Kauf (NO TRADE).

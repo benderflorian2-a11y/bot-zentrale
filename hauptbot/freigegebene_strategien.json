@@ -1,0 +1,242 @@
+{
+ "krypto": {
+  "1 Trendfolge (Trend-Mix 50/100/200)": {
+   "frei": false,
+   "gruende": [
+    "Walk-forward nur auf 4/8 Assets bestanden",
+    "mit doppelten Kosten nur 4/8",
+    "Bootstrap-Untergrenze nicht positiv (-0.01211823463235572)",
+    "Gewinn haengt an wenigen Trades (Top-3-Anteil 89%)"
+   ],
+   "kennzahlen": {
+    "assets": 8,
+    "wf_bestanden": 4,
+    "wf_doppelte_kosten": 4,
+    "bootstrap_untergrenze_median": -0.01211823463235572,
+    "top3_median": 0.8858728298099892
+   }
+  },
+  "2 Momentum": {
+   "frei": false,
+   "gruende": [
+    "Walk-forward nur auf 4/8 Assets bestanden",
+    "mit doppelten Kosten nur 4/8",
+    "Bootstrap-Untergrenze nicht positiv (-0.015501302489261942)"
+   ],
+   "kennzahlen": {
+    "assets": 8,
+    "wf_bestanden": 4,
+    "wf_doppelte_kosten": 4,
+    "bootstrap_untergrenze_median": -0.015501302489261942,
+    "top3_median": 0.7740396126289458
+   }
+  },
+  "3 Ausbruch (Donchian)": {
+   "frei": false,
+   "gruende": [
+    "Bootstrap-Untergrenze nicht positiv (-0.00449710060993622)"
+   ],
+   "kennzahlen": {
+    "assets": 8,
+    "wf_bestanden": 7,
+    "wf_doppelte_kosten": 7,
+    "bootstrap_untergrenze_median": -0.00449710060993622,
+    "top3_median": 0.7403684305930807
+   }
+  },
+  "4 Ruecksetzer (Pullback)": {
+   "frei": false,
+   "gruende": [
+    "Walk-forward nur auf 1/8 Assets bestanden",
+    "mit doppelten Kosten nur 0/8",
+    "Bootstrap-Untergrenze nicht positiv (-0.02434002981969409)"
+   ],
+   "kennzahlen": {
+    "assets": 8,
+    "wf_bestanden": 1,
+    "wf_doppelte_kosten": 0,
+    "bootstrap_untergrenze_median": -0.02434002981969409,
+    "top3_median": 0.4057505753427449
+   }
+  },
+  "5 Mean Reversion (Bollinger)": {
+   "frei": false,
+   "gruende": [
+    "Walk-forward nur auf 1/8 Assets bestanden",
+    "mit doppelten Kosten nur 1/8",
+    "Bootstrap-Untergrenze nicht positiv (-0.03294165342175776)"
+   ],
+   "kennzahlen": {
+    "assets": 8,
+    "wf_bestanden": 1,
+    "wf_doppelte_kosten": 1,
+    "bootstrap_untergrenze_median": -0.03294165342175776,
+    "top3_median": 0.41542110197821525
+   }
+  },
+  "6 Volatilitaets-Ausbruch": {
+   "frei": false,
+   "gruende": [
+    "Bootstrap-Untergrenze nicht positiv (-0.0031386623334571334)"
+   ],
+   "kennzahlen": {
+    "assets": 8,
+    "wf_bestanden": 7,
+    "wf_doppelte_kosten": 7,
+    "bootstrap_untergrenze_median": -0.0031386623334571334,
+    "top3_median": 0.6802167070552709
+   }
+  },
+  "7 Volumen-Signal": {
+   "frei": false,
+   "gruende": [
+    "Bootstrap-Untergrenze nicht positiv (-0.0039640136140246295)"
+   ],
+   "kennzahlen": {
+    "assets": 8,
+    "wf_bestanden": 7,
+    "wf_doppelte_kosten": 7,
+    "bootstrap_untergrenze_median": -0.0039640136140246295,
+    "top3_median": 0.7326904999884329
+   }
+  },
+  "9 Marktphasen-Strategie": {
+   "frei": false,
+   "gruende": [
+    "mit doppelten Kosten nur 5/8",
+    "Bootstrap-Untergrenze nicht positiv (-0.01729338456179353)"
+   ],
+   "kennzahlen": {
+    "assets": 8,
+    "wf_bestanden": 6,
+    "wf_doppelte_kosten": 5,
+    "bootstrap_untergrenze_median": -0.01729338456179353,
+    "top3_median": 0.5092981324072245
+   }
+  },
+  "10 Mehrfach-Zeitrahmen (Woche+Tag)": {
+   "frei": false,
+   "gruende": [
+    "mit doppelten Kosten nur 5/8"
+   ],
+   "kennzahlen": {
+    "assets": 8,
+    "wf_bestanden": 6,
+    "wf_doppelte_kosten": 5,
+    "bootstrap_untergrenze_median": 0.0036854513167266048,
+    "top3_median": 0.6017999492377317
+   }
+  }
+ },
+ "etf": {
+  "1 Trendfolge (Trend-Mix 50/100/200)": {
+   "frei": true,
+   "gruende": [],
+   "kennzahlen": {
+    "assets": 1,
+    "wf_bestanden": 1,
+    "wf_doppelte_kosten": 1,
+    "bootstrap_untergrenze_median": 0.010589937916205569,
+    "top3_median": 0.26865222772312036
+   }
+  },
+  "2 Momentum": {
+   "frei": true,
+   "gruende": [],
+   "kennzahlen": {
+    "assets": 1,
+    "wf_bestanden": 1,
+    "wf_doppelte_kosten": 1,
+    "bootstrap_untergrenze_median": 0.015052546390407293,
+    "top3_median": 0.23524200116683702
+   }
+  },
+  "3 Ausbruch (Donchian)": {
+   "frei": true,
+   "gruende": [],
+   "kennzahlen": {
+    "assets": 1,
+    "wf_bestanden": 1,
+    "wf_doppelte_kosten": 1,
+    "bootstrap_untergrenze_median": 0.004126597473933546,
+    "top3_median": 0.1919810801812337
+   }
+  },
+  "4 Ruecksetzer (Pullback)": {
+   "frei": false,
+   "gruende": [
+    "mit doppelten Kosten nur 0/1"
+   ],
+   "kennzahlen": {
+    "assets": 1,
+    "wf_bestanden": 1,
+    "wf_doppelte_kosten": 0,
+    "bootstrap_untergrenze_median": 0.00037991147850470507,
+    "top3_median": 0.05889936839181504
+   }
+  },
+  "5 Mean Reversion (Bollinger)": {
+   "frei": false,
+   "gruende": [
+    "mit doppelten Kosten nur 0/1",
+    "Bootstrap-Untergrenze nicht positiv (-0.0033124476427829576)"
+   ],
+   "kennzahlen": {
+    "assets": 1,
+    "wf_bestanden": 1,
+    "wf_doppelte_kosten": 0,
+    "bootstrap_untergrenze_median": -0.0033124476427829576,
+    "top3_median": 0.11191636940857463
+   }
+  },
+  "6 Volatilitaets-Ausbruch": {
+   "frei": false,
+   "gruende": [
+    "mit doppelten Kosten nur 0/1",
+    "Bootstrap-Untergrenze nicht positiv (-0.00041394689858709823)"
+   ],
+   "kennzahlen": {
+    "assets": 1,
+    "wf_bestanden": 1,
+    "wf_doppelte_kosten": 0,
+    "bootstrap_untergrenze_median": -0.00041394689858709823,
+    "top3_median": 0.1594920196475055
+   }
+  },
+  "7 Volumen-Signal": {
+   "frei": false,
+   "gruende": [
+    "keine Daten (z. B. kein Volumen)"
+   ],
+   "kennzahlen": {}
+  },
+  "9 Marktphasen-Strategie": {
+   "frei": true,
+   "gruende": [],
+   "kennzahlen": {
+    "assets": 1,
+    "wf_bestanden": 1,
+    "wf_doppelte_kosten": 1,
+    "bootstrap_untergrenze_median": 0.0026924854265802773,
+    "top3_median": 0.29786442284470976
+   }
+  },
+  "10 Mehrfach-Zeitrahmen (Woche+Tag)": {
+   "frei": false,
+   "gruende": [
+    "mit doppelten Kosten nur 0/1",
+    "Bootstrap-Untergrenze nicht positiv (-0.0016569960744550831)"
+   ],
+   "kennzahlen": {
+    "assets": 1,
+    "wf_bestanden": 1,
+    "wf_doppelte_kosten": 0,
+    "bootstrap_untergrenze_median": -0.0016569960744550831,
+    "top3_median": 0.1929489114440643
+   }
+  }
+ },
+ "aktie": {
+  "_hinweis": "keine historischen Einzelaktien-Daten (Alpha-Vantage-Schluessel fehlt) - alle gesperrt"
+ }
+}

@@ -1,0 +1,49 @@
+PROGRAMMSTAND 8 - ZWISCHENSTAND 1  (10.12.2026)          Tests: 181 von 181 bestanden (offline)
+=====================================================================================================
+Grundlage: BESTANDSAUFNAHME_V8.txt (Phase 1). Sicherung Stand 7: trendbot_stand7_SICHERUNG_20261210.zip
+Der bisherige BTC-Bot (trend_bot.py) laeuft UNVERAENDERT weiter (Papier). Das neue Fundament (kern/) ist
+gebaut und getestet, aber noch NICHT an den Handelslauf angeschlossen - das ist der naechste Schritt.
+
+PHASE   STATUS          WAS GEBAUT / GEPRUEFT                                         NACHWEIS
+1       fertig          Bestandsaufnahme, Fehlerliste, Abhaengigkeiten, Plan, Sicherung BESTANDSAUFNAHME_V8.txt
+3       Fundament       Broker-Schnittstelle v2 (Market/Limit/Stop/Stop-Limit, aendern, tests/test_kern.py
+                        stornieren, Teilausfuehrungen, Gebuehren, Abgleich, Dubletten);  (Vertragstests fuer
+                        Papier-Broker fuer Krypto/Aktien/ETF (Kalender, Reservierung,      jeden Adapter)
+                        kein Hebel/Leerverkauf, Neustart-fest); Binance-Adapter (nur
+                        Market+Stop, alles andere wird ABGELEHNT; ohne Freigabe sendet
+                        er nichts). Echte Binance-Orders weiterhin NICHT getestet.
+4       Fundament       Datenmanager (Kosten-/Limitpruefung, Cache, Wiederholungen, kein  tests/test_kern.py,
+                        Wiederholen bei 401/403/451), Kurs-Datensatz mit Quelle/Zeit/Alter/ Live-Abruf Binance +
+                        Zeitzone/Handelsplatz/Verzoegerung/Qualitaet, Kerzen-Bereinigung   FRED am 10.12.2026
+                        (Dubletten, leere Werte, unmoegliche Kurse), Pruefung (Luecken
+                        laut Kalender, Spruenge/Splits, veraltet), Quellenvergleich,
+                        Boersenkalender US (NYSE/Nasdaq) + XETRA 2026/27, EUR-Umrechnung
+                        mit EZB-Kursen (Snapshot daten/ezb_eurusd.csv)
+6       teilweise       Indikatoren: SMA, EMA, RSI, MACD, ATR, Bollinger, rollender VWAP,  tests/test_strategien_kern
+                        Donchian, Volatilitaet, Effizienz, Marktphase - nachweislich ohne  (Zukunft veraendert ->
+                        Blick in die Zukunft. Fehlt: Fundamentaldaten (keine kostenlose     Vergangenheit gleich)
+                        Quelle ohne Schluessel), Intraday-Zeitrahmen
+7       erste Runde     9 Strategien, Backtest-Maschine (Gebuehren, Schlupf, Stop mit      forschung/ergebnis_*.json,
+                        Kurssprung, kein Look-ahead), Walk-forward, Bootstrap, doppelte   freigegebene_strategien.json
+                        Kosten, Strategieauswahl mit festen Regeln
+9       Kern            Portfolio-Pruefung im EINEN Risikomanager (alle Klassen, EUR):    tests/test_neu_module.py
+                        Risiko/Trade, Tag, Gesamtverlust, offenes Risiko, Position, Cash,
+                        max. Positionen, Klassen-Konzentration, Korrelation, Uebertrading,
+                        Dubletten, kein Nachkaufen in Verluste, kein Hebel; feste Groesse
+16      fertig (Kern)   Kostenverwaltung je Anbieter: kostenlos/kostenpflichtig, Limits,   tests/test_kern.py
+                        Verbrauch, Rest, Status, letzter Erfolg; kostenpflichtig gesperrt
+2,5,8,10-15,17-19       offen - naechste Durchgaenge
+
+ERGEBNIS PHASE 7 (ehrlich):
+  Krypto (8 Coins, Test 2020-2026): KEINE Strategie erfuellt alle Regeln. Ausbruch, Volatilitaets-Ausbruch
+    und Volumen bestehen den Walk-forward auf 7 von 8 Coins, aber die Bootstrap-Untergrenze des Erwartungs-
+    werts je Trade ist leicht negativ (zu wenige, zu ungleich verteilte Trades). Mehrfach-Zeitrahmen scheitert
+    knapp an doppelten Kosten (5/8). Zusaetzlich: Survivorship-Bias (nur heute grosse Coins getestet).
+  ETF (NASDAQ-100 als Ersatz fuer QQQ, Test 1992-2026): Trendfolge, Momentum, Ausbruch und Marktphasen
+    erfuellen alle Regeln. ABER: alle bringen deutlich weniger als Kaufen und Halten (+7.955 %), nur mit
+    kleinerem Minus (Trendfolge -39 % statt -83 %). Nur EIN Index getestet; Dividenden fehlen.
+  Aktien: keine Daten -> gesperrt.
+
+KRITISCHER BEFUND KOSTEN: Bei 1.000 EUR und 0,25 % Risiko je Trade ist eine Position ca. 25 EUR gross.
+  Eine feste Ordergebuehr von 1 EUR waeren 4 % je Seite - die gefundenen Vorteile liegen bei 0,3-1,5 % je
+  Trade. Aktien/ETF-Handel lohnt so nur mit 0-EUR-Ordergebuehr oder deutlich groesseren Positionen.

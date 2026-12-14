@@ -1,10 +1,23 @@
 """Dauer-Arena in der Cloud (GitHub Actions, stuendlich): 60 Spielgeld-Bots, sendet NIE Orders, braucht keine
 Schluessel (nur oeffentliche Binance-Kurse). Zustand liegt in zustand.json im Repo; danach wird index.html
 (die Live-Seite) neu geschrieben und alles zurueck ins Repo gespeichert."""
-import json, os, datetime as dt
+import json, os, sys, datetime as dt
 import dauer_arena, fehlerbuch, marktdaten as md, uebersicht
 
 ORDNER = os.path.dirname(os.path.abspath(__file__))
+HAUPTBOT = os.path.join(ORDNER, "hauptbot")
+
+def hauptbot_text():
+    """Tagesbericht des Bitcoin-Hauptbots (laeuft im Ordner hauptbot/, eigener Workflow) fuer die Live-Seite."""
+    try:
+        sys.path.append(HAUPTBOT)
+        import trend_bot as t, journal, tagesbericht
+        with open(t.ZUSTAND, encoding="utf-8") as f:
+            st_h = json.load(f)
+        return tagesbericht.text(st_h, journal.lies(t.VERLAUF), journal.lies(t.TRADES), journal.lies(t.ENTSCHEIDUNGEN),
+                                 "BTC", "v5", ordner=t.ORDNER)
+    except Exception as x:
+        return f"Hauptbot: noch kein Bericht ({x})"
 P = lambda n: os.path.join(ORDNER, n)
 
 def main():
@@ -21,7 +34,7 @@ def main():
     with open(P("zustand.json") + ".tmp", "w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False)
     os.replace(P("zustand.json") + ".tmp", P("zustand.json"))
-    uebersicht.erstellen(st, ORDNER, datei="index.html")
+    uebersicht.erstellen(st, ORDNER, datei="index.html", extra_texte=[hauptbot_text()])
     fehler = sorted({x for b in a["bots"] for x in b.get("fehler", [])})
     print(f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC: Lauf {a['laeufe']}, "
           f"{sum(len(b['pos']) for b in a['bots'])} offene Positionen, {len(a.get('coins', []))} Coins, "

@@ -1,0 +1,95 @@
+TREND-BOT FUER BINANCE - PROGRAMMSTAND 6 (Strategie v5) - ANLEITUNG
+=====================================================================
+Aenderungen gegenueber vorher: AENDERUNGEN.txt   |   Testergebnisse: TESTBERICHT.txt
+
+WICHTIG: Der Bot handelt nur mit Spielgeld, bis alle Pruefungen bestanden sind und du Echtgeld
+ausdruecklich freigegeben hast (siehe Abschnitt 5). Das ist absichtlich nicht abschaltbar.
+
+STRATEGIE v5 (einmal am Tag)
+  - Trend: Kurs ueber dem 50-, 100- und 200-Tage-Schnitt -> 1/3, 2/3 oder volle Position.
+  - Stop-Loss je Trade 8 % unter dem Einstieg, als Stop-Market-Order (auch im Papiermodus nachgespielt).
+  - Nach einem Stop erst wieder Einstieg, wenn der Trend einmal ganz vorbei war.
+
+POSITIONSGROESSE UND RISIKO (einstellungen.json)
+  zugewiesenes_kapital_usdt   1000   Nur dieses Kapital verwaltet der Bot. Andere Coins/USDT bleiben unangetastet.
+  risiko_pro_trade_prozent    0.25   So viel vom Bot-Kapital darf ein Stop hoechstens kosten.
+  gap_reserve_prozent         2.0    Zuschlag fuer Schlupf und Kursspruenge.
+     -> volle Position = Kapital x 0,25 % / (8 % Stop + 2 % Reserve) = 25 USDT bei 1.000 USDT.
+     Der 8-%-Stop ist NICHT das Kontorisiko: Ein Stop kostet 25 x 10 % = 2,50 USDT = 0,25 % des Kapitals.
+  tagesverlust_limit_prozent  0.75   Verlust seit gestern ueber diesem Wert -> heute keine Kaeufe.
+  max_offenes_risiko_prozent  1.5    Summe moeglicher Verluste aller offenen Positionen.
+  notbremse_prozent           3.0    Bot-Kapital so weit unter Hoechststand -> alles verkaufen, Bot aus.
+     (Backtest mit 0,25 %: groesstes Minus 1,5-1,6 %. Wer das Risiko erhoeht, muss die Notbremse
+      mit erhoehen: bei 1 % Risiko etwa 12 %, bei 2 % etwa 24 %.)
+  Erwartung im Backtest bei 0,25 %: etwa +1 % pro Jahr. Bei 1 %: etwa +4 %. Bei 2 %: etwa +8 %.
+  Jede Aenderung dieser Werte macht eine Echtgeld-Freigabe ungueltig.
+  Ungueltige Werte (z. B. negativ) -> der Bot handelt nicht und meldet den Fehler.
+
+1) EINRICHTEN (Windows-PC)
+   - Python 3.10 oder neuer: python.org/downloads, "Add Python to PATH" anhaken.
+   - Ordner nach C:\trendbot entpacken, Eingabeaufforderung oeffnen:
+        cd C:\trendbot
+        pip install -r requirements.txt
+        python -m unittest discover -s tests -t .      (alle Tests, ohne Internet, ca. 1 Sekunde)
+        python trend_bot.py                            (erster Lauf, legt einstellungen.json an)
+
+2) TELEGRAM (empfohlen): @BotFather -> /newbot -> Token; Bot anschreiben;
+   https://api.telegram.org/bot<TOKEN>/getUpdates -> Chat-ID. Beides in einstellungen.json.
+
+3) AUTOMATISCH (Windows-Aufgabenplanung, "Starten in": C:\trendbot)
+   taeglich 02:00   python trend_bot.py
+   stuendlich       python trend_bot.py waechter
+   sonntags 10:00   python trend_bot.py bericht
+
+4) PAPIERMODUS: mindestens 30 Tage. Taeglich ansehen: protokoll.txt, entscheidungen.csv.
+
+5) ECHTGELD-FREIGABE (alle Schritte noetig, in dieser Reihenfolge)
+   python freigabe.py pruefen     Statistik + Walk-forward fuer deinen Coin (muessen BESTANDEN sein)
+   python freigabe.py bericht     Papierbericht aus mind. 30 Papiertagen - vollstaendig lesen!
+   python freigabe.py freigeben   Name eingeben und den Satz ICH GEBE ECHTGELD FREI tippen
+   Danach: API-Schluessel (nur Spot-Handel, NIE Abhebungen) mit python schluessel_einrichten.py,
+           in einstellungen.json "modus": "echt".
+   python freigabe.py status      zeigt jederzeit, was noch fehlt
+   python freigabe.py widerrufen  sofort zurueck zu Spielgeld
+   Die Freigabe erlischt bei jeder Aenderung an Strategie oder Risiko-Einstellungen, nach 180 Tagen
+   und solange ein Sicherheitsproblem offen ist.
+
+SICHERHEIT - AUTOMATISCH
+  - Bot-Buchhaltung: Der Bot handelt nur seine eigenen Coins. Vorhandene Coins bleiben unangetastet.
+  - Fremde offene Orders oder fehlende Bot-Coins/USDT -> Datei KONTO_PRUEFEN, keine neuen Orders.
+  - Nach jeder Ausfuehrung wird der Stop bei der Boerse kontrolliert (Menge und Kurs). Laesst er sich
+    nicht setzen: KRITISCH, keine neuen Positionen, Position wird vorsorglich verkauft.
+  - Teilausfuehrungen: gebucht und abgesichert wird nur die wirklich ausgefuehrte Menge.
+  - Verbindungsabbruch beim Senden: Der Auftrag wird beim naechsten Lauf bei Binance nachgefragt und
+    gebucht - nie doppelt gesendet.
+  - Kurssprung ueber 20 %: keine Kaeufe, Verkaeufe und Stops bleiben moeglich.
+  - Auszahlungsrecht am API-Schluessel -> Bot aus. Not-Aus nach 3 Fehlern in Folge.
+
+VON HAND
+  STOP (leere Datei) ......... Not-Aus          | Datei loeschen = weiter
+  KONTO_PRUEFEN .............. vom Bot angelegt  | erst Konto pruefen, dann loeschen
+  PAUSE ...................... vom Bot angelegt  | loeschen = Strategie wieder aktiv
+
+WEITERE BEFEHLE
+  python auswertung.py      Backtests, Marktphasen, Statistik, eigene Ergebnisse
+  python validierung.py     statistische Pruefung + Walk-forward
+  python reproduzieren.py   rechnet die Zahlen des Testberichts mit dem festen Datenstand nach
+  python scanner.py         Markt-Scanner (handelt nie), jetzt mit Chartmustern
+  python trend_bot.py budget  Budget: gebundenes/freies Kapital, Gebuehren, Restbudget fuer Risiko
+  python zeitmaschine.py    Wie wahrscheinlich trifft der Kurs zuerst den Stop? (20 Tage; z. B. 'zeitmaschine.py 60')
+  python stresstest.py      v5 in Krisenjahren, Seitwaertsphase und bei Kursspruengen (-> stresstest.txt)
+  Alarme kommen automatisch per Telegram (jeder Anlass einmal). Grenzen in einstellungen.json unter "alarme".
+
+Vergangene Ergebnisse garantieren keine kuenftigen. Keine Anlageberatung.
+Krypto-Gewinne sind in Deutschland steuerpflichtig, wenn du innerhalb eines Jahres verkaufst.
+
+EXTERNE DATENQUELLEN (optional, alle standardmaessig AUS) - Details: EXTERNE_DATEN.txt
+  Einstellung "externe_daten" in einstellungen.json. Externe Daten koennen einen Kauf nur VERHINDERN,
+  nie ausloesen; Verkaeufe und Stops werden nie blockiert. Jede Quelle einzeln mit "aktiv" ein/aus.
+  Kostenpflichtige Quellen (Messari/Blockworks, Finviz) zusaetzlich nur mit "kosten_freigegeben": true.
+  Zugangsdaten nur im Tresor:  python schluessel_einrichten.py messari | finviz | myfxbook
+  Jeder Abruf wird in externe_daten.jsonl protokolliert.
+
+NACHRICHTEN- UND TERMINSCHUTZ (optional, AUS) - Details: NACHRICHTEN.txt
+  "nachrichten": {"aktiv": true} pausiert Kaeufe rund um wichtige Termine und bei bestaetigten Risiko-
+  meldungen. Kauft und verkauft nie selbst. Warnungen per Telegram. Auswertung: python nachrichten_auswertung.py

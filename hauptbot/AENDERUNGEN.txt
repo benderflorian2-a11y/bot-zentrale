@@ -1,0 +1,200 @@
+AENDERUNGSPROTOKOLL - PROGRAMMSTAND 6 (10.12.2026)
+=================================================
+Strategie unveraendert (v5). Geaendert wurden ausschliesslich Sicherheit, Risiko und Validierung.
+
+NR  BEREICH            VORHER (Fehler/Luecke)                                  JETZT (Korrektur)                                   TEST
+--  -----------------  ------------------------------------------------------  --------------------------------------------------  -----------------------------
+ 1  Echtgeldfreigabe   30 Papiertage reichten fuer Echtgeld                    Pruefkette freigabe.py: Statistik + Walk-forward     test_freigeben_nur_mit_...,
+                                                                               bestanden, 30 Papiertage, Papierbericht, Name +      test_echt_ohne_freigabe_...,
+                                                                               Freigabesatz; Pruefsummen von Strategie, Einstel-    test_geaenderte_risiko...
+                                                                               lungen, Bericht; offene Sicherheitsprobleme sperren
+ 2  Risiko             Position = Anteil am Kapital; 8-%-Stop mit Kontorisiko   Positionsgroesse = Kapital x Risiko/Trade /          test_positionsgroesse_...,
+                       vermischt; kein Tagesverlust-Limit, kein Limit fuer      (Stop-Abstand + Gap-Reserve); Tagesverlust-Limit,    test_kauf_groesse_aus_...,
+                       offenes Risiko                                          Limit fuer offenes Risiko                            test_tagesverlust_sperrt_...
+ 3  Notbremse          50 % Rueckgang vom Hoechststand                         3 % des Bot-Kapitals (ca. 2x groesstes Backtest-      test_notbremse
+                                                                               Minus bei 0,25 % Risiko); Hinweis zum Mitskalieren
+ 4  Gaps/Schlupf       Stop im Papier zum Stop-Kurs                            Papier-Stop bei Gap zum Eroeffnungskurs, doppelter    test_papier_stop_mit_kurssprung
+                                                                               Schlupf; Gap-Reserve in der Positionsgroesse
+ 5  Bestand            Bot nutzte den gesamten Kontobestand (bis max_einsatz)   Eigenes Bot-Buch: nur zugewiesenes Kapital, vor-     test_kauf_echt_und_manueller_...,
+                       und konnte manuelle Coins verkaufen                     handene Coins tabu, Buchung mit echten Mengen         test_nur_zugewiesenes_kapital_...
+ 6  Fremde Orders /    nur Warnung im Waechter                                 Abgleich bei jedem Lauf; Datei KONTO_PRUEFEN sperrt   test_fremde_order_sperrt,
+    Kontoaenderungen                                                           alle neuen Orders bis zur Pruefung                    test_manueller_verkauf_sperrt
+ 7  Stop-Sicherheit    fehlender Stop nur gemeldet; neue Kaeufe trotzdem        Kontrolle nach jeder Ausfuehrung (Menge + Kurs);      test_stop_fehlgeschlagen_kritisch
+                                                                               2 Versuche, dann KRITISCH, Kaufsperre, Position
+                                                                               wird vorsorglich verkauft
+ 8  Teilausfuehrung    gebucht wurde der Kontobestand                          gebucht und abgesichert wird die ausgefuehrte Menge   test_teilausfuehrung,
+                                                                               (auch bei teilweise ausgefuehrtem Stop)              test_stop_ausgefuehrt_teilweise_...
+ 9  Verbindungsabbruch Order nach Abbruch unbekannt -> moegliche Doppel-Order   Kennung vor dem Senden gespeichert, beim naechsten    test_verbindungsabbruch_...,
+                                                                               Lauf bei Binance nachgefragt und gebucht              test_doppelte_order_laut_boerse_...
+10  Signatur           Wiederholte Abfrage mit altem Zeitstempel (abgelehnt)    jeder Versuch neu signiert; POST nie wiederholt       test_signatur_bei_wiederholung_neu,
+                                                                                                                                     test_post_wird_nie_wiederholt
+11  Kurssprung >20 %   galt als Datenfehler -> Bot handelte im Crash nicht      nur Kaufsperre; Verkauf und Stop erlaubt              test_preissprung_blockiert_kauf
+12  Tagesgrenze        Ortszeit im Zustand, UTC bei Binance                    ueberall UTC                                          (in allen Integrationstests)
+13  Einstellungen      keine Pruefung                                          Bereichspruefung, bei Fehler kein Handel              test_ungueltige_einstellungen
+14  Telegram-Token     in jedem Backup                                         einstellungen.json wird nicht mehr gesichert          -
+15  Abhaengigkeiten    keine festen Versionen                                  requirements.txt                                      -
+16  Mindestbetraege    Rest unter 10 USDT blieb ohne Stop und unverkauft         Verkauf/Stop ab 5 USDT (Binance-Minimum)             test_kauf_echt_und_manueller_...
+17  Tests              Integrationstest brauchte Internet                      komplett offline mit simulierter Boerse + Kursen      64 Tests, 0,2 s
+18  Walk-forward       nur einfache Aufteilung Training/Test                   rollierend: Stop-Abstand nur aus Vorjahren gewaehlt,  validierung.walk_forward
+                                                                               je Testjahr 2020-2026
+19  Walk-forward       (beim Bau gefunden) Trades ueber Jahreswechsel fehlten   Testjahre zu einer Reihe verbunden                    -
+                       in der Profit-Factor-Rechnung
+20  Reproduzierbarkeit Daten bei jedem Lauf frisch, Zahlen nicht nachpruefbar   Daten-Snapshot daten/ (mit Pruefsumme),               reproduzieren.py: 10/10 gleich
+                                                                               reproduzieren.py, feste Zufallsstartwerte
+21  Strategie-Texte    v4/v5-Kommentare nannten Zahlen eines anderen Skripts    auf reproduzierbare Bot-Code-Zahlen korrigiert         reproduzieren.py
+
+22  Zustand verloren   Bot haette eigene Coins als manuell gewertet und den     Sperre (KONTO_PRUEFEN), wenn Bot-Orders bei Binance   test_verlorener_zustand_mit_...
+                       Stop geloescht                                          liegen, aber das Bot-Buch fehlt
+
+Neue Dateien: buchhaltung.py, freigabe.py, reproduzieren.py, requirements.txt, daten/, tests/simulation.py,
+tests/test_integration.py, tests/test_buchhaltung.py.  Entfernt: tests/integration.py (brauchte Internet).
+Alte Einstellungen max_einsatz_usdt und papier_startkapital_usdt werden nicht mehr verwendet
+(ersetzt durch zugewiesenes_kapital_usdt).
+
+NACHTRAG 10.12.2026 - EXTERNE DATENQUELLEN (optional, alle AUS)
+  Neu: datenquellen/ (datensatz, basis, messari, finviz, myfxbook, pruefung), EXTERNE_DATEN.txt,
+  tests/test_datenquellen.py (30 Tests), 1 neuer Integrationstest. schluessel_einrichten.py kann jetzt
+  auch Zugangsdaten fuer messari, finviz und myfxbook in den Tresor legen.
+  Im Bot: vor jedem KAUF optionale Pruefung mit externen Daten; ohne aktive Quelle keine Abrufe und
+  keine Verhaltensaenderung. Alle Tests: 95 von 95 bestanden.
+
+NACHTRAG 10.12.2026 - NACHRICHTEN- UND TERMINSCHUTZ (optional, AUS)
+  Neu: nachrichten/ (meldung, quellen, analyse, system), nachrichten_auswertung.py, NACHRICHTEN.txt,
+  tests/test_nachrichten.py (23 Tests), 2 neue Integrationstests. requirements.txt um tzdata ergaenzt.
+  Im Bot: Nachrichtenlage bei jedem Handelslauf und stuendlich im Waechter; pausiert nur Kaeufe;
+  Fehler im Nachrichtensystem = keine Kaeufe. Live-Test mit echten Feeds: Fehler gefunden und behoben
+  (Stichwort "sues" traf "issues" -> jetzt Ganzwort-Suche). Alle Tests: 120 von 120 bestanden.
+
+NACHTRAG 10.12.2026 - INTEGRATION DAY-TRADER-SKILL (Details: INTEGRATION_DAYTRADER.txt)
+  Neu: risikomanager.py, zeitmaschine.py, stresstest.py, alarme.py, budget.py, schnittstelle.py, forschung/,
+  tests/test_neu_module.py (19 Tests), tests/test_schnittstelle.py (2), tests/test_integration_neu.py (6).
+  Geaendert: trend_bot.py (Kaufpruefung ueber risikomanager, Fingerabdruck in auftrag, Alarme in Handel und
+  Waechter, Befehl "budget", Wochenbericht mit Budget und Sperrgruenden), risiko.py + freigabe.py (3 neue
+  Grenzen: cash_puffer_prozent 10, max_position_prozent 100, max_kaeufe_pro_tag 1 - sie zaehlen zum
+  Einstellungs-Hash der Echtgeld-Freigabe), marktdaten.py (Volumen, Spread), scanner.py (Chartmuster),
+  konten.py (erbt von schnittstelle.Boerse), tests/simulation.py (bookTicker).
+  Verhaltensaenderung: Bei einer NEUEN Position richtet sich die Groesse nach dem echten Abstand zum Stop
+  (Kurs heute vs. gestriger Schluss) - vorher konnte der Verlust bis zum Stop leicht ueber 0,25 % liegen.
+  Strategie v5 unveraendert. Alle Tests: 145 von 145 bestanden. reproduzieren.py: 10 von 10 gleich.
+
+PROGRAMMSTAND 8 - ZWISCHENSTAND 1 (10.12.2026) - Details: PHASENSTAND_V8.txt
+  Neu: kern/ (kalender, assets, kosten, waehrung, datenmanager, anbieter, broker, papierbroker,
+  binance_adapter, indikatoren, backtest, strategiebibliothek, strategieauswahl), forschung/strategien_vergleich.py,
+  daten/ohlcv/ (8 Coins, Binance bis 09.12.2026), daten/fred_NASDAQ100.csv, daten/fred_SP500.csv,
+  daten/ezb_eurusd.csv, freigegebene_strategien.json, BESTANDSAUFNAHME_V8.txt, PHASENSTAND_V8.txt,
+  tests/test_kern.py (24), tests/test_strategien_kern.py (8), 4 neue Portfolio-Tests.
+  Geaendert: risikomanager.py (Portfolio-Pruefung ergaenzt, bestehende Kaufpruefung unveraendert).
+  Der laufende BTC-Bot ist unveraendert. Alle Tests: 181 von 181 bestanden.
+
+PROGRAMMSTAND 8.0 (10.12.2026) - startklar fuer Papier und Binance-Testnetz
+  Neu: Modus "testnetz" (testnet.binance.vision, eigene Schluessel 'schluessel_einrichten.py testnetz',
+  keine Echtgeld-Freigabe noetig, weil Spielgeld; Journal/Protokoll mit [TESTNETZ]).
+  Fehler behoben: Order-Kennungen konnten bei zwei Orders in derselben Millisekunde gleich sein
+  (gefunden als gelegentlich fehlschlagender Test, auch in Stand 7 vorhanden) -> Zaehler + Zufall.
+  Neu: kern/planer.py (Entry/Exit-Plan inkl. 'zu spaet'-Erkennung und Fixgebuehren-Pruefung),
+  START_HIER.txt, INSTALLIEREN.bat, JETZT_EINMAL_LAUFEN.bat, AUFGABEN_EINRICHTEN.bat, lauf.bat, NOT_AUS.bat.
+  Alle Tests: 184 von 184 bestanden, 30 Wiederholungen ohne Fehler.
+
+PROGRAMMSTAND 8.1 (10.12.2026) - Handy-Steuerung per Telegram
+  Neu: telegram_steuerung.py (/status /budget /bericht /pause /weiter /notaus JA /start JA /hilfe; nur eigener
+  Chat; kein Echtgeld/Risiko/Order vom Handy), TELEGRAM_EINRICHTEN.bat, Kaufpause-Datei KAUFPAUSE
+  (keine neuen Kaeufe, Verkaeufe und Stops laufen weiter). Tests: 187 von 187 bestanden.
+
+PROGRAMMSTAND 8.2 (12.12.2026) - Testphase am Handy verfolgen
+  Neu: tagesbericht.py; nach jedem Handelslauf Tagesbericht per Telegram (abschaltbar: "tagesbericht": false);
+  Telegram-Befehle /heute und /verlauf. Tests: 188 von 188 bestanden.
+  Aufgabenplanung jetzt per PowerShell (aufgaben.ps1): verpasste Laeufe werden nachgeholt, PC wird aus dem
+  Energiesparmodus geweckt, Pfade mit Leerzeichen gehen. (Auf Windows selbst nicht getestet - hier kein Windows.)
+
+PROGRAMMSTAND 8.3 (12.12.2026) - Hebel-Test nur mit Spielgeld
+  Neu: hebel_schatten.py - Schattenkonten 2x/3x folgen den Bot-Entscheidungen (Papier/Testnetz), mit
+  Liquidation, Gebuehren und Finanzierungskosten; Ergebnis im Tagesbericht. Keine Orders, kein Einfluss
+  auf den Bot. Tests: 190 von 190 bestanden.
+
+PROGRAMMSTAND 8.4 (12.12.2026) - Mehr-Coin-Test, Nachrichten an, mehr Risiko im Spielgeld
+  Neu: mehrcoin_schatten.py (Ausbruch 20/10, Stop 2 ATR, 8 Coins, Schattenkonto, nie Orders); Tagesbericht
+  mit Mehr-Coin-Zeile und Nachrichtenlage; deutsche Stichwoerter + Umlaute in nachrichten/meldung.py;
+  Quelle Tagesschau Wirtschaft. Auf Florians PC: risiko_pro_trade 2 %, max_offenes_risiko 3 %,
+  tagesverlust 3 %, notbremse 15 %, nachrichten aktiv. Tests: 191 von 191 bestanden. Live-Lauf mit
+  echten Daten am 12.12.2026: alle 7 Nachrichtenquellen erreichbar, Mehr-Coin-Test lief ohne Fehler.
+  Nachtrag 12.12.2026: Auf Florians Wunsch Spielgeld-Risiko auf 5 % je Trade (Position bis 500 USDT),
+  offenes Risiko 6 %, Tagesverlust 6 %, Notbremse 30 %, Vergleichskonten 1x/2x/3x volle Position.
+  Backtest v5 BTC 2018-2026 mit Zinseszins: 0,25 % -> +1 %/Jahr (Minus -1,5 %); 2 % -> +8 % (-11 %);
+  5 % -> +20 % (-26 %); 10 % ~ volle Position -> +38 % (-46 %).
+
+PROGRAMMSTAND 8.5 (12.12.2026) - PC weckt sich zum Handeln und schlaeft danach wieder
+  Neu: schlafen.ps1 (zurueck in den Energiesparmodus nur nach Zeitgeber-Weckung und ohne Benutzereingabe),
+  lauf.bat ruft es nach dem Handelslauf auf (Schalter-Datei ENERGIESPAREN_AN), aufgaben.ps1: nur der
+  Handelslauf weckt den PC (Waechter nicht mehr), Weck-Zeitgeber werden per powercfg erlaubt.
+  Auf Windows nicht vorab testbar (hier kein Windows) - Pruefung am ersten Morgen ueber lauf_ausgabe.txt.
+
+PROGRAMMSTAND 8.6 (12.12.2026) - Arena, Nebenkonto, Fehlerbuch (alles Spielgeld)
+  Neu: fehlerbuch.py, schattenkonto.py, arena.py (10 Bots, Sterberegel, gepruefte Nachfolger mit Erbe),
+  nebenkonto.py (Gold PAXG, S&P 500, NASDAQ-100, Oel WTI via FRED), Telegram /arena und /lehren,
+  Tagesbericht mit Arena-Top-3, Nebenkonto und Lehren. Fehler behoben: /pause, /weiter, /start JA
+  stuerzten nach dem Ausbau ab (lokaler import von os) - in Tests gefunden, vor der Auslieferung behoben.
+  Tests: 198 von 198 bestanden. Live-Lauf mit echten Daten: 48 s, keine Fehler.
+
+PROGRAMMSTAND 8.7 (13.12.2026) - Short-Bots (nur Spielgeld)
+  schattenkonto.py kann Short (Stop ueber dem Kurs, Leihkosten 0,03 %/Tag, Gewinn bei fallendem Kurs);
+  Arena +2 Short-Bots (Trend-Mix und Ausbruch auf Kehrwert-Kurse), werden einer laufenden Arena ergaenzt,
+  Nachfolger eines Short-Bots bleibt Short. Vorab-Pruefung auf BTC+ETH 2018-2026: beide nach Kosten im Plus
+  (Kehrwert-Rechnung, naeherungsweise). Tests: 201 von 201 bestanden.
+
+PROGRAMMSTAND 8.8 (13.12.2026) - Dauer-Arena: stuendlich, 20 Coins, long+short, Hebel (nur Spielgeld)
+  Neu: dauer_arena.py. 12 Bots handeln jede Stunde die 20 umsatzstaerksten USDT-Coins (taeglich neu gewaehlt,
+  ohne Stablecoins), 6 Long, 4 Short, 2 "Spieler" mit 10x. Hebel 2-10x wie an einer Futures-Boerse gerechnet
+  (Liquidation, Finanzierung 0,00125 %/Std., 0,1 % Kosten je Seite). Start 1.000, Gewinne werden eingesetzt,
+  Ziel 10.000. Tod unter 100 (= 1.000 verspielt): Todesprotokoll in dauer_friedhof.txt, Nachfolger lernt
+  (Hebel runter bei vielen Liquidationen, Stop weiter bei vielen Fehlausbruechen, Strategie des Besten).
+  Jeder Trade mit Lehre in dauer_fehlerbuch.jsonl. Telegram /dauer, Tagesbericht mit Top 3.
+  Fehlerbuch: neue Kategorie "liquidiert"; Nachbetrachtung bei Short-Trades jetzt richtig herum.
+  Der stuendliche Waechter weckt den PC jetzt auch (danach wieder Energiesparen, wenn niemand ihn benutzt).
+  Haupt-Bot (BTC, v5, Spot ohne Hebel) unveraendert. Echtgeld bleibt gesperrt; die Dauer-Arena sendet nie Orders.
+  Rueckrechnung letzte 25 Tage (BTC -25 %): Short-Bots +19 bis +92 %, Long-Bots -22 bis -51 %, keiner tot -
+  das zeigt nur die Mechanik, keine Prognose. Tests: 211 von 211 bestanden. Live-Lauf: ca. 21 s, keine Fehler.
+
+PROGRAMMSTAND 8.9 (13.12.2026) - Gemeinschafts-Gedaechtnis der Dauer-Arena
+  Alle Bots lernen voneinander: Jeder Trade zaehlt fuer Coin + Richtung. Waren von den letzten 10 Trades aller
+  Bots auf einem Coin in einer Richtung mind. 7 Verluste, ist diese Kombination fuer ALLE 24 Stunden gesperrt.
+  Coins von 20 auf 30 erhoeht. Aktien/Rohstoffe bleiben auf Wunsch im taeglichen Nebenkonto (keine neue
+  Datenquelle). Rueckrechnung 25 Tage: 52 Sperren, die Mechanik greift. Tests: 213 von 213 bestanden.
+
+PROGRAMMSTAND 8.10 (13.12.2026) - Uebersicht
+  Neu: uebersicht.py. Jede Stunde wird uebersicht.html im Bot-Ordner neu geschrieben: alle Bots mit Wert,
+  Plus/Minus, Trades, Trefferquote, offenen Positionen, Verlauf des Gesamtwerts, letzte 40 Trades (mit Gewinn in
+  USDT und Lehre), Friedhof (wer starb, warum, Nachfolger, Lehren), gemeinsame Sperren, taegliche Konten.
+  Telegram /uebersicht schickt die Seite aufs Handy. Verlauf in dauer_verlauf.csv. Tests: 217 von 217 bestanden.
+
+PROGRAMMSTAND 8.11 (13.12.2026) - Bot-Namen, uebersichtlichere Seite, Live-Kurse
+  Jeder Bot hat einen Spitznamen (Wolf, Kobra, Falke ...); Nachfolger bekommen einen neuen Namen und
+  "Erbe von ...". uebersicht.html neu: Bot-Karten mit Name, Richtung/Hebel, Wert, Weg zu 10.000 und den offenen
+  Coins mit Plus/Minus. Im Browser laufen die Kurse live mit (Binance, alle 15 s, nur Lesen); am PC laedt sich
+  die Seite alle 5 Minuten neu. Die Bots entscheiden weiter einmal pro Stunde. Tests: 217 von 217 bestanden.
+
+PROGRAMMSTAND 9.0 (13.12.2026) - Studien-Feld mit 60 Bots
+  60 Bots statt 12: jede der 9 Strategien x Long/Short x 3 Ausstiegsregeln (ohne / Gewinnmitnahme bei 2R /
+  Stop nachziehen ab +1R), Parameter je Bot verschieden, alle mit 3x Hebel und 5 % Risiko (vergleichbar), dazu
+  6 "Spieler" mit 10x. Nachfolger uebernehmen die Strategie des Besten, aber eine Kombination, die noch keiner
+  spielt (Feld bleibt vielfaeltig). Uebersicht mit Strategie-Vergleich (Strategie, Ausstieg, Richtung/Hebel).
+  Vorab-Test 25 Tage: Gewinnmitnahme schon bei 1R senkte das Ergebnis (965 -> 820 im Schnitt) trotz hoeherer
+  Trefferquote; Stop nachziehen begrenzte die schlechtesten Bots am besten - daher diese drei Ausstiege.
+  Laufzeit stuendlich ca. 32 s. Echtgeld bleibt gesperrt. Tests: 222 von 222 bestanden.
+
+PROGRAMMSTAND 9.1 (13.12.2026) - Geschichts-Wissen 2021-2026, 4-Stunden-Kerzen
+  Neu: historie.py, historie_rechnen.py, historie_zeugnis.json. Jede Strategie-Kombination ist ueber die Kurse
+  seit 2021 (8 grosse Coins; Bullenmarkt 2021, Crash 2022, Seitwaerts 2023, Anstieg 2024/25, Fall 2026) gelaufen,
+  jeder Trade nach Marktphase (steigend / fallend / seitwaerts) ausgewertet.
+  Erkenntnis: auf Stundenkerzen verlieren die Regeln nach Kosten fast alle (Profit Factor 0,80); auf
+  4-Stunden-Kerzen 1,00. Mit Zeugnis aus 2021-23 als Filter lag der Test 2024-26 bei 1,10 (gesperrte Trades 0,88).
+  Daher: Dauer-Arena handelt jetzt auf 4-Stunden-Kerzen (neue Entscheidung 6x am Tag, Pruefung weiter stuendlich),
+  und ein Bot steigt in einer Phase nicht ein, in der seine Regel frueher mit mind. 30 Trades verloren hat.
+  8 Regeln, die in allen Phasen verloren, sind im Start-Feld durch die besten freien Kombinationen ersetzt.
+  Live-Seite: "Was die Geschichte sagt" und das Zeugnis je Bot. Feld startet neu. Echtgeld bleibt gesperrt.
+
+PROGRAMMSTAND 9.2 (14.12.2026) - Dauer-Arena in der Cloud, PC-Laeufe wach halten
+  Die Dauer-Arena laeuft jetzt stuendlich per GitHub Actions im Repo bot-zentrale (PC kann aus sein); auf dem PC
+  ist sie abgeschaltet ("dauer_arena": false, "github_seite": ""). Nur der Handelslauf 09:05 weckt den PC noch.
+  Fehler gefunden: Der PC wachte jede Stunde auf, schlief aber nach ca. 2,5 Minuten ohne Eingabe wieder ein -
+  bevor der Lauf fertig war. Jetzt haelt trend_bot.py Windows waehrend des Laufs wach, und lauf.bat schreibt die
+  Ausgabe sofort (py -u), damit sie auch bei einem Abbruch im Protokoll steht.

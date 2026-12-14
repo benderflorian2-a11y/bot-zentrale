@@ -1,0 +1,50 @@
+name: Bitcoin-Hauptbot (nur Spielgeld)
+on:
+  schedule:
+    - cron: "5 8 * * *"      # Handel 09:05 Berliner Winterzeit
+    - cron: "5 9 * * 0"      # Wochenbericht Sonntag
+    - cron: "20 * * * *"     # Waechter stuendlich
+  workflow_dispatch:
+    inputs:
+      aufgabe:
+        description: "handel / waechter / bericht"
+        default: "waechter"
+permissions:
+  contents: write
+concurrency:
+  group: arena
+  cancel-in-progress: false
+jobs:
+  lauf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests tzdata
+      - name: Lauf
+        run: |
+          A="${{ github.event.inputs.aufgabe }}"
+          if [ -z "$A" ]; then
+            case "${{ github.event.schedule }}" in
+              "5 8 * * *") A=handel ;;
+              "5 9 * * 0") A=bericht ;;
+              *) A=waechter ;;
+            esac
+          fi
+          cd hauptbot
+          python -u trend_bot.py "$A" 2>&1 | tee -a lauf_ausgabe.txt
+          cd .. && python cloud_lauf.py
+      - name: Speichern
+        run: |
+          git config user.name "bot-zentrale"
+          git config user.email "bot-zentrale@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Hauptbot-Lauf $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase -X ours origin main || true
+          git push

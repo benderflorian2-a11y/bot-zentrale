@@ -1,0 +1,113 @@
+TREND-BOT STARTEN - SCHRITT FUER SCHRITT (Windows)                     Programmstand 8.8
+=====================================================================================
+Der Bot handelt Bitcoin auf Binance mit Strategie v5. Er startet IMMER mit Spielgeld.
+Echtgeld geht erst nach Schritt 4 - und nur mit deiner eigenen Freigabe.
+
+SCHRITT 1 - PYTHON INSTALLIEREN (einmalig, 5 Minuten)
+  1. https://www.python.org/downloads/ -> "Download Python 3.12" (oder neuer)
+  2. Installer starten, UNTEN den Haken "Add python.exe to PATH" setzen, "Install Now".
+
+SCHRITT 2 - BOT EINRICHTEN (einmalig)
+  1. ZIP entpacken nach  C:\trendbot   (Pfad OHNE Leerzeichen, also nicht "Eigene Dateien").
+  2. Doppelklick INSTALLIEREN.bat  -> installiert Pakete und prueft den Bot (alle Tests muessen "OK" zeigen).
+  3. Doppelklick JETZT_EINMAL_LAUFEN.bat -> erster Lauf, legt einstellungen.json an.
+  4. Handy-Steuerung einrichten: siehe SCHRITT 2b.
+
+SCHRITT 2b - BOT VOM HANDY STEUERN (Telegram, 10 Minuten)
+  Der Bot laeuft auf dem PC (der muss an sein). Vom Handy siehst und steuerst du ihn per Telegram.
+  1. Telegram auf dem Handy oeffnen, nach  @BotFather  suchen, schreiben:  /newbot
+     Namen ausdenken (z. B. "Florians Trendbot") -> BotFather schickt einen TOKEN (lange Zeichenkette).
+  2. Deinem neuen Bot einmal  hallo  schreiben.
+  3. Am PC im Browser oeffnen:  https://api.telegram.org/bot<TOKEN>/getUpdates
+     (TOKEN einsetzen). Dort steht  "chat":{"id":123456789  -> diese Zahl ist deine Chat-ID.
+  4. In C:\trendbot\einstellungen.json eintragen:
+       "telegram_token": "<TOKEN>",   "telegram_chat_id": "123456789"
+  5. Doppelklick TELEGRAM_EINRICHTEN.bat  (startet ab jetzt bei jeder Windows-Anmeldung).
+  6. Im Handy deinem Bot schreiben:  /status
+  Befehle: /heute (Tagesbericht)  /verlauf (letzte 14 Tage)  /status  /budget  /bericht  /pause (keine neuen Kaeufe)  /weiter  /notaus JA  /start JA  /hilfe
+  Automatisch aufs Handy: nach jedem Handelslauf ein TAGESBERICHT (Ergebnis seit Start, Vergleich mit BTC,
+  Testtag x von 30, warum gehandelt/nicht gehandelt, Hebel-Test 2x/3x) und Alarme (Kauf, Verkauf, Stop, Kurssprung, Fehler).
+  Sicherheit: Der Bot reagiert nur auf DEINEN Chat. Vom Handy kann man KEIN Echtgeld einschalten,
+  kein Risiko erhoehen und keine Orders senden. Den Token niemandem geben (wer ihn hat, kann mitlesen).
+  Binance-App: Im Echtgeld-Betrieb siehst du Kaeufe und den Stop-Loss des Bots ganz normal in der App
+  (Orders mit Kennung "tb..."). Dort NICHTS am Bot-Bestand aendern - sonst sperrt der Bot zur Sicherheit.
+
+SCHRITT 3 - SPIELGELD-BETRIEB (Papier)  <- HIER HANDELT DER BOT AB SOFORT
+  Doppelklick AUFGABEN_EINRICHTEN.bat. Danach laeuft der Bot automatisch:
+    taeglich 09:05 Handel | stuendlich Waechter | sonntags Wochenbericht
+  AUTOMATISCH AUFWACHEN UND WIEDER SCHLAFEN (ab 8.5):
+    Der PC muss im ENERGIESPARMODUS sein (Start -> Ein/Aus -> "Energie sparen"), NICHT heruntergefahren.
+    09:05 weckt Windows ihn, der Bot handelt, schickt den Tagesbericht und legt den PC wieder schlafen -
+    aber nur, wenn ihn der Bot geweckt hat und niemand Maus/Tastatur benutzt. Aus: Datei ENERGIESPAREN_AN loeschen.
+    Aus "Herunterfahren" kann Windows den PC NICHT wecken.
+  MUSS DER PC JEDEN TAG AN SEIN?  Er muss nur irgendwann am Tag einmal an sein (oder im Energiesparmodus):
+    - War der PC um 09:05 aus, holt Windows den Handelslauf nach, sobald du ihn einschaltest.
+    - Im Energiesparmodus weckt Windows den PC zum Lauf. Aus "Herunterfahren" geht das NICHT.
+    - Ein verpasster Tag schadet nicht: der Spielgeld-Stop wird mit dem Tagestief nachgeprueft, und es
+      zaehlen nur Tage mit Lauf - die 30 Testtage dauern dann einfach etwas laenger.
+    - Telegram-Befehle und stuendlicher Waechter gehen nur, solange der PC an ist.
+    - Tipp: Energiesparmodus statt Herunterfahren, und Windows-Einstellung "Zeitgeber zur Aktivierung
+      zulassen" (Energieoptionen -> Energiesparen) muss aktiviert sein. Was passiert ist: protokoll.txt, trades.csv, bericht.txt,
+  Uebersicht jederzeit: Eingabeaufforderung in C:\trendbot -> py -3 trend_bot.py budget
+  Not-Aus: Doppelklick NOT_AUS.bat (Datei STOP loeschen = wieder an).
+  Hinweis: v5 ist ein Trend-Bot. Er kauft nur, wenn Bitcoin ueber seinen 50/100/200-Tage-
+  Durchschnitten liegt. Am 10.12.2026 war das NICHT der Fall -> er wartet. Wochen ohne Trade sind normal.
+
+SCHRITT 4 - BINANCE-TESTNETZ (echte Boersentechnik, Spielgeld) - Pflicht vor Echtgeld
+  Zweck: pruefen, dass Kauf, Stop-Loss und Orderstatus mit Binance wirklich funktionieren.
+  1. Ordner C:\trendbot nach C:\trendbot_testnetz KOPIEREN (eigener Zustand, Papier laeuft weiter).
+  2. https://testnet.binance.vision -> "Log In with GitHub" -> "Generate HMAC_SHA256 Key".
+  3. In C:\trendbot_testnetz:  py -3 schluessel_einrichten.py testnetz   (Key + Secret eingeben)
+  4. In C:\trendbot_testnetz\einstellungen.json:  "modus": "testnetz"
+  5. JETZT_EINMAL_LAUFEN.bat. Im Protokoll muss "[TESTNETZ]" stehen. Kauft der Bot, muss danach
+     ein Stop-Loss im Testnetz liegen (Protokoll: "Stop-Loss aktiv").
+  Achtung: Im Testnetz weichen Kurse und Liquiditaet vom echten Markt ab. Es prueft die Technik,
+  nicht den Gewinn. Testnetz-Tage zaehlen NICHT als Papiertage.
+
+SCHRITT 5 - ECHTGELD (nur du kannst das freigeben)
+  Voraussetzungen, die der Bot selbst prueft (sonst handelt er trotz "echt" mit Spielgeld weiter):
+    - py -3 freigabe.py pruefen    -> Statistik und Walk-forward BESTANDEN
+    - mind. 30 Papiertage mit Strategie v5, danach  py -3 freigabe.py bericht  (vollstaendig lesen!)
+    - py -3 freigabe.py freigeben  -> Name + Satz ICH GEBE ECHTGELD FREI
+  Dann: Binance -> API-Verwaltung -> neuen Schluessel NUR mit "Spot-Handel" (NIEMALS Abhebungen),
+        am besten mit IP-Beschraenkung auf deinen Anschluss;  py -3 schluessel_einrichten.py
+        und in einstellungen.json  "modus": "echt".  Den Schluessel NIEMALS jemandem schicken.
+  Mein Rat: erst Echtgeld, wenn Schritt 4 sauber lief und du die Papierergebnisse verstehst.
+  30 Tage sind ein Mindestwert, kein Beweis fuer Gewinn.
+
+HEBEL-TEST (nur Spielgeld)
+  Neben dem normalen Bot laufen zwei Schattenkonten mit 2x und 3x Hebel. Sie folgen denselben
+  Entscheidungen, rechnen Finanzierungskosten und Liquidation mit und senden NIE eine Order.
+  Ergebnis steht im Tagesbericht. Abschalten: in einstellungen.json  "hebel_test": []
+  Echter Hebelhandel ist NICHT eingebaut (eigene Freigabe, Rechtslage und Boerse muessten erst geprueft werden).
+
+MEHR-COIN-TEST UND NACHRICHTEN (nur Spielgeld, ab 8.4)
+  - Schattenkonto "Mehr-Coin-Test": Ausbruch-Strategie auf 8 grossen Coins (BTC, ETH, BNB, XRP, ADA, SOL,
+    DOGE, LTC), echte Tageskurse, nie echte Orders. Ergebnis im Tagesbericht.
+  - Nachrichtensystem AN: US-Notenbank, EZB, US-Boersenaufsicht, CoinDesk, Cointelegraph, Tagesschau
+    Wirtschaft. Wichtige Meldungen stehen im Tagesbericht. Nachrichten koennen Kaeufe nur PAUSIEREN.
+  - Hoeheres Risiko im Spielgeld-Test: 2 % je Trade (Position bis ca. 200 USDT), Tagesverlustgrenze 3 %,
+    offenes Risiko max. 3 %, Notbremse 15 %. Im Backtest 2018-2026: ca. +8 % pro Jahr, Minus bis ca. -12 %.
+
+ARENA, NEBENKONTO, FEHLERBUCH (nur Spielgeld, ab 8.6)
+  - Arena: 12 Bots mit verschiedenen Strategien auf 8 Coins, davon 2 Short-Bots (setzen auf fallende Kurse,
+    mit Leihkosten ca. 11 %/Jahr). Scheidet aus bei -30 % vom Hoechststand oder
+    Profit Factor unter 0,8 nach mind. 10 Trades. Nachfolger = an 8 Jahren Kursgeschichte gepruefte Abwandlung
+    des besten Bots, erbt das Fehlerbuch. Telegram: /arena
+  - Nebenkonto: Gold (PAXG), S&P 500, NASDAQ-100, Oel mit Trendfolge.
+  - Fehlerbuch (fehlerbuch.jsonl): jeder abgeschlossene Trade mit Ursache und Lehre. Telegram: /lehren
+
+DAUER-ARENA (nur Spielgeld, ab 8.8)
+  - 12 Bots handeln STUENDLICH rund um die Uhr die 30 meistgehandelten Coins - long UND short, mit Hebel 2-10x.
+  - Jeder startet mit 1.000, setzt Gewinne wieder ein, Ziel 10.000. Faellt einer unter 100, stirbt er:
+    Todesprotokoll in dauer_friedhof.txt, ein Nachfolger mit seinen Lehren uebernimmt. Telegram: /dauer
+  - Gemeinschafts-Gedaechtnis: verlieren alle Bots zusammen 7 von 10 Trades auf einem Coin in einer Richtung,
+    sperren sie diese Kombination gemeinsam fuer 24 Stunden. 30 Krypto-Coins, Programmstand 8.9.
+  - Damit das rund um die Uhr laeuft, weckt der stuendliche Waechter den PC kurz und schickt ihn danach
+    wieder in den Energiesparmodus. Ausschalten: Datei ENERGIESPAREN_AN loeschen (dann bleibt er an) oder
+    in einstellungen.json "dauer_arena": false.
+
+WAS DER BOT (NOCH) NICHT KANN
+  - Aktien und ETFs: Fundament vorhanden (kern/), aber noch kein Handel - kein Broker gewaehlt,
+    Kursdaten nur mit kostenlosem Alpha-Vantage-Schluessel. Krypto-Strategien ausser v5: nicht freigegeben.
+  - Er kann nicht garantiert Gewinn machen. Backtests sind Vergangenheit.
