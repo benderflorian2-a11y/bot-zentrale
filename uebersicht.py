@@ -156,7 +156,7 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
         bk.append(f"<div class='bot'><div class='kopf'><span class='name'>{i + 1}. {e(b.get('spitzname', '?'))}</span>"
                   f"<span class='tag {b['seite']}'>{'LONG' if b['seite'] == 'long' else 'SHORT'} {b['hebel']}x</span></div>"
                   f"<div class='leise'>{'Team-Bot' if b.get('team') else e(b['klasse'])} ({e(param)}) &middot; "
-                  f"{ {'1d': 'Tageskerzen', '1h': 'Scalper (Stundenkerzen)'}.get(b.get('kerze'), '4-Std.') } &middot; Ausstieg {e(d.ausstieg(b))} &middot; "
+                  f"{ 'VOLLGAS (20 % Risiko, 10x)' if b.get('gruppe') == 'Vollgas' else {'1d': 'Tageskerzen', '1h': 'Scalper (Stundenkerzen)'}.get(b.get('kerze'), '4-Std.') } &middot; Ausstieg {e(d.ausstieg(b))} &middot; "
                   f"Risiko {b['risiko']} % &middot; Gen. {b['gen']}{erbe}</div>"
                   f"{_zeugnis_zeile(zeugnis, d.zkey(b))}"
                   f"<div class='wert'><span id='w{i}'>{_zahl(b['wert'])}</span> <span id='wp{i}'>{_pz(b['wert'] / b['start'] - 1)}</span></div>"
@@ -292,7 +292,7 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 (Durchschnitt der lebenden Bots). Daraus soll spaeter der Echtgeld-Bot entstehen - erst nach langer Testzeit.</p>
 <div class="scroll">{_vergleich(bots, lambda b: b['klasse'], 'Strategie')}</div>
 <div class="scroll">{_vergleich(bots, d.ausstieg, 'Ausstieg')}</div>
-<div class="scroll">{_vergleich(bots, lambda b: 'Team' if b.get('team') else {'1d': 'Tageskerzen', '1h': 'Scalper (1 Std.)'}.get(b.get('kerze'), '4-Std.-Kerzen'), 'Kerzen')}</div>
+<div class="scroll">{_vergleich(bots, lambda b: 'Team' if b.get('team') else 'Vollgas (20 %)' if b.get('gruppe') == 'Vollgas' else {'1d': 'Tageskerzen', '1h': 'Scalper (1 Std.)'}.get(b.get('kerze'), '4-Std.-Kerzen'), 'Kerzen')}</div>
 <div class="scroll">{_vergleich(bots, lambda b: ('LONG' if b['seite'] == 'long' else 'SHORT') + f" {b['hebel']}x", 'Richtung / Hebel')}</div>
 <details><summary>Alle offenen Positionen im Detail</summary>{offen_html}</details>
 <h2>Verlauf</h2>{_kurve(_verlauf(os.path.join(ordner, 'dauer_verlauf.csv')))}

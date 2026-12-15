@@ -45,6 +45,12 @@ NICHT = {"USDC", "FDUSD", "TUSD", "USDP", "DAI", "BUSD", "EUR", "AEUR", "USD1", 
 AUSSTIEGE = [("ohne", {}), ("TP2R", {"tp_r": 2.0}), ("Sichern", {"sichern": [4, 2]})]
 # Geschichte 2021-26 (4-Std.-Kerzen): ohne PF 1,12 | Sichern 4R->2R 1,10 | TP2R 0,97 | Trail 0,90 -> Trail ersetzt.
 
+# 6 "Vollgas"-Bots (Experiment, Florians Wunsch 15.12.): 20 % Risiko je Trade, 10x Hebel. Die Grenze von 30 % offenem
+# Risiko gilt weiter -> meist nur eine Position gleichzeitig. 4-5 Verluste in Folge = tot.
+VOLLGAS = [(klasse, p, seite, 10, 20, 2.0, {"gruppe": "Vollgas"})
+           for klasse, p in (("Ausbruch", {"n": 20, "m": 10}), ("VolaAusbruch", {"m": 1.0}), ("Momentum", {"l": 60}))
+           for seite in ("long", "short")]
+
 def _start_bots():
     """Studien-Feld: jede Strategie der Bibliothek x Long/Short x 3 Ausstiegsregeln, Parameter je Bot verschieden
     (aus dem GITTER der Strategie) -> 54 Bots mit gleichem Hebel 3x / Risiko 5 %, damit sie vergleichbar sind.
@@ -67,7 +73,10 @@ def _start_bots():
                       ("Ruecksetzer", {"rsi": 20})):
         for seite in ("long", "short"):
             bots.append((klasse, p, seite, 3, 2, 1.5, {"kerze": "1h", "tp_r": 1.0}))
+    bots += VOLLGAS
     return bots
+
+
 
 START_BOTS = _start_bots()
 FELD_VERSION = 7
@@ -76,7 +85,7 @@ def neuer_bot(klasse, p, seite, hebel, risiko, stop_atr, extra=None, gen=1, star
     return {"klasse": klasse, "p": dict(p), "seite": seite, "hebel": hebel, "risiko": risiko, "stop_atr": stop_atr,
             "tp_r": (extra or {}).get("tp_r"), "nachziehen": bool((extra or {}).get("nachziehen")),
             "sichern": (extra or {}).get("sichern"), "richtig": 0, "falsch": 0,
-            "kerze": (extra or {}).get("kerze", "4h"),
+            "kerze": (extra or {}).get("kerze", "4h"), "gruppe": (extra or {}).get("gruppe"),
             "gen": gen, "ahnen": ahnen or [], "lehren": lehren or [], "start": float(start), "geld": float(start),
             "pos": {}, "gesperrt": [], "trades": [], "anzahl_trades": 0, "wert": float(start), "hoch": float(start),
             "max_minus": 0.0, "ziel_erreicht": None, "fehler": []}
@@ -114,6 +123,8 @@ def technik(b):
         return "TAG-" + _technik(b)
     if b.get("kerze") == "1h":
         return "SCALP-" + _technik(b)
+    if b.get("gruppe") == "Vollgas":
+        return "VOLLGAS-" + _technik(b)
     return _technik(b)
 
 def _technik(b):
@@ -312,6 +323,9 @@ def nachfolger(a, toter, gen):
     bester = max(seite, key=lambda b: b["wert"])
     verluste, liq, fehl = todesursache(toter)
     hebel, stop_atr, lehren = bester["hebel"], bester["stop_atr"], list(toter["lehren"])
+    vollgas = toter.get("gruppe") == "Vollgas"               # Vollgas-Erbe bleibt Vollgas (20 % Risiko)
+    if vollgas:
+        hebel = toter["hebel"]
     if verluste and liq * 3 >= len(verluste):
         i = HEBEL_STUFEN.index(toter["hebel"]) if toter["hebel"] in HEBEL_STUFEN else 1
         hebel = HEBEL_STUFEN[max(0, i - 1)]
@@ -334,8 +348,11 @@ def nachfolger(a, toter, gen):
     aenderung = ", ".join(f"{k} {bester['p'][k]}->{v}" for k, v in wahl_p.items() if bester["p"].get(k) != v) or "gleich"
     lehren.append(f"Evolution: {bester['klasse']} von {bester.get('spitzname', '?')} ({aenderung}), "
                   f"Ausstieg {wahl_a}" + (f" von {zweiter.get('spitzname', '?')}" if zweiter is not bester else ""))
-    extra = {**ausstieg_extra(wahl_a), "kerze": bester.get("kerze", "4h")}
-    return neuer_bot(bester["klasse"], wahl_p, toter["seite"], hebel, bester["risiko"], stop_atr, extra,
+    extra = {**ausstieg_extra(wahl_a), "kerze": "4h" if vollgas else bester.get("kerze", "4h")}
+    if vollgas:
+        extra["gruppe"] = "Vollgas"
+    return neuer_bot(bester["klasse"], wahl_p, toter["seite"], hebel, toter["risiko"] if vollgas else bester["risiko"],
+                     stop_atr, extra,
                      gen, toter["start"], toter["ahnen"] + [name_von(toter)], lehren[-6:])
 
 GRENZEN = {"stop": (0.03, 0.30), "l": (20, 400), "n": (5, 200), "m": (0.5, 100), "rsi": (5, 45), "k": (0.8, 4.0),
@@ -591,6 +608,8 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
     if not a["bots"]:
         a["bots"] = feld_mit_geschichte(historie.laden(ZEUGNIS_DATEI) if zeugnis is False else zeugnis, start_kapital)
         a["bots"].append(team_bot(1, start_kapital, seit=stunde))
+    if not any(b.get("gruppe") == "Vollgas" for b in a["bots"]):   # neue Gruppe dazu, ohne das Feld neu zu starten
+        a["bots"][-1:-1] = [neuer_bot(*x, gen=1, start=start_kapital) for x in VOLLGAS]
     namen_vergeben(a)
     minute = jetzt.strftime("%Y-%m-%d %H:%M")
     if a.get("lauf_minute") == minute:
