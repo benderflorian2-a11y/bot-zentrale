@@ -1,0 +1,28 @@
+name: Dauerlauf (Arena alle 20 Min. + Hauptbot, nur Spielgeld)
+# GitHubs Zeitplan-Starts kamen nicht zuverlaessig. Dieser Lauf bleibt ~5,7 Std. wach und startet sich dann selbst neu.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 */3 * * *"   # nur Reserve, falls die Kette mal abreisst
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: arena
+  cancel-in-progress: false
+jobs:
+  lauf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      TZ: Europe/Berlin
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests tzdata
+      - run: bash werkzeug/dauerlauf.sh

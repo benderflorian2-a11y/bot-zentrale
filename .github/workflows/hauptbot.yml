@@ -1,9 +1,5 @@
 name: Bitcoin-Hauptbot (nur Spielgeld)
 on:
-  schedule:
-    - cron: "5 8 * * *"      # Handel 09:05 Berliner Winterzeit
-    - cron: "5 9 * * 0"      # Wochenbericht Sonntag
-    - cron: "20 * * * *"     # Waechter stuendlich
   workflow_dispatch:
     inputs:
       aufgabe:
