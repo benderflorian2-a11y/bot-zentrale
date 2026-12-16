@@ -14,3 +14,6 @@
 2026-12-15 12:10  [PAPIER] BTCUSDT 45,740.22 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
 2026-12-15 12:10  [PAPIER] NO TRADE - Abweichung zu klein.
 2026-12-15 12:10  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-16 09:11  [PAPIER] BTCUSDT 44,306.35 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-16 09:11  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-16 09:11  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
