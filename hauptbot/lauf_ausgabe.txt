@@ -64,3 +64,5 @@ Waechter ok (45,487.24)
 Waechter ok (45,260.35)
 Waechter ok (45,396.92)
 Waechter ok (45,611.07)
+2026-12-17 18:32  ALARM: Starke Kursbewegung: +5.1% seit gestern (44,038.03 -> 46,262.38).
+Waechter ok (46,262.38)

@@ -16,7 +16,9 @@
     "gestoppt": false
   },
   "schluss_gestern": 44038.03,
-  "alarme_gemeldet": {},
+  "alarme_gemeldet": {
+    "kursbewegung": "2026-12-17"
+  },
   "hebel_schatten": {
     "2": {
       "konto": 1000.0,
