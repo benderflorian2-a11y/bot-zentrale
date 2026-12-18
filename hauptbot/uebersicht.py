@@ -164,7 +164,11 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
                   f"<div class='chips'>{chips}</div><div class='leise'>"
                   f"{len(b['pos'])} offen &middot; {b['anzahl_trades']} Trades &middot; {quote}<br>"
                   f"<span class='plus'>&#10003; {b.get('richtig', 0)} richtig</span> &middot; "
-                  f"<span class='minus'>&#10007; {b.get('falsch', 0)} falsch</span> notiert</div></div>")
+                  f"<span class='minus'>&#10007; {b.get('falsch', 0)} falsch</span> notiert"
+                  + (f"<br>Schatten (ohne Marktfilter, ohne Geld): {_zahl(b['schatten']['wert'])} &middot; "
+                     f"{b['schatten']['anzahl_trades']} Trades, {b['schatten'].get('richtig', 0)} richtig, "
+                     f"{b['schatten'].get('falsch', 0)} falsch, {len(b['schatten']['pos'])} offen" if b.get("schatten") else "")
+                  + "</div></div>")
 
     # Echtgeld-Reife des Team-Bots
     def _wert(r):
@@ -201,6 +205,16 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
                       f"<ul class='liste'>{meld}</ul><p class='leise'>Nachrichten koennen nur Einstiege pausieren - nie selbst kaufen oder verkaufen.</p>")
     else:
         markt_html = "<p class='leise'>Noch keine Nachrichtenlage.</p>"
+    sb_ = st.get("dauer_arena", {}).get("schatten_bilanz")
+    schatten_html = ""
+    if sb_:
+        diff = sb_["schatten_wert"] - sb_["echt_wert"]
+        schatten_html = (f"<p><b>Schattentrades der Long-Bots</b> (gleiche Strategie ohne Marktfilter, ohne Geld): "
+                         f"{sb_['trades']} Trades, <span class=plus>{sb_['richtig']} richtig</span>, "
+                         f"<span class=minus>{sb_['falsch']} falsch</span>, {sb_['offen']} offen. "
+                         f"Ohne Filter staenden die {sb_['bots']} Long-Bots {_zahl(abs(diff))} "
+                         f"{'besser' if diff > 0 else 'schlechter'} da &rarr; der Filter hat bisher "
+                         f"<b>{'gekostet' if diff > 0 else 'geschuetzt'}</b>.</p>")
     mw = a.get("marktwissen") or {}
     if mw:
         fng = mw.get("fng")
@@ -284,7 +298,7 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 <div class="karten">{karten}</div>
 <h2>Team-Bot: Weg zum Echtgeld</h2>{reife_html}
 <h2>Was die Bots sich sagen</h2><div class="feed">{chat_html}</div>
-<h2>Marktlage und Stimmung (live aus dem Internet)</h2>{markt_html}
+<h2>Marktlage und Stimmung (live aus dem Internet)</h2>{markt_html}{schatten_html}
 <h2>Die Bots <span class="leise">({aktiv} von {len(bots)} gerade im Markt, {len(offen)} Positionen)</span></h2><div class="bots">{''.join(bk[:12])}</div>
 {f'<details><summary>Alle {len(bk)} Bots anzeigen</summary><div class="bots">' + ''.join(bk[12:]) + '</div></details>' if len(bk) > 12 else ''}
 <h2>Was die Geschichte sagt</h2>{_geschichte(zeugnis)}

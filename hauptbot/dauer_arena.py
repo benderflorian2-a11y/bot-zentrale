@@ -308,6 +308,38 @@ def stundenlauf_bot(b, kerzen, signale, fb, gemeinsam_gesperrt=(), zeugnis=None,
     b["hoch"] = max(b["hoch"], b["wert"])
     b["max_minus"] = min(b["max_minus"], b["wert"] / b["hoch"] - 1)
 
+def schatten_von(b):
+    """Schatten-Zwilling eines Long-Bots: gleiche Strategie, aber OHNE Marktfilter (Angst, fallender Bitcoin,
+    Nachrichten) und ohne echtes Geld. So sammeln gesperrte Long-Bots trotzdem Erfahrung, und der Vergleich
+    echt vs. Schatten zeigt live, ob die Marktfilter Geld sparen oder kosten."""
+    if "schatten" not in b:
+        b["schatten"] = neuer_bot(b["klasse"], b["p"], b["seite"], b["hebel"], b["risiko"], b["stop_atr"],
+                                  {"tp_r": b.get("tp_r"), "sichern": b.get("sichern"), "nachziehen": b.get("nachziehen"),
+                                   "kerze": b.get("kerze", "4h"), "gruppe": b.get("gruppe")}, start=b["start"])
+    return b["schatten"]
+
+def schatten_lauf(b, kerzen, signale, gemeinsam_gesperrt, zeugnis):
+    sh = schatten_von(b)
+    vorher = sh["anzahl_trades"]
+    stundenlauf_bot(sh, kerzen, signale, None, gemeinsam_gesperrt, zeugnis, (), False)
+    sh["trades"] = sh["trades"][-50:]
+    if sh["wert"] < TOD_ANTEIL * sh["start"]:               # Schatten waere pleite: merken und neu anfangen
+        b["schatten_pleiten"] = b.get("schatten_pleiten", 0) + 1
+        del b["schatten"]
+    return sh["anzahl_trades"] - vorher
+
+def schatten_bilanz(a):
+    """Zusammenfassung aller Schatten-Zwillinge fuer Uebersicht und Chat."""
+    longs = [b for b in a["bots"] if b.get("schatten")]
+    if not longs:
+        return None
+    sh = [b["schatten"] for b in longs]
+    return {"bots": len(longs), "trades": sum(x["anzahl_trades"] for x in sh),
+            "richtig": sum(x.get("richtig", 0) for x in sh), "falsch": sum(x.get("falsch", 0) for x in sh),
+            "offen": sum(len(x["pos"]) for x in sh),
+            "schatten_wert": round(sum(x["wert"] for x in sh), 2), "echt_wert": round(sum(b["wert"] for b in longs), 2),
+            "start": round(sum(b["start"] for b in longs), 2)}
+
 # ---------- Tod und Nachfolger ----------
 def todesursache(b):
     verluste = [t for t in b["trades"] if t["ergebnis"] < 0]
@@ -709,6 +741,15 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
         if b["anzahl_trades"] > vorher:
             neue_trades += [(b, t) for t in neue_von(b, vorher)]
             b["wert"] = wert(b)
+        sh = b.get("schatten")
+        if sh:
+            for asset in list(sh["pos"]):
+                if kerzen_1h.get(asset):
+                    try:
+                        zwischen_pruefen(sh, asset, kerzen_1h[asset], None)
+                    except Exception:
+                        pass
+            sh["wert"] = wert(sh)
     # 2) Entscheidungen: jeder Bot, sobald fuer seine Kerzenlaenge eine neue Kerze fertig ist
     normale = [b for b in a["bots"] if not b.get("team")]
     for b in normale:
@@ -716,9 +757,11 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
         if not {"4h": neu_4h, "1d": neu_1d, "1h": neu_1h}.get(iv, neu_4h):
             continue
         vorher = b["anzahl_trades"]
-        stundenlauf_bot(b, {"1d": kerzen_1d, "1h": kerzen_1h}.get(iv, kerzen), signale, fb, set(g["gesperrt_bis"]),
-                        zeugnis, sperre_n, alt_long_sperre)
+        kz_ = {"1d": kerzen_1d, "1h": kerzen_1h}.get(iv, kerzen)
+        stundenlauf_bot(b, kz_, signale, fb, set(g["gesperrt_bis"]), zeugnis, sperre_n, alt_long_sperre)
         neue_trades += [(b, t) for t in neue_von(b, vorher)]
+        if b["seite"] == "long":
+            schatten_lauf(b, kz_, signale, set(g["gesperrt_bis"]), zeugnis)
     def gemeinsam_buchen(trades):
         for b, t in trades:
             schl = f"{t['asset']}|{'short' if t['short'] else 'long'}"
@@ -795,6 +838,14 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
                         f"    Fehler: {'; '.join(tp['fehler']) or '-'}\n"
                         f"    Nachfolger: {tp['nachfolger']}\n    Lehren: {'; '.join(neu_['lehren']) or '-'}\n")
     a["reife"] = echtgeld_reife(a, jetzt)
+    alt_sb = a.get("schatten_bilanz") or {}
+    a["schatten_bilanz"] = schatten_bilanz(a)
+    sb_ = a["schatten_bilanz"]
+    if sb_ and neu_4h and sb_["trades"] > alt_sb.get("trades", 0):
+        diff = sb_["schatten_wert"] - sb_["echt_wert"]
+        chat(a, zeit_, "Schatten-Check", f"Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) {sb_['trades']} Trades "
+             f"gemacht: {sb_['richtig']} richtig, {sb_['falsch']} falsch. Ohne Filter staenden sie {abs(diff):,.0f} "
+             f"{'besser' if diff > 0 else 'schlechter'} da - der Filter hat bisher {'gekostet' if diff > 0 else 'geschuetzt'}.", "tipp")
     if a.get("tipp_bilanz"):
         top = sorted(a["tipp_bilanz"].items(), key=lambda kv: -tipp_gewicht(a, kv[0]))[:3]
         if any(g + s_ for _, (g, s_) in top) and a["laeufe"] % 6 == 0:
