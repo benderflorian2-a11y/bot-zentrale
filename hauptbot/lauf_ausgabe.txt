@@ -84,3 +84,4 @@ Waechter ok (44,855.62)
 2026-12-18 09:13  [PAPIER] NO TRADE - Abweichung zu klein.
 2026-12-18 09:13  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
 Waechter ok (44,644.48)
+Waechter ok (44,691.76)
