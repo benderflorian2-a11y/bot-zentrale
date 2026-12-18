@@ -1,0 +1,31 @@
+name: Strategie-Labor (taeglich, nur Rechnung)
+# Die Bots entwickeln gemeinsam neue Strategien (Evolution ueber 2018-2026). Sendet nie Orders.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: labor
+  cancel-in-progress: false
+jobs:
+  labor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      LABOR_MINUTEN: "240"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python -u labor.py
+      - name: Speichern
+        run: |
+          git config user.name "bot-zentrale"
+          git config user.email "bot-zentrale@users.noreply.github.com"
+          git add labor_ergebnis.json
+          git commit -m "Labor-Lauf $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; sleep 10; done

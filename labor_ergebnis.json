@@ -1,0 +1,443 @@
+{
+ "version": "2026-12-18 22:49",
+ "generationen": 74,
+ "getestet": 3404,
+ "geprueft": 21,
+ "minuten": 8,
+ "training": "2018-01 bis 2024-12",
+ "pruefung": "2025-01 bis heute",
+ "rezepte": [
+  {
+   "rezept": {
+    "klasse": "VolaAusbruch",
+    "p": {
+     "m": 1.5
+    },
+    "seite": "long",
+    "kerze": "1d",
+    "filter": {
+     "klasse": "Volumen",
+     "p": {
+      "f": 3.28
+     }
+    },
+    "phasen": null,
+    "stop_atr": 2.5,
+    "ausstieg": "TP2R",
+    "hebel": 3,
+    "risiko": 5,
+    "offen": 20
+   },
+   "id": "long|1d|VolaAusbruch|m=1.5|Volumen:f=3.28|alle|stop2.5|TP2R|3x|5%|offen20%",
+   "train": {
+    "end": 35140.96,
+    "jahr": 0.7789,
+    "dd": -0.63,
+    "trades": 605,
+    "pleite": false,
+    "treffer": 0.443
+   },
+   "test": {
+    "end": 1148.61,
+    "jahr": 0.5842,
+    "dd": -0.4916,
+    "trades": 135,
+    "pleite": false,
+    "treffer": 0.281
+   },
+   "robust": 0.5842,
+   "fit": 0.7789,
+   "geprueft": true,
+   "beschreibung": "LONG VolaAusbruch(m=1.5), nur wenn auch Volumen(f=3.28) zustimmt, Tageskerzen, Stop 2.5 ATR, Ausstieg TP2R, 3x Hebel, 5 % Risiko je Trade, hoechstens 20 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "klasse": "MehrfachZeitrahmen",
+    "p": {
+     "w": 25
+    },
+    "seite": "long",
+    "kerze": "4h",
+    "filter": {
+     "klasse": "Marktphase",
+     "p": {
+      "eff": 0.31
+     }
+    },
+    "phasen": null,
+    "stop_atr": 3.3,
+    "ausstieg": "ohne",
+    "hebel": 2,
+    "risiko": 5,
+    "offen": 50
+   },
+   "id": "long|4h|MehrfachZeitrahmen|w=25|Marktphase:eff=0.31|alle|stop3.3|ohne|2x|5%|offen50%",
+   "train": {
+    "end": 11239.57,
+    "jahr": 0.4674,
+    "dd": -0.6051,
+    "trades": 428,
+    "pleite": false,
+    "treffer": 0.4
+   },
+   "test": {
+    "end": 1803.26,
+    "jahr": 0.3546,
+    "dd": -0.5895,
+    "trades": 234,
+    "pleite": false,
+    "treffer": 0.372
+   },
+   "robust": 0.3546,
+   "fit": 0.4674,
+   "geprueft": true,
+   "beschreibung": "LONG MehrfachZeitrahmen(w=25), nur wenn auch Marktphase(eff=0.31) zustimmt, 4-Std.-Kerzen, Stop 3.3 ATR, Ausstieg ohne, 2x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "klasse": "Marktphase",
+    "p": {
+     "eff": 0.2
+    },
+    "seite": "long",
+    "kerze": "4h",
+    "filter": {
+     "klasse": "Volumen",
+     "p": {
+      "f": 3.0
+     }
+    },
+    "phasen": null,
+    "stop_atr": 2.4,
+    "ausstieg": "Sichern",
+    "hebel": 5,
+    "risiko": 8,
+    "offen": 30
+   },
+   "id": "long|4h|Marktphase|eff=0.2|Volumen:f=3.0|alle|stop2.4|Sichern|5x|8%|offen30%",
+   "train": {
+    "end": 6984.32,
+    "jahr": 0.3955,
+    "dd": -0.6803,
+    "trades": 234,
+    "pleite": false,
+    "treffer": 0.419
+   },
+   "test": {
+    "end": 1544.4,
+    "jahr": 0.2683,
+    "dd": -0.7068,
+    "trades": 117,
+    "pleite": false,
+    "treffer": 0.419
+   },
+   "robust": 0.2683,
+   "fit": 0.3955,
+   "geprueft": true,
+   "beschreibung": "LONG Marktphase(eff=0.2), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, Stop 2.4 ATR, Ausstieg Sichern, 5x Hebel, 8 % Risiko je Trade, hoechstens 30 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "klasse": "Ausbruch",
+    "p": {
+     "n": 42,
+     "m": 12
+    },
+    "seite": "short",
+    "kerze": "1d",
+    "filter": {
+     "klasse": "TrendMix",
+     "p": {
+      "stop": 0.15
+     }
+    },
+    "phasen": [
+     "ab",
+     "seit"
+    ],
+    "stop_atr": 2.9,
+    "ausstieg": "Sichern",
+    "hebel": 3,
+    "risiko": 12,
+    "offen": 30
+   },
+   "id": "short|1d|Ausbruch|m=12,n=42|TrendMix:stop=0.15|ab+seit|stop2.9|Sichern|3x|12%|offen30%",
+   "train": {
+    "end": 1683.0,
+    "jahr": 0.0847,
+    "dd": -0.7336,
+    "trades": 676,
+    "pleite": false,
+    "treffer": 0.336
+   },
+   "test": {
+    "end": 1646.55,
+    "jahr": 0.2939,
+    "dd": -0.385,
+    "trades": 332,
+    "pleite": false,
+    "treffer": 0.413
+   },
+   "robust": 0.0847,
+   "fit": 0.0847,
+   "geprueft": true,
+   "beschreibung": "SHORT Ausbruch(n=42, m=12), nur wenn auch TrendMix(stop=0.15) zustimmt, Tageskerzen, nur Phase ab/seit, Stop 2.9 ATR, Ausstieg Sichern, 3x Hebel, 12 % Risiko je Trade, hoechstens 30 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "klasse": "MehrfachZeitrahmen",
+    "p": {
+     "w": 26
+    },
+    "seite": "long",
+    "kerze": "1d",
+    "filter": {
+     "klasse": "Ruecksetzer",
+     "p": {
+      "rsi": 26
+     }
+    },
+    "phasen": null,
+    "stop_atr": 3.5,
+    "ausstieg": "TP5R",
+    "hebel": 5,
+    "risiko": 12,
+    "offen": 50
+   },
+   "id": "long|1d|MehrfachZeitrahmen|w=26|Ruecksetzer:rsi=26|alle|stop3.5|TP5R|5x|12%|offen50%",
+   "train": {
+    "end": 1508.41,
+    "jahr": 0.0798,
+    "dd": -0.7802,
+    "trades": 218,
+    "pleite": false,
+    "treffer": 0.537
+   },
+   "test": {
+    "end": 1316.17,
+    "jahr": 0.1751,
+    "dd": -0.3245,
+    "trades": 54,
+    "pleite": false,
+    "treffer": 0.63
+   },
+   "robust": 0.0798,
+   "fit": 0.0798,
+   "geprueft": true,
+   "beschreibung": "LONG MehrfachZeitrahmen(w=26), nur wenn auch Ruecksetzer(rsi=26) zustimmt, Tageskerzen, Stop 3.5 ATR, Ausstieg TP5R, 5x Hebel, 12 % Risiko je Trade, hoechstens 50 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "klasse": "Volumen",
+    "p": {
+     "f": 2.51
+    },
+    "seite": "short",
+    "kerze": "1d",
+    "filter": null,
+    "phasen": [
+     "auf",
+     "ab"
+    ],
+    "stop_atr": 2.6,
+    "ausstieg": "TP3R",
+    "hebel": 3,
+    "risiko": 8,
+    "offen": 30
+   },
+   "id": "short|1d|Volumen|f=2.51|-|auf+ab|stop2.6|TP3R|3x|8%|offen30%",
+   "train": {
+    "end": 1234.26,
+    "jahr": 0.0371,
+    "dd": -0.707,
+    "trades": 247,
+    "pleite": false,
+    "treffer": 0.296
+   },
+   "test": {
+    "end": 1546.03,
+    "jahr": 0.2727,
+    "dd": -0.5463,
+    "trades": 108,
+    "pleite": false,
+    "treffer": 0.361
+   },
+   "robust": 0.0371,
+   "fit": 0.0371,
+   "geprueft": true,
+   "beschreibung": "SHORT Volumen(f=2.51), Tageskerzen, nur Phase auf/ab, Stop 2.6 ATR, Ausstieg TP3R, 3x Hebel, 8 % Risiko je Trade, hoechstens 30 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "klasse": "Ausbruch",
+    "p": {
+     "n": 55,
+     "m": 10
+    },
+    "seite": "long",
+    "kerze": "1d",
+    "filter": null,
+    "phasen": [
+     "auf",
+     "ab"
+    ],
+    "stop_atr": 1.8,
+    "ausstieg": "ohne",
+    "hebel": 3,
+    "risiko": 2,
+    "offen": 30
+   },
+   "id": "long|1d|Ausbruch|m=10,n=55|-|auf+ab|stop1.8|ohne|3x|2%|offen30%",
+   "train": {
+    "end": 303988.25,
+    "jahr": 1.3582,
+    "dd": -0.5112,
+    "trades": 611,
+    "pleite": false,
+    "treffer": 0.37
+   },
+   "test": {
+    "end": 1059.95,
+    "jahr": 0.0315,
+    "dd": -0.4312,
+    "trades": 194,
+    "pleite": false,
+    "treffer": 0.263
+   },
+   "robust": 0.0315,
+   "fit": 1.3582,
+   "geprueft": true,
+   "beschreibung": "LONG Ausbruch(n=55, m=10), Tageskerzen, nur Phase auf/ab, Stop 1.8 ATR, Ausstieg ohne, 3x Hebel, 2 % Risiko je Trade, hoechstens 30 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "klasse": "Ruecksetzer",
+    "p": {
+     "rsi": 30
+    },
+    "seite": "long",
+    "kerze": "1d",
+    "filter": {
+     "klasse": "MehrfachZeitrahmen",
+     "p": {
+      "w": 11
+     }
+    },
+    "phasen": null,
+    "stop_atr": 2.5,
+    "ausstieg": "Sichern2",
+    "hebel": 1,
+    "risiko": 5,
+    "offen": 20
+   },
+   "id": "long|1d|Ruecksetzer|rsi=30|MehrfachZeitrahmen:w=11|alle|stop2.5|Sichern2|1x|5%|offen20%",
+   "train": {
+    "end": 2316.34,
+    "jahr": 0.16,
+    "dd": -0.2129,
+    "trades": 359,
+    "pleite": false,
+    "treffer": 0.579
+   },
+   "test": {
+    "end": 1048.45,
+    "jahr": 0.0282,
+    "dd": -0.1516,
+    "trades": 88,
+    "pleite": false,
+    "treffer": 0.648
+   },
+   "robust": 0.0282,
+   "fit": 0.16,
+   "geprueft": true,
+   "beschreibung": "LONG Ruecksetzer(rsi=30), nur wenn auch MehrfachZeitrahmen(w=11) zustimmt, Tageskerzen, Stop 2.5 ATR, Ausstieg Sichern2, 1x Hebel, 5 % Risiko je Trade, hoechstens 20 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "klasse": "TrendMix",
+    "p": {
+     "stop": 0.12
+    },
+    "seite": "short",
+    "kerze": "4h",
+    "filter": null,
+    "phasen": [
+     "ab"
+    ],
+    "stop_atr": 3.4,
+    "ausstieg": "Nachziehen",
+    "hebel": 2,
+    "risiko": 12,
+    "offen": 20
+   },
+   "id": "short|4h|TrendMix|stop=0.12|-|ab|stop3.4|Nachziehen|2x|12%|offen20%",
+   "train": {
+    "end": 1054.02,
+    "jahr": 0.0076,
+    "dd": -0.8337,
+    "trades": 1881,
+    "pleite": false,
+    "treffer": 0.366
+   },
+   "test": {
+    "end": 1886.33,
+    "jahr": 0.4071,
+    "dd": -0.6027,
+    "trades": 694,
+    "pleite": false,
+    "treffer": 0.408
+   },
+   "robust": 0.0076,
+   "fit": 0.0076,
+   "geprueft": true,
+   "beschreibung": "SHORT TrendMix(stop=0.12), 4-Std.-Kerzen, nur Phase ab, Stop 3.4 ATR, Ausstieg Nachziehen, 2x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "klasse": "MehrfachZeitrahmen",
+    "p": {
+     "w": 10
+    },
+    "seite": "long",
+    "kerze": "1d",
+    "filter": {
+     "klasse": "Ausbruch",
+     "p": {
+      "n": 56,
+      "m": 18
+     }
+    },
+    "phasen": [
+     "ab",
+     "seit"
+    ],
+    "stop_atr": 2.8,
+    "ausstieg": "ohne",
+    "hebel": 2,
+    "risiko": 1,
+    "offen": 5
+   },
+   "id": "long|1d|MehrfachZeitrahmen|w=10|Ausbruch:m=18,n=56|ab+seit|stop2.8|ohne|2x|1%|offen5%",
+   "train": {
+    "end": 2575.69,
+    "jahr": 0.1768,
+    "dd": -0.1254,
+    "trades": 283,
+    "pleite": false,
+    "treffer": 0.336
+   },
+   "test": {
+    "end": 1006.07,
+    "jahr": 0.0034,
+    "dd": -0.0636,
+    "trades": 122,
+    "pleite": false,
+    "treffer": 0.213
+   },
+   "robust": 0.0034,
+   "fit": 0.1768,
+   "geprueft": true,
+   "beschreibung": "LONG MehrfachZeitrahmen(w=10), nur wenn auch Ausbruch(n=56, m=18) zustimmt, Tageskerzen, nur Phase ab/seit, Stop 2.8 ATR, Ausstieg ohne, 2x Hebel, 1 % Risiko je Trade, hoechstens 5 % gleichzeitig"
+  }
+ ]
+}

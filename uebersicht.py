@@ -99,6 +99,16 @@ def _geschichte(z):
             f"(ueber 1 = Plus). Die Bots steigen in einer Phase nicht ein, in der ihre Regel frueher mit mind. 30 Trades "
             f"verloren hat.</p>" + "".join(teile))
 
+def _art(b):
+    if b.get("gruppe") == "Vollgas":
+        return "VOLLGAS (100 % Risiko, 10x)"
+    kz = {"1d": "Tageskerzen", "1h": "Scalper (Stundenkerzen)"}.get(b.get("kerze"), "4-Std.")
+    if b.get("rezept"):
+        f = b.get("filter")
+        return ("LABOR-Rezept, " + kz + (f" + Filter {f['klasse']}" if f else "")
+                + (" - nur Phase " + "/".join(b["phasen"]) if b.get("phasen") else ""))
+    return kz
+
 def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
     import dauer_arena as d, historie
     zeugnis = historie.laden(d.ZEUGNIS_DATEI)
@@ -156,7 +166,7 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
         bk.append(f"<div class='bot'><div class='kopf'><span class='name'>{i + 1}. {e(b.get('spitzname', '?'))}</span>"
                   f"<span class='tag {b['seite']}'>{'LONG' if b['seite'] == 'long' else 'SHORT'} {b['hebel']}x</span></div>"
                   f"<div class='leise'>{'Team-Bot' if b.get('team') else e(b['klasse'])} ({e(param)}) &middot; "
-                  f"{ 'VOLLGAS (20 % Risiko, 10x)' if b.get('gruppe') == 'Vollgas' else {'1d': 'Tageskerzen', '1h': 'Scalper (Stundenkerzen)'}.get(b.get('kerze'), '4-Std.') } &middot; Ausstieg {e(d.ausstieg(b))} &middot; "
+                  f"{e(_art(b))} &middot; Ausstieg {e(d.ausstieg(b))} &middot; "
                   f"Risiko {b['risiko']} % &middot; Gen. {b['gen']}{erbe}</div>"
                   f"{_zeugnis_zeile(zeugnis, d.zkey(b))}"
                   f"<div class='wert'><span id='w{i}'>{_zahl(b['wert'])}</span> <span id='wp{i}'>{_pz(b['wert'] / b['start'] - 1)}</span></div>"
@@ -188,6 +198,26 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
         f"<p><b>{sum(r['ok'] for r in reife)} von {len(reife)} erfuellt.</b> <span class='leise'>Erst wenn alle erfuellt sind: "
         f"Probe im Binance-Testnetz, danach entscheidest nur du ueber eine kleine Echtgeld-Freigabe. "
         f"Bis dahin bleibt Echtgeld gesperrt.</span></p></div>") if reife else "<p class='leise'>Noch kein Team-Bot-Lauf.</p>"
+
+    # Strategie-Labor
+    lab = d.labor_laden() or {}
+    if lab.get("rezepte"):
+        zeilen = "".join(
+            f"<li><b>{_pz(x['robust'])}/Jahr</b> <span class='leise'>(Training 2018-24 {_pz(x['train']['jahr'])}, "
+            f"Pruefung 2025-26 {_pz(x['test']['jahr'])}, groesster Rueckgang {_pz(min(x['train']['dd'], x['test']['dd']))}, "
+            f"{x['train']['trades'] + x['test']['trades']} Trades)</span><br>{e(x.get('beschreibung', ''))}</li>"
+            for x in lab["rezepte"][:5])
+        abl = "".join(f"<li>{e(str(x['zeit']))}: <b>{e(str(x['rein']))}</b> ersetzt {e(str(x['raus']))} "
+                      f"<span class='leise'>({_zahl(x['raus_wert'])})</span></li>"
+                      for x in reversed(a.get("abloesungen", [])[-8:]))
+        labor_html = (f"<p>Letzter Labor-Lauf {e(lab['version'])} UTC: <b>{lab['getestet']:,}</b> Rezepte getestet "
+                      f"({lab['generationen']} Generationen), <b>{lab['geprueft']}</b> haben auch in der Pruefzeit 2025-26 "
+                      f"verdient. Die besten:</p><ol>{zeilen}</ol>"
+                      + (f"<p><b>Abloesungen in der Arena</b></p><ul>{abl}</ul>" if abl else "")
+                      + "<p class='leise'>Vergangenheit ist keine Garantie - darum muessen sich die Rezepte jetzt live "
+                        "in der Arena beweisen. Der Team-Bot hoert zuerst auf sie.</p>")
+    else:
+        labor_html = "<p class='leise'>Das Labor rechnet noch - das erste Ergebnis kommt nach dem ersten Lauf.</p>"
 
     # Bot-Chat
     farben = {"gewinn": "plus", "fehler": "minus", "tod": "minus", "sperre": "minus", "ziel": "plus"}
@@ -296,6 +326,7 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 <div class="leise">Dauer-Arena &middot; {len(a.get('coins', []))} Krypto-Coins &middot; 1h/4h/Tag &middot; long + short mit Hebel &middot; NUR SPIELGELD &middot; Stand {jetzt}</div>
 <div class="live" id="live"><span class="punkt"></span>Live-Kurse werden geladen ...</div>
 <div class="karten">{karten}</div>
+<h2>Strategie-Labor: gemeinsam entwickelte Strategien</h2>{labor_html}
 <h2>Team-Bot: Weg zum Echtgeld</h2>{reife_html}
 <h2>Was die Bots sich sagen</h2><div class="feed">{chat_html}</div>
 <h2>Marktlage und Stimmung (live aus dem Internet)</h2>{markt_html}{schatten_html}
@@ -306,7 +337,7 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 (Durchschnitt der lebenden Bots). Daraus soll spaeter der Echtgeld-Bot entstehen - erst nach langer Testzeit.</p>
 <div class="scroll">{_vergleich(bots, lambda b: b['klasse'], 'Strategie')}</div>
 <div class="scroll">{_vergleich(bots, d.ausstieg, 'Ausstieg')}</div>
-<div class="scroll">{_vergleich(bots, lambda b: 'Team' if b.get('team') else 'Vollgas (20 %)' if b.get('gruppe') == 'Vollgas' else {'1d': 'Tageskerzen', '1h': 'Scalper (1 Std.)'}.get(b.get('kerze'), '4-Std.-Kerzen'), 'Kerzen')}</div>
+<div class="scroll">{_vergleich(bots, lambda b: 'Team' if b.get('team') else 'Vollgas (100 %)' if b.get('gruppe') == 'Vollgas' else 'Labor-Rezepte' if b.get('rezept') else {'1d': 'Tageskerzen', '1h': 'Scalper (1 Std.)'}.get(b.get('kerze'), '4-Std.-Kerzen'), 'Kerzen')}</div>
 <div class="scroll">{_vergleich(bots, lambda b: ('LONG' if b['seite'] == 'long' else 'SHORT') + f" {b['hebel']}x", 'Richtung / Hebel')}</div>
 <details><summary>Alle offenen Positionen im Detail</summary>{offen_html}</details>
 <h2>Verlauf</h2>{_kurve(_verlauf(os.path.join(ordner, 'dauer_verlauf.csv')))}

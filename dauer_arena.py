@@ -28,7 +28,9 @@ from kern import indikatoren as ind
 API = "https://data-api.binance.vision/api/v3"
 ANZAHL_COINS, KERZEN, KERZE_STD = 30, 500, 4                  # 4-Stunden-Kerzen (Geschichtstest: 1h verliert)
 KOSTEN, FINANZ_KERZE = 0.001, 0.0000125 * KERZE_STD
-MAX_OFFEN, MAX_EINSATZ, TOD_ANTEIL, ZIEL = 0.30, 0.35, 0.10, 10000.0
+MAX_OFFEN, MAX_EINSATZ, TOD_ANTEIL, ZIEL = 0.30, 0.35, 0.10, 10000.0   # je Bot: offen + Einsatz bis Risiko %
+LABOR_DATEI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "labor_ergebnis.json")
+LABOR_ABLOESEN, LABOR_SCHONZEIT_STD = 8, 72        # je neuem Labor-Ergebnis bis zu 8 schwaechste Bots ersetzen
 GEMEINSAM_N, GEMEINSAM_VERLUSTE, SPERRE_STUNDEN = 10, 7, 24
 HEBEL_STUFEN = [1, 2, 3, 5, 10]
 KLASSEN = {c.__name__: c for c in sb.ALLE}
@@ -47,7 +49,7 @@ AUSSTIEGE = [("ohne", {}), ("TP2R", {"tp_r": 2.0}), ("Sichern", {"sichern": [4, 
 
 # 6 "Vollgas"-Bots (Experiment, Florians Wunsch 15.12.): 20 % Risiko je Trade, 10x Hebel. Die Grenze von 30 % offenem
 # Risiko gilt weiter -> meist nur eine Position gleichzeitig. 4-5 Verluste in Folge = tot.
-VOLLGAS = [(klasse, p, seite, 10, 20, 2.0, {"gruppe": "Vollgas"})
+VOLLGAS = [(klasse, p, seite, 10, 100, 2.0, {"gruppe": "Vollgas", "offen": 100})
            for klasse, p in (("Ausbruch", {"n": 20, "m": 10}), ("VolaAusbruch", {"m": 1.0}), ("Momentum", {"l": 60}))
            for seite in ("long", "short")]
 
@@ -86,6 +88,9 @@ def neuer_bot(klasse, p, seite, hebel, risiko, stop_atr, extra=None, gen=1, star
             "tp_r": (extra or {}).get("tp_r"), "nachziehen": bool((extra or {}).get("nachziehen")),
             "sichern": (extra or {}).get("sichern"), "richtig": 0, "falsch": 0,
             "kerze": (extra or {}).get("kerze", "4h"), "gruppe": (extra or {}).get("gruppe"),
+            "filter": (extra or {}).get("filter"), "phasen": (extra or {}).get("phasen"),
+            "offen": (extra or {}).get("offen", round(MAX_OFFEN * 100)), "rezept": (extra or {}).get("rezept"),
+            "geboren": (extra or {}).get("geboren"),
             "gen": gen, "ahnen": ahnen or [], "lehren": lehren or [], "start": float(start), "geld": float(start),
             "pos": {}, "gesperrt": [], "trades": [], "anzahl_trades": 0, "wert": float(start), "hoch": float(start),
             "max_minus": 0.0, "ziel_erreicht": None, "fehler": []}
@@ -125,6 +130,9 @@ def technik(b):
         return "SCALP-" + _technik(b)
     if b.get("gruppe") == "Vollgas":
         return "VOLLGAS-" + _technik(b)
+    if b.get("rezept"):
+        f = b.get("filter")
+        return "LABOR-" + _technik(b) + (f" +Filter {f['klasse']}" if f else "")
     return _technik(b)
 
 def _technik(b):
@@ -136,13 +144,18 @@ def name_von(b):
 
 def namen_vergeben(a):
     """Jeder Bot bekommt einen Spitznamen; ein Nachfolger heisst neu (sein Vorgaenger steht in 'ahnen')."""
-    benutzt = {b.get("spitzname") for b in a["bots"]} | {t.get("spitzname") for t in a.get("friedhof", [])}
+    benutzt = ({b.get("spitzname") for b in a["bots"]} | {t.get("spitzname") for t in a.get("friedhof", [])}
+               | {x.get("raus") for x in a.get("abloesungen", [])})
     for b in a["bots"]:
         if b.get("spitzname"):
             continue
-        frei = [n for n in NAMEN if n not in benutzt]
-        b["spitzname"] = frei[0] if frei else f"{NAMEN[len(benutzt) % len(NAMEN)]} {len(benutzt) // len(NAMEN) + 1}"
-        benutzt.add(b["spitzname"])
+        name, runde = None, 1
+        while name is None:
+            frei = [n if runde == 1 else f"{n} {runde}" for n in NAMEN]
+            name = next((n for n in frei if n not in benutzt), None)
+            runde += 1
+        b["spitzname"] = name
+        benutzt.add(name)
 
 # ---------- Daten ----------
 def coins_waehlen(hole):
@@ -260,10 +273,10 @@ def einsteigen(b, asset, kz, w):
     liq_abstand = 0.9 / b["hebel"]
     abstand = min(b["stop_atr"] * atr / c, 0.6 * liq_abstand)
     risiko_betrag = w * b["risiko"] / 100
-    if offenes_risiko(b) + risiko_betrag > MAX_OFFEN * w:
+    if offenes_risiko(b) + risiko_betrag > b.get("offen", MAX_OFFEN * 100) / 100 * w + 1e-9:
         return
     hebelbetrag = risiko_betrag / (abstand + 2 * KOSTEN)
-    einsatz = min(hebelbetrag / b["hebel"], w * MAX_EINSATZ, b["geld"] / (1 + KOSTEN * b["hebel"]))
+    einsatz = min(hebelbetrag / b["hebel"], w * max(MAX_EINSATZ, b["risiko"] / 100), b["geld"] / (1 + KOSTEN * b["hebel"]))
     if einsatz < 5:
         return
     long = b["seite"] == "long"
@@ -278,6 +291,16 @@ def einsteigen(b, asset, kz, w):
                        "anstieg_vorher": (c / ref - 1) if long else (ref / c - 1),
                        "phase": phase_von(b, kz), "markt": dict(MARKT_JETZT)}
 
+def bot_drin(b, asset, kz, signale):
+    """Signal eines Bots: Einstiegs-Strategie und (bei Labor-Rezepten) zusaetzlich die Filter-Strategie."""
+    def sig(klasse, p):
+        k = (klasse, tuple(sorted(p.items())), b["seite"], asset, b.get("kerze", "4h"))
+        if k not in signale:
+            signale[k] = sk.signal(lambda: KLASSEN[klasse](**p), kz, 365 * 24, short=b["seite"] == "short")[0]
+        return signale[k]
+    f = b.get("filter")
+    return sig(b["klasse"], b["p"]) and (not f or sig(f["klasse"], f["p"]))
+
 def stundenlauf_bot(b, kerzen, signale, fb, gemeinsam_gesperrt=(), zeugnis=None, nachrichten_sperre=(), alt_long_sperre=False):
     b["fehler"] = []
     for asset, kz in kerzen.items():
@@ -286,11 +309,7 @@ def stundenlauf_bot(b, kerzen, signale, fb, gemeinsam_gesperrt=(), zeugnis=None,
                 continue
             if asset in b["pos"]:
                 stunden_pruefen(b, asset, kz, fb)
-            schluessel = (b["klasse"], tuple(sorted(b["p"].items())), b["seite"], asset, b.get("kerze", "4h"))
-            if schluessel not in signale:
-                signale[schluessel] = sk.signal(lambda: KLASSEN[b["klasse"]](**b["p"]), kz, 365 * 24,
-                                                short=b["seite"] == "short")[0]
-            drin = signale[schluessel]
+            drin = bot_drin(b, asset, kz, signale)
             if not drin and asset in b["gesperrt"]:
                 b["gesperrt"].remove(asset)
             if asset in b["pos"]:
@@ -300,7 +319,8 @@ def stundenlauf_bot(b, kerzen, signale, fb, gemeinsam_gesperrt=(), zeugnis=None,
             elif (drin and asset not in b["gesperrt"] and f"{asset}|{b['seite']}" not in gemeinsam_gesperrt
                   and b["seite"] not in nachrichten_sperre
                   and not (alt_long_sperre and b["seite"] == "long" and asset != "BTCUSDT")
-                  and historie.erlaubt(zeugnis, zkey(b), phase_von(b, kz))):
+                  and (not b.get("phasen") or phase_von(b, kz) in b["phasen"])
+                  and (b.get("rezept") or historie.erlaubt(zeugnis, zkey(b), phase_von(b, kz)))):
                 einsteigen(b, asset, kz, wert(b))
         except Exception as x:
             b["fehler"].append(f"{asset}: {x}")
@@ -340,6 +360,67 @@ def schatten_bilanz(a):
             "schatten_wert": round(sum(x["wert"] for x in sh), 2), "echt_wert": round(sum(b["wert"] for b in longs), 2),
             "start": round(sum(b["start"] for b in longs), 2)}
 
+# ---------- Strategie-Labor: gemeinsam entwickelte Rezepte ersetzen die schwaechsten Bots ----------
+def rezept_zu_bot(r, start=1000.0, gen=1, geboren=None, ahnen=None, lehren=None):
+    aus = r.get("ausstieg", "ohne")
+    extra = {"kerze": r.get("kerze", "4h"), "filter": r.get("filter"), "phasen": r.get("phasen"),
+             "offen": r.get("offen", 30), "rezept": r, "gruppe": "Labor", "geboren": geboren}
+    if aus.startswith("TP"):
+        extra["tp_r"] = float(aus[2:-1])
+    elif aus in ("Sichern", "Sichern2"):
+        extra["sichern"] = [4, 2] if aus == "Sichern" else [2, 1]
+    elif aus == "Nachziehen":
+        extra["nachziehen"] = True
+    return neuer_bot(r["klasse"], r["p"], r["seite"], r["hebel"], r["risiko"], r["stop_atr"], extra, gen, start,
+                     ahnen, lehren)
+
+def labor_laden():
+    try:
+        return historie.laden(LABOR_DATEI)
+    except Exception:
+        return None
+
+def labor_abloesen(a, lab, jetzt, stunde, fb=None):
+    """Neues Labor-Ergebnis: die besten neuen Rezepte ersetzen die schwaechsten Bots (die mind. 3 Tage Zeit hatten).
+    Der Team-Bot uebernimmt Hebel, Risiko und Risiko-Grenze des Labor-Siegers."""
+    if not lab or not lab.get("rezepte") or a.get("labor_version") == lab.get("version"):
+        return []
+    a["labor_version"] = lab["version"]
+    vorhanden = {b["rezept"] and labor_id(b["rezept"]) for b in a["bots"] if b.get("rezept")}
+    neu = [e for e in lab["rezepte"] if labor_id(e["rezept"]) not in vorhanden][:LABOR_ABLOESEN]
+    grenze = (jetzt - dt.timedelta(hours=LABOR_SCHONZEIT_STD)).strftime("%Y-%m-%d %H:00")
+    alte = sorted([b for b in a["bots"] if not b.get("team") and (b.get("geboren") or "") <= grenze],
+                  key=lambda b: b["wert"] / b["start"])
+    erg = []
+    for e, alt in zip(neu, alte):
+        for asset in list(alt["pos"]):
+            schliessen(alt, asset, alt["pos"][asset]["letzter"], "Abgeloest", stunde, fb)
+        alt["wert"] = wert(alt)
+        a["generation"] += 1
+        nb = rezept_zu_bot(e["rezept"], alt["start"], a["generation"], stunde, alt["ahnen"] + [name_von(alt)],
+                           [f"Labor: Training {e['train']['jahr']:+.0%}/Jahr, Pruefung 2025-26 {e['test']['jahr']:+.0%}/Jahr"])
+        a["bots"][a["bots"].index(alt)] = nb
+        a["abloesungen"] = a.get("abloesungen", []) + [{"raus": alt.get("spitzname")}]   # Name bleibt vergeben
+        namen_vergeben(a)
+        a["abloesungen"].pop()
+        eintrag = {"zeit": stunde, "raus": alt.get("spitzname"), "raus_wert": round(alt["wert"], 2),
+                   "rein": nb.get("spitzname"), "rezept": e.get("beschreibung", ""),
+                   "train": e["train"]["jahr"], "test": e["test"]["jahr"]}
+        a["abloesungen"] = (a.get("abloesungen", []) + [eintrag])[-40:]
+        chat(a, stunde, "Labor", f"{nb.get('spitzname')} ersetzt {alt.get('spitzname')} ({_pz(alt['wert'] / alt['start'] - 1)}). "
+             f"Neues Rezept: {e.get('beschreibung', '')}. Geschichte: Training {_pz(e['train']['jahr'])}/Jahr, "
+             f"Pruefung 2025-26 {_pz(e['test']['jahr'])}/Jahr.", "neu")
+        erg.append(eintrag)
+    champ = lab["rezepte"][0]["rezept"]
+    for t in a["bots"]:
+        if t.get("team"):
+            t["hebel"], t["risiko"], t["offen"] = champ["hebel"], champ["risiko"], champ.get("offen", 30)
+    return erg
+
+def labor_id(r):
+    import labor
+    return labor.rid(r)
+
 # ---------- Tod und Nachfolger ----------
 def todesursache(b):
     verluste = [t for t in b["trades"] if t["ergebnis"] < 0]
@@ -349,7 +430,17 @@ def todesursache(b):
 
 def nachfolger(a, toter, gen):
     if toter.get("team"):
-        return team_bot(gen, toter["start"], toter["ahnen"] + [name_von(toter)], seit=toter.get("seit"))
+        t = team_bot(gen, toter["start"], toter["ahnen"] + [name_von(toter)], seit=toter.get("seit"))
+        t["hebel"], t["risiko"], t["offen"] = toter["hebel"], toter["risiko"], toter.get("offen", 30)
+        return t
+    lab = labor_laden()
+    if lab and lab.get("rezepte") and toter.get("gruppe") != "Vollgas":
+        vorhanden = {labor_id(b["rezept"]) for b in a["bots"] if b.get("rezept") and b is not toter}
+        frei = [e for e in lab["rezepte"] if labor_id(e["rezept"]) not in vorhanden]
+        if frei:
+            e = frei[0]
+            return rezept_zu_bot(e["rezept"], toter["start"], gen, None, toter["ahnen"] + [name_von(toter)],
+                                 (list(toter["lehren"]) + [f"Labor-Erbe: {e.get('beschreibung', '')}"])[-6:])
     lebend = [b for b in a["bots"] if b is not toter and not b.get("team")]
     seite = [b for b in lebend if b["seite"] == toter["seite"]] or [toter]
     bester = max(seite, key=lambda b: b["wert"])
@@ -382,7 +473,7 @@ def nachfolger(a, toter, gen):
                   f"Ausstieg {wahl_a}" + (f" von {zweiter.get('spitzname', '?')}" if zweiter is not bester else ""))
     extra = {**ausstieg_extra(wahl_a), "kerze": "4h" if vollgas else bester.get("kerze", "4h")}
     if vollgas:
-        extra["gruppe"] = "Vollgas"
+        extra["gruppe"], extra["offen"] = "Vollgas", 100
     return neuer_bot(bester["klasse"], wahl_p, toter["seite"], hebel, toter["risiko"] if vollgas else bester["risiko"],
                      stop_atr, extra,
                      gen, toter["start"], toter["ahnen"] + [name_von(toter)], lehren[-6:])
@@ -499,9 +590,11 @@ def team_stimmen(a, kerzen, signale, zeugnis, nachrichten_sperre, gesperrt, alt_
     alle = [b for b in a["bots"] if not b.get("team") and b.get("kerze") != "1h"]
     # Nur wer gerade im Markt ist oder schon gehandelt hat, kann einen Tipp aus Erfahrung geben; Rest fuellt auf.
     wertung = lambda b: -(b["wert"] / b["start"]) * tipp_gewicht(a, b.get("spitzname"))
-    aktiv = sorted((b for b in alle if b["pos"] or b["anzahl_trades"]), key=wertung)
-    rest = sorted((b for b in alle if not (b["pos"] or b["anzahl_trades"])), key=wertung)
-    kandidaten = (aktiv + rest)[:TEAM_KANDIDATEN]
+    # Die im Labor gemeinsam entwickelten Rezepte zaehlen zuerst (sie haben 2018-24 UND 2025-26 verdient).
+    labor = sorted((b for b in alle if b.get("rezept")), key=wertung)
+    aktiv = sorted((b for b in alle if not b.get("rezept") and (b["pos"] or b["anzahl_trades"])), key=wertung)
+    rest = sorted((b for b in alle if not b.get("rezept") and not (b["pos"] or b["anzahl_trades"])), key=wertung)
+    kandidaten = (labor + aktiv + rest)[:TEAM_KANDIDATEN]
     ergebnis = {}
     for asset, kz in kerzen.items():
         if not kz or len(kz["c"]) < 260:
@@ -511,8 +604,11 @@ def team_stimmen(a, kerzen, signale, zeugnis, nachrichten_sperre, gesperrt, alt_
             kz_b = (kerzen_1d or {}).get(asset) if b.get("kerze") == "1d" else kz
             if not kz_b:
                 continue
-            sig = signale.get((b["klasse"], tuple(sorted(b["p"].items())), b["seite"], asset, b.get("kerze", "4h")))
-            if sig and historie.erlaubt(zeugnis, zkey(b), phase_von(b, kz_b)):
+            try:
+                sig = bot_drin(b, asset, kz_b, signale) and (not b.get("phasen") or phase_von(b, kz_b) in b["phasen"])
+            except Exception:
+                sig = False
+            if sig and (b.get("rezept") or historie.erlaubt(zeugnis, zkey(b), phase_von(b, kz_b))):
                 st_[b["seite"]].append(b.get("spitzname", "?"))
         summe = {k: sum(tipp_gewicht(a, n) for n in v) for k, v in st_.items()}
         for seite, gegen in (("long", "short"), ("short", "long")):
@@ -642,12 +738,16 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
         a["bots"].append(team_bot(1, start_kapital, seit=stunde))
     if not any(b.get("gruppe") == "Vollgas" for b in a["bots"]):   # neue Gruppe dazu, ohne das Feld neu zu starten
         a["bots"][-1:-1] = [neuer_bot(*x, gen=1, start=start_kapital) for x in VOLLGAS]
+    for b in a["bots"]:                                           # Florian 18.12.: Vollgas mit bis zu 100 % Risiko
+        if b.get("gruppe") == "Vollgas" and b["risiko"] != 100:
+            b["risiko"], b["offen"] = 100, 100
     namen_vergeben(a)
     minute = jetzt.strftime("%Y-%m-%d %H:%M")
     if a.get("lauf_minute") == minute:
         return a
     a["lauf_minute"] = minute
     neu_4h = neu_1d = neu_1h = True
+    echter_lauf = kerzen is None
     if kerzen is None:                                          # echter Lauf (alle 20 Minuten)
         if a["coins_tag"] != jetzt.date().isoformat() or len(a["coins"]) != ANZAHL_COINS:
             try:
@@ -687,6 +787,8 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
         if kerzen_1h is None:
             kerzen_1h, neu_1h = {}, False
     kerzen_1h = kerzen_1h or {}
+    if echter_lauf:
+        labor_abloesen(a, labor_laden(), jetzt, stunde, fb)
     if zeugnis is False:
         zeugnis = historie.laden(ZEUGNIS_DATEI)
     g = a.setdefault("gemeinschaft", {"letzte": {}, "gesperrt_bis": {}, "sperren_gesamt": 0})
