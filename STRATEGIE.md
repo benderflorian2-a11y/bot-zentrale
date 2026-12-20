@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 20.12.2026 21:55 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 20.12.2026 22:15 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -71,13 +71,13 @@ Letzter Lauf 2026-12-20 12:16 UTC: 59.380 Rezepte getestet. 2501 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.191, bester Python 2 1.506, schwaechster 1.000.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.216, bester Grizzly 2 1.583, schwaechster 1.000.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Kranich 2 1.000, schwaechster 997.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.013, schwaechster 996.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 2.296 besser da -> der Filter hat bisher gekostet.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 1.415 besser da -> der Filter hat bisher gekostet.
 
 ## Lehren aus Tod und Abloesung
 
