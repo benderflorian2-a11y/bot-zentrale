@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 20.12.2026 20:55 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 20.12.2026 21:15 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -71,13 +71,13 @@ Letzter Lauf 2026-12-20 12:16 UTC: 59.380 Rezepte getestet. 2501 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.182, bester Python 2 1.483, schwaechster 1.000.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.191, bester Python 2 1.506, schwaechster 1.000.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Kranich 2 1.000, schwaechster 1.000.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Kranich 2 1.000, schwaechster 997.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 2.231 besser da -> der Filter hat bisher gekostet.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 2.296 besser da -> der Filter hat bisher gekostet.
 
 ## Lehren aus Tod und Abloesung
 
@@ -98,6 +98,12 @@ Letzter Lauf 2026-12-20 12:16 UTC: 59.380 Rezepte getestet. 2501 haben auch 2025
 - 2026-12-20 12:00: Kaiman 2 ersetzt Mamba (984) - LONG VolaAusbruch(m=2.98), nur wenn auch MehrfachZeitrahmen(w=25) zustimmt, 4-Std.-Kerzen, Stop 2.4 ATR, Ausstieg ohne, 3x Hebel, 8 % Risiko je Trade, hoechstens 50 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-20 20:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 206 Trades gemacht: 89 richtig, 117 falsch. Ohne Filter staenden sie 2,296 besser da - der Filter hat bisher gekostet.
+
+- 2026-12-20 20:00 **Python 2:** Ich liege vorn mit +50,6%. Mein Rezept: VolaAusbruch SHORT, Ausstieg ohne, 1 richtige und 1 falsche Entscheidungen.
+
+- 2026-12-20 20:00 **Nachrichten-Check:** Neueste Meldung: "North Korean hackers’ record $8B haul, AI IPOs could hit crypto: Asia Express" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-20 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
 
@@ -152,9 +158,3 @@ Letzter Lauf 2026-12-20 12:16 UTC: 59.380 Rezepte getestet. 2501 haben auch 2025
 - 2026-12-20 08:00 **Grizzly 2:** Ich liege vorn mit +57,8%. Mein Rezept: Ausbruch SHORT, Ausstieg ohne, 0 richtige und 2 falsche Entscheidungen.
 
 - 2026-12-20 08:00 **Nachrichten-Check:** Neueste Meldung: "North Korean hackers’ record $8B haul, AI IPOs could hit crypto: Asia Express" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-20 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
-
-- 2026-12-20 04:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 134 Trades gemacht: 61 richtig, 73 falsch. Ohne Filter staenden sie 2,919 besser da - der Filter hat bisher gekostet.
-
-- 2026-12-20 04:00 **Grizzly 2:** Ich liege vorn mit +57,0%. Mein Rezept: Ausbruch SHORT, Ausstieg ohne, 0 richtige und 2 falsche Entscheidungen.
