@@ -65,6 +65,11 @@ def main():
         json.dump(st, f, ensure_ascii=False)
     os.replace(P("zustand.json") + ".tmp", P("zustand.json"))
     uebersicht.erstellen(st, ORDNER, datei="index.html", extra_texte=[hauptbot_text()])
+    try:
+        import strategiebuch
+        strategiebuch.erstellen(st, ORDNER)
+    except Exception as x:
+        print("Strategie-Buch nicht geschrieben:", x)
     fehler = sorted({x for b in a["bots"] for x in b.get("fehler", [])})
     print(f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC: Lauf {a['laeufe']}, "
           f"{sum(len(b['pos']) for b in a['bots'])} offene Positionen, {len(a.get('coins', []))} Coins, "

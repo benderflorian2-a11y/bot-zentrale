@@ -53,6 +53,24 @@ VOLLGAS = [(klasse, p, seite, 10, 100, 2.0, {"gruppe": "Vollgas", "offen": 100})
            for klasse, p in (("Ausbruch", {"n": 20, "m": 10}), ("VolaAusbruch", {"m": 1.0}), ("Momentum", {"l": 60}))
            for seite in ("long", "short")]
 
+# 15 Meme-Coin-Bots (Florian 20.12.): handeln NUR Meme-Coins, entwickeln sich untereinander weiter.
+MEME_COINS = ["DOGEUSDT", "PEPEUSDT", "PNUTUSDT", "TRUMPUSDT", "SHIBUSDT", "PENGUUSDT", "BONKUSDT", "FLOKIUSDT",
+              "WIFUSDT", "NEIROUSDT", "MEMEUSDT", "BOMEUSDT"]
+MEME = [(klasse, p, seite, 3, 10, 2.5, {"gruppe": "Meme", "sichern": [4, 2]})
+        for klasse, p in (("Ausbruch", {"n": 20, "m": 10}), ("VolaAusbruch", {"m": 1.5}), ("Momentum", {"l": 60}),
+                          ("Volumen", {"f": 3.0}), ("Ruecksetzer", {"rsi": 20}), ("TrendMix", {"stop": 0.12}),
+                          ("MehrfachZeitrahmen", {"w": 10}))
+        for seite in ("long", "short")] + [
+       ("VolaAusbruch", {"m": 2.98}, "long", 5, 30, 2.4,                 # "Meme-Rakete": Labor-Sieger-Idee auf Memes
+        {"gruppe": "Meme", "tp_r": 3.0, "filter": {"klasse": "MehrfachZeitrahmen", "p": {"w": 25}}, "offen": 60})]
+AKTUELLE_COINS = None        # wird je Lauf gesetzt: die 30 normalen Coins
+
+def coin_ok(b, asset):
+    """Meme-Bots handeln nur Meme-Coins, alle anderen nur die 30 normalen Coins."""
+    if b.get("gruppe") == "Meme":
+        return asset in MEME_COINS
+    return AKTUELLE_COINS is None or asset in AKTUELLE_COINS
+
 def _start_bots():
     """Studien-Feld: jede Strategie der Bibliothek x Long/Short x 3 Ausstiegsregeln, Parameter je Bot verschieden
     (aus dem GITTER der Strategie) -> 54 Bots mit gleichem Hebel 3x / Risiko 5 %, damit sie vergleichbar sind.
@@ -75,7 +93,7 @@ def _start_bots():
                       ("Ruecksetzer", {"rsi": 20})):
         for seite in ("long", "short"):
             bots.append((klasse, p, seite, 3, 2, 1.5, {"kerze": "1h", "tp_r": 1.0}))
-    bots += VOLLGAS
+    bots += VOLLGAS + MEME
     return bots
 
 
@@ -307,6 +325,8 @@ def stundenlauf_bot(b, kerzen, signale, fb, gemeinsam_gesperrt=(), zeugnis=None,
         try:
             if not kz or len(kz["c"]) < 260:
                 continue
+            if asset not in b["pos"] and not coin_ok(b, asset):
+                continue
             if asset in b["pos"]:
                 stunden_pruefen(b, asset, kz, fb)
             drin = bot_drin(b, asset, kz, signale)
@@ -389,7 +409,8 @@ def labor_abloesen(a, lab, jetzt, stunde, fb=None):
     vorhanden = {b["rezept"] and labor_id(b["rezept"]) for b in a["bots"] if b.get("rezept")}
     neu = [e for e in lab["rezepte"] if labor_id(e["rezept"]) not in vorhanden][:LABOR_ABLOESEN]
     grenze = (jetzt - dt.timedelta(hours=LABOR_SCHONZEIT_STD)).strftime("%Y-%m-%d %H:00")
-    alte = sorted([b for b in a["bots"] if not b.get("team") and (b.get("geboren") or "") <= grenze],
+    alte = sorted([b for b in a["bots"] if not b.get("team") and b.get("gruppe") != "Meme"
+                   and (b.get("geboren") or "") <= grenze],
                   key=lambda b: b["wert"] / b["start"])
     erg = []
     for e, alt in zip(neu, alte):
@@ -434,14 +455,16 @@ def nachfolger(a, toter, gen):
         t["hebel"], t["risiko"], t["offen"] = toter["hebel"], toter["risiko"], toter.get("offen", 30)
         return t
     lab = labor_laden()
-    if lab and lab.get("rezepte") and toter.get("gruppe") != "Vollgas":
+    if lab and lab.get("rezepte") and toter.get("gruppe") not in ("Vollgas", "Meme"):
         vorhanden = {labor_id(b["rezept"]) for b in a["bots"] if b.get("rezept") and b is not toter}
         frei = [e for e in lab["rezepte"] if labor_id(e["rezept"]) not in vorhanden]
         if frei:
             e = frei[0]
             return rezept_zu_bot(e["rezept"], toter["start"], gen, None, toter["ahnen"] + [name_von(toter)],
                                  (list(toter["lehren"]) + [f"Labor-Erbe: {e.get('beschreibung', '')}"])[-6:])
-    lebend = [b for b in a["bots"] if b is not toter and not b.get("team")]
+    meme = toter.get("gruppe") == "Meme"                      # Meme-Bots lernen nur von Meme-Bots
+    lebend = [b for b in a["bots"] if b is not toter and not b.get("team")
+              and (b.get("gruppe") == "Meme") == meme]
     seite = [b for b in lebend if b["seite"] == toter["seite"]] or [toter]
     bester = max(seite, key=lambda b: b["wert"])
     verluste, liq, fehl = todesursache(toter)
@@ -474,6 +497,8 @@ def nachfolger(a, toter, gen):
     extra = {**ausstieg_extra(wahl_a), "kerze": "4h" if vollgas else bester.get("kerze", "4h")}
     if vollgas:
         extra["gruppe"], extra["offen"] = "Vollgas", 100
+    if meme:
+        extra.update({"gruppe": "Meme", "filter": bester.get("filter"), "offen": bester.get("offen", 30)})
     return neuer_bot(bester["klasse"], wahl_p, toter["seite"], hebel, toter["risiko"] if vollgas else bester["risiko"],
                      stop_atr, extra,
                      gen, toter["start"], toter["ahnen"] + [name_von(toter)], lehren[-6:])
@@ -602,7 +627,7 @@ def team_stimmen(a, kerzen, signale, zeugnis, nachrichten_sperre, gesperrt, alt_
         st_ = {"long": [], "short": []}
         for b in kandidaten:
             kz_b = (kerzen_1d or {}).get(asset) if b.get("kerze") == "1d" else kz
-            if not kz_b:
+            if not kz_b or not coin_ok(b, asset):
                 continue
             try:
                 sig = bot_drin(b, asset, kz_b, signale) and (not b.get("phasen") or phase_von(b, kz_b) in b["phasen"])
@@ -738,6 +763,9 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
         a["bots"].append(team_bot(1, start_kapital, seit=stunde))
     if not any(b.get("gruppe") == "Vollgas" for b in a["bots"]):   # neue Gruppe dazu, ohne das Feld neu zu starten
         a["bots"][-1:-1] = [neuer_bot(*x, gen=1, start=start_kapital) for x in VOLLGAS]
+    if not any(b.get("gruppe") == "Meme" for b in a["bots"]):      # 20.12.: 15 Meme-Coin-Bots dazu
+        a["bots"][-1:-1] = [neuer_bot(*x[:6], {**x[6], "geboren": jetzt.strftime("%Y-%m-%d %H:00")}, 1, start_kapital)
+                            for x in MEME]
     for b in a["bots"]:                                           # Florian 18.12.: Vollgas mit bis zu 100 % Risiko
         if b.get("gruppe") == "Vollgas" and b["risiko"] != 100:
             b["risiko"], b["offen"] = 100, 100
@@ -755,7 +783,9 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
             except Exception:
                 a["coins"] = a["coins"] or ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT", "DOGEUSDT"]
         ms = int(jetzt.timestamp() * 1000)
-        alle_pos = {x for b in a["bots"] for x in b["pos"]}
+        global AKTUELLE_COINS
+        AKTUELLE_COINS = set(a["coins"])
+        alle_pos = {x for b in a["bots"] for x in b["pos"]} | set(MEME_COINS)
         def laden(intervall, coins):
             erg = {}
             for c in coins:

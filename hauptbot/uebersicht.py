@@ -99,6 +99,32 @@ def _geschichte(z):
             f"(ueber 1 = Plus). Die Bots steigen in einer Phase nicht ein, in der ihre Regel frueher mit mind. 30 Trades "
             f"verloren hat.</p>" + "".join(teile))
 
+KATEGORIEN = [("team", "Team-Bot", "Handelt nach den Tipps der Besten - soll spaeter Echtgeld traden"),
+              ("labor", "Labor-Rezepte", "Im Strategie-Labor gemeinsam entwickelt, 2018-26 geprueft"),
+              ("meme", "Meme-Coin-Bots", "Handeln nur Meme-Coins (DOGE, PEPE, SHIB, BONK ...)"),
+              ("vollgas", "Vollgas (100 % Risiko)", "Gegenprobe: alles auf eine Karte"),
+              ("spieler", "Spieler (10x Hebel)", "Hoher Hebel, Gewinne werden ab +4R gesichert"),
+              ("tag", "Tagesbots", "Entscheiden einmal am Tag (Tageskerzen)"),
+              ("scalper", "Scalper (Stundenkerzen)", "Experiment: kurz rein, kurz raus"),
+              ("studie", "Studien-Bots (4 Std.)", "Jede Strategie in jede Richtung mit 3 Ausstiegen")]
+
+def kategorie(b):
+    if b.get("team"):
+        return "team"
+    if b.get("gruppe") == "Meme":
+        return "meme"
+    if b.get("rezept"):
+        return "labor"
+    if b.get("gruppe") == "Vollgas":
+        return "vollgas"
+    if b.get("kerze") == "1h":
+        return "scalper"
+    if b.get("kerze") == "1d":
+        return "tag"
+    if b["hebel"] >= 10:
+        return "spieler"
+    return "studie"
+
 def _art(b):
     if b.get("gruppe") == "Vollgas":
         return "VOLLGAS (100 % Risiko, 10x)"
@@ -198,6 +224,21 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
         f"<p><b>{sum(r['ok'] for r in reife)} von {len(reife)} erfuellt.</b> <span class='leise'>Erst wenn alle erfuellt sind: "
         f"Probe im Binance-Testnetz, danach entscheidest nur du ueber eine kleine Echtgeld-Freigabe. "
         f"Bis dahin bleibt Echtgeld gesperrt.</span></p></div>") if reife else "<p class='leise'>Noch kein Team-Bot-Lauf.</p>"
+
+    # Bot-Gruppen (Kategorien)
+    gruppen_html = ""
+    for kat, titel, text in KATEGORIEN:
+        idx = [i for i, b in enumerate(bots) if kategorie(b) == kat]
+        if not idx:
+            continue
+        gb = [bots[i] for i in idx]
+        schnitt = sum(b["wert"] for b in gb) / len(gb)
+        best = max(gb, key=lambda b: b["wert"] / b["start"])
+        im_markt = sum(1 for b in gb if b["pos"])
+        gruppen_html += (f"<details{' open' if kat in ('team', 'labor', 'meme') else ''}><summary><b>{e(titel)}</b> "
+                         f"({len(gb)}) &middot; &Oslash; {_zahl(schnitt)} &middot; bester {e(best.get('spitzname', '?'))} "
+                         f"{_zahl(best['wert'])} &middot; {im_markt} im Markt</summary>"
+                         f"<p class='leise'>{e(text)}</p><div class='bots'>{''.join(bk[i] for i in idx)}</div></details>")
 
     # Strategie-Labor
     lab = d.labor_laden() or {}
@@ -324,14 +365,14 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 </style></head><body>
 <div class="kopf"><h1>Bot-Zentrale</h1><button id="neu" onclick="aktualisieren()">&#x21bb; Aktualisieren</button></div>
 <div class="leise">Dauer-Arena &middot; {len(a.get('coins', []))} Krypto-Coins &middot; 1h/4h/Tag &middot; long + short mit Hebel &middot; NUR SPIELGELD &middot; Stand {jetzt}</div>
+<p><a href="strategie.html" style="color:#9ecbff;font-weight:bold">&#128214; Strategie-Buch der Bots &ndash; alles, was sie zusammen wissen</a></p>
 <div class="live" id="live"><span class="punkt"></span>Live-Kurse werden geladen ...</div>
 <div class="karten">{karten}</div>
 <h2>Strategie-Labor: gemeinsam entwickelte Strategien</h2>{labor_html}
 <h2>Team-Bot: Weg zum Echtgeld</h2>{reife_html}
 <h2>Was die Bots sich sagen</h2><div class="feed">{chat_html}</div>
 <h2>Marktlage und Stimmung (live aus dem Internet)</h2>{markt_html}{schatten_html}
-<h2>Die Bots <span class="leise">({aktiv} von {len(bots)} gerade im Markt, {len(offen)} Positionen)</span></h2><div class="bots">{''.join(bk[:12])}</div>
-{f'<details><summary>Alle {len(bk)} Bots anzeigen</summary><div class="bots">' + ''.join(bk[12:]) + '</div></details>' if len(bk) > 12 else ''}
+<h2>Die Bots nach Gruppen <span class="leise">({aktiv} von {len(bots)} gerade im Markt, {len(offen)} Positionen)</span></h2>{gruppen_html}
 <h2>Was die Geschichte sagt</h2>{_geschichte(zeugnis)}
 <h2>Strategie-Vergleich (live)</h2><p class="leise">Welche Strategie, welcher Ausstieg und welche Richtung schneidet am besten ab
 (Durchschnitt der lebenden Bots). Daraus soll spaeter der Echtgeld-Bot entstehen - erst nach langer Testzeit.</p>
