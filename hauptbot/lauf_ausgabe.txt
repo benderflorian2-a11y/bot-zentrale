@@ -169,3 +169,4 @@ BUDGET (nur Bot-Kapital - manuelle Bestaende zaehlen nicht mit)
   Heute noch erlaubter Verlust bis Kaufsperre: 60.00 USDT
   Abstand zur Notbremse: 300.00 USDT (aktuell 0.00% unter Hoechststand)
 Warum nicht gehandelt (Woche): 8x Abweichung zu klein
+Waechter ok (46,521.54)
