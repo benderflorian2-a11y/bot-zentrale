@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 20.12.2026 22:15 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 20.12.2026 22:35 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -99,6 +99,8 @@ Letzter Lauf 2026-12-20 12:16 UTC: 59.380 Rezepte getestet. 2501 haben auch 2025
 
 ## Gespraech der Bots (neueste zuerst)
 
+- 2026-12-20 21:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
+
 - 2026-12-20 20:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 206 Trades gemacht: 89 richtig, 117 falsch. Ohne Filter staenden sie 2,296 besser da - der Filter hat bisher gekostet.
 
 - 2026-12-20 20:00 **Python 2:** Ich liege vorn mit +50,6%. Mein Rezept: VolaAusbruch SHORT, Ausstieg ohne, 1 richtige und 1 falsche Entscheidungen.
@@ -156,5 +158,3 @@ Letzter Lauf 2026-12-20 12:16 UTC: 59.380 Rezepte getestet. 2501 haben auch 2025
 - 2026-12-20 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 147 Trades gemacht: 66 richtig, 81 falsch. Ohne Filter staenden sie 2,987 besser da - der Filter hat bisher gekostet.
 
 - 2026-12-20 08:00 **Grizzly 2:** Ich liege vorn mit +57,8%. Mein Rezept: Ausbruch SHORT, Ausstieg ohne, 0 richtige und 2 falsche Entscheidungen.
-
-- 2026-12-20 08:00 **Nachrichten-Check:** Neueste Meldung: "North Korean hackers’ record $8B haul, AI IPOs could hit crypto: Asia Express" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
