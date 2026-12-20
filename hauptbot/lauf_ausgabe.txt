@@ -171,3 +171,4 @@ BUDGET (nur Bot-Kapital - manuelle Bestaende zaehlen nicht mit)
 Warum nicht gehandelt (Woche): 8x Abweichung zu klein
 Waechter ok (46,521.54)
 Waechter ok (46,369.63)
+Waechter ok (46,518.04)
