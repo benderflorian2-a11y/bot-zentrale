@@ -25,7 +25,8 @@ GRENZEN = {"stop": (0.03, 0.30), "l": (20, 400), "n": (5, 200), "m": (0.5, 100),
            "f": (1.2, 6.0), "eff": (0.05, 0.8), "w": (3, 50)}
 HEBEL = [1, 2, 3, 5, 10]
 RISIKO = [1, 2, 3, 5, 8, 12, 20, 30, 50, 75, 100]
-OFFEN = [5, 10, 20, 30, 50, 100]       # hoechstens so viel % des Kontos gleichzeitig im Risiko (Coins fallen oft gemeinsam)
+OFFEN = [5, 10, 20, 30, 50, 100]
+MARKT = [None, "angst", "btc", "beide"]  # Long-Pause bei extremer Angst (Fear & Greed < 25) / bei fallendem Bitcoin       # hoechstens so viel % des Kontos gleichzeitig im Risiko (Coins fallen oft gemeinsam)
 AUSSTIEGE = ["ohne", "TP1R", "TP2R", "TP3R", "TP5R", "Sichern", "Sichern2", "Nachziehen"]
 PHASEN = [None, ("auf",), ("ab",), ("seit",), ("auf", "seit"), ("ab", "seit"), ("auf", "ab")]
 KOSTEN = 0.001
@@ -51,7 +52,7 @@ def zufalls_rezept(rng):
     r = {"klasse": k, "p": zufalls_param(k, rng), "seite": rng.choice(["long", "short"]), "kerze": rng.choice(["4h", "1d"]),
          "filter": None, "phasen": rng.choice(PHASEN), "stop_atr": round(rng.uniform(1.0, 4.0), 1),
          "ausstieg": rng.choice(AUSSTIEGE), "hebel": rng.choice(HEBEL), "risiko": rng.choice(RISIKO),
-         "offen": rng.choice(OFFEN)}
+         "offen": rng.choice(OFFEN), "markt": rng.choice(MARKT)}
     if rng.random() < 0.4:
         f = rng.choice(KLASSEN)
         r["filter"] = {"klasse": f, "p": zufalls_param(f, rng)}
@@ -60,7 +61,9 @@ def zufalls_rezept(rng):
 def mutieren(r, rng):
     r = json.loads(json.dumps(r))
     r.setdefault("offen", 30)
-    wahl = rng.choice(["p", "p", "filter", "phasen", "stop", "ausstieg", "hebel", "risiko", "risiko", "offen", "kerze", "klasse"])
+    r.setdefault("markt", None)
+    wahl = rng.choice(["p", "p", "filter", "phasen", "stop", "ausstieg", "hebel", "risiko", "risiko", "offen", "markt",
+                       "seite", "kerze", "klasse"])
     if wahl == "p":
         r["p"] = param_mutieren(r["klasse"], r["p"], rng)
     elif wahl == "filter":
@@ -82,6 +85,10 @@ def mutieren(r, rng):
     elif wahl == "risiko":
         i = RISIKO.index(r["risiko"]) if r["risiko"] in RISIKO else 3
         r["risiko"] = RISIKO[min(len(RISIKO) - 1, max(0, i + rng.choice([-2, -1, 1, 2])))]
+    elif wahl == "markt":
+        r["markt"] = rng.choice(MARKT)
+    elif wahl == "seite":
+        r["seite"] = "short" if r["seite"] == "long" else "long"
     elif wahl == "offen":
         i = OFFEN.index(r["offen"]) if r["offen"] in OFFEN else 3
         r["offen"] = OFFEN[min(len(OFFEN) - 1, max(0, i + rng.choice([-1, 1])))]
@@ -93,7 +100,7 @@ def mutieren(r, rng):
     return r
 
 def kreuzen(a, b, rng):
-    return {k: json.loads(json.dumps(a[k] if rng.random() < 0.5 else b[k])) for k in a} | \
+    return {k: json.loads(json.dumps(a[k] if rng.random() < 0.5 else b.get(k, a[k]))) for k in a} | \
            {"p": json.loads(json.dumps(a["p"])), "klasse": a["klasse"]}    # Einstieg bleibt als Paar zusammen
 
 def rid(r):
@@ -102,7 +109,7 @@ def rid(r):
     return "|".join([r["seite"], r["kerze"], r["klasse"], ",".join(f"{k}={v}" for k, v in sorted(r["p"].items())),
                      (f["klasse"] + ":" + ",".join(f"{k}={v}" for k, v in sorted(f["p"].items()))) if f else "-",
                      "+".join(r["phasen"]) if r.get("phasen") else "alle", f"stop{r['stop_atr']}", r["ausstieg"],
-                     f"{r['hebel']}x", f"{r['risiko']}%", f"offen{r.get('offen', 30)}%"])
+                     f"{r['hebel']}x", f"{r['risiko']}%", f"offen{r.get('offen', 30)}%", f"markt-{r.get('markt')}"])
 
 def ausstieg_regeln(name):
     """-> (tp_r, sichern, nachziehen)"""
@@ -118,13 +125,22 @@ def beschreibung(r):
     teile.append("Tageskerzen" if r["kerze"] == "1d" else "4-Std.-Kerzen")
     if r.get("phasen"):
         teile.append("nur Phase " + "/".join(r["phasen"]))
+    if r.get("markt") and r["seite"] == "long":
+        teile.append({"angst": "Pause bei extremer Angst", "btc": "Pause wenn Bitcoin faellt",
+                      "beide": "Pause bei extremer Angst oder fallendem Bitcoin"}[r["markt"]])
     teile.append(f"Stop {r['stop_atr']} ATR, Ausstieg {r['ausstieg']}, {r['hebel']}x Hebel, {r['risiko']} % Risiko je Trade, hoechstens {r.get('offen', 30)} % gleichzeitig")
     return ", ".join(teile)
 
 # ---------- Rechnen ----------
 class Rechner:
-    def __init__(self, kerzen):
+    def __init__(self, kerzen, fng=None):
         self.kerzen = kerzen                     # {"4h": {coin: kz}, "1d": {...}}
+        self.fng = fng or {}                     # Tag -> Fear & Greed
+        btc = kerzen.get("1d", {}).get("BTCUSDT")
+        self.btc_ab = {}
+        if btc:
+            for i in range(len(btc["t"])):
+                self.btc_ab[btc["t"][i] // 86400000] = h.phase(btc["c"], i, 20) == "ab"
         self.sig, self.atr, self.phase = {}, {}, {}
         for kz_name, alle in kerzen.items():
             n = 480 // (24 if kz_name == "1d" else 4)
@@ -149,6 +165,14 @@ class Rechner:
         f = self.signale(kz_name, r["filter"]["klasse"], r["filter"]["p"], short) if r.get("filter") else None
         tp_r, sichern, nachziehen = ausstieg_regeln(r["ausstieg"])
         hebel, lang, phasen = r["hebel"], not short, r.get("phasen")
+        mk = r.get("markt") if lang else None
+        def markt_ok(ms, coin):
+            tag = ms // 86400000 - 1                                  # Lage vom Vortag (wie live)
+            if mk in ("angst", "beide") and self.fng.get(tag, 50) < 25:
+                return False
+            if mk in ("btc", "beide") and coin != "BTCUSDT" and self.btc_ab.get(tag, False):
+                return False
+            return True
         alle = []
         for c, kz in self.kerzen[kz_name].items():
             sa, sf = a[c], (f[c] if f else None)
@@ -190,7 +214,8 @@ class Rechner:
                         continue
                 if not drin:
                     gesperrt = False
-                elif pos is None and not gesperrt and atr[i] and ph[i] and (not phasen or ph[i] in phasen):
+                elif (pos is None and not gesperrt and atr[i] and ph[i] and (not phasen or ph[i] in phasen)
+                      and (not mk or markt_ok(t[i], c))):
                     rr = min(r["stop_atr"] * atr[i] / cl[i], 0.6 * 0.9 / hebel)
                     pos = [cl[i], rr, cl[i] * (1 - rr) if lang else cl[i] * (1 + rr), t[i], 0]
         return alle
@@ -240,6 +265,7 @@ def bewerten(rechner, r):
 def start_bevoelkerung(seeds, n, rng):
     pop, gesehen = [], set()
     for r in seeds:
+        r = {"markt": None, "offen": 30, **r}
         if rid(r) not in gesehen:
             pop.append(r)
             gesehen.add(rid(r))
@@ -335,16 +361,28 @@ def kerzen_laden(cache=None):
             json.dump(k[name], gzip.open(cache + f"_{name}.json.gz", "wt"))
     return k
 
+def angst_laden():
+    """Fear-&-Greed-Verlauf seit 2018 (alternative.me, kostenlos). Ohne Daten: Markt-Gen wirkt nur ueber Bitcoin."""
+    try:
+        import requests
+        d = requests.get("https://api.alternative.me/fng/", params={"limit": 0, "format": "json"}, timeout=30).json()["data"]
+        return {int(x["timestamp"]) // 86400: int(x["value"]) for x in d}
+    except Exception as x:
+        print("Fear & Greed nicht geladen:", x)
+        return {}
+
 def main():
     minuten = float(os.environ.get("LABOR_MINUTEN", "240"))
     t0 = time.time()
     kerzen = kerzen_laden(os.environ.get("LABOR_CACHE"))
-    rechner = Rechner(kerzen)
+    rechner = Rechner(kerzen, angst_laden())
     seeds = arena_seeds(os.path.join(os.path.dirname(DATEI), "zustand.json"))
     print(f"{len(seeds)} Start-Rezepte aus Arena und Vorwoche", flush=True)
     archiv, gens = evolution(rechner, seeds, minuten - (time.time() - t0) / 60,
                              seed=int(time.time()), log=lambda s: print(s, flush=True))
     gut = sorted((e for e in archiv.values() if e.get("geprueft")), key=lambda e: -e["robust"])
+    shorts = [e for e in gut if e["rezept"]["seite"] == "short"][:4]      # Spezialisten fuer fallende Maerkte
+    gut = shorts + [e for e in gut if e not in shorts]
     vielfalt, rezepte = {}, []
     for e in gut:                                    # nicht 20x fast dasselbe: je Einstieg+Seite+Kerze hoechstens 2
         k = (e["rezept"]["klasse"], e["rezept"]["seite"], e["rezept"]["kerze"])
@@ -354,6 +392,7 @@ def main():
         rezepte.append({**e, "beschreibung": beschreibung(e["rezept"])})
         if len(rezepte) >= 20:
             break
+    rezepte.sort(key=lambda e: -e["robust"])
     erg = {"version": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "generationen": gens,
            "getestet": len(archiv), "geprueft": len(gut), "minuten": round((time.time() - t0) / 60),
            "training": "2018-01 bis 2024-12", "pruefung": "2025-01 bis heute", "rezepte": rezepte}

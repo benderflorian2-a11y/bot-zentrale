@@ -319,6 +319,24 @@ def bot_drin(b, asset, kz, signale):
     f = b.get("filter")
     return sig(b["klasse"], b["p"]) and (not f or sig(f["klasse"], f["p"]))
 
+NEWS_SPERRE = set()      # je Lauf: Richtungen, die allein wegen Nachrichten pausiert sind
+
+def markt_gesperrt(b, asset, nachrichten_sperre, alt_long_sperre):
+    """Marktfilter. Labor-Rezepte mit eigenem Markt-Gen entscheiden selbst (im Labor 2018-26 getestet):
+    None = keine Pause, angst / btc / beide = Long-Pause bei extremer Angst / fallendem Bitcoin.
+    Nachrichten pausieren immer."""
+    r = b.get("rezept")
+    if not r or "markt" not in r:
+        return b["seite"] in nachrichten_sperre or (alt_long_sperre and b["seite"] == "long" and asset != "BTCUSDT")
+    if b["seite"] in NEWS_SPERRE:
+        return True
+    if b["seite"] != "long" or not r["markt"]:
+        return False
+    fng = MARKT_JETZT.get("fng")
+    if r["markt"] in ("angst", "beide") and fng is not None and fng < ANGST_GRENZE:
+        return True
+    return r["markt"] in ("btc", "beide") and alt_long_sperre and asset != "BTCUSDT"
+
 def stundenlauf_bot(b, kerzen, signale, fb, gemeinsam_gesperrt=(), zeugnis=None, nachrichten_sperre=(), alt_long_sperre=False):
     b["fehler"] = []
     for asset, kz in kerzen.items():
@@ -337,8 +355,7 @@ def stundenlauf_bot(b, kerzen, signale, fb, gemeinsam_gesperrt=(), zeugnis=None,
                 if not drin:
                     schliessen(b, asset, kz["c"][-1], "Signal weg", kz["t"][-1], fb)
             elif (drin and asset not in b["gesperrt"] and f"{asset}|{b['seite']}" not in gemeinsam_gesperrt
-                  and b["seite"] not in nachrichten_sperre
-                  and not (alt_long_sperre and b["seite"] == "long" and asset != "BTCUSDT")
+                  and not markt_gesperrt(b, asset, nachrichten_sperre, alt_long_sperre)
                   and (not b.get("phasen") or phase_von(b, kz) in b["phasen"])
                   and (b.get("rezept") or historie.erlaubt(zeugnis, zkey(b), phase_von(b, kz)))):
                 einsteigen(b, asset, kz, wert(b))
@@ -407,7 +424,9 @@ def labor_abloesen(a, lab, jetzt, stunde, fb=None):
         return []
     a["labor_version"] = lab["version"]
     vorhanden = {b["rezept"] and labor_id(b["rezept"]) for b in a["bots"] if b.get("rezept")}
-    neu = [e for e in lab["rezepte"] if labor_id(e["rezept"]) not in vorhanden][:LABOR_ABLOESEN]
+    kand = [e for e in lab["rezepte"] if labor_id(e["rezept"]) not in vorhanden]
+    shorts = [e for e in kand if e["rezept"]["seite"] == "short"][:3]          # immer auch Spezialisten fuer
+    neu = (shorts + [e for e in kand if e not in shorts])[:LABOR_ABLOESEN]       # fallende Maerkte
     grenze = (jetzt - dt.timedelta(hours=LABOR_SCHONZEIT_STD)).strftime("%Y-%m-%d %H:00")
     alte = sorted([b for b in a["bots"] if not b.get("team") and b.get("gruppe") != "Meme"
                    and (b.get("geboren") or "") <= grenze],
@@ -834,6 +853,8 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
         if alt_long_sperre:
             markt_gruende = markt_gruende + ["Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs"]
     sperre_n = set(sperre_news) | sperre_m
+    NEWS_SPERRE.clear()
+    NEWS_SPERRE.update(sperre_news)
     MARKT_JETZT.clear()
     MARKT_JETZT.update({"fng": (markt or {}).get("fng"), "btc_faellt": alt_long_sperre,
                         "funding_btc": (markt or {}).get("funding", {}).get("BTC")})
