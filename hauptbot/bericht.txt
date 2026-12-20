@@ -1,0 +1,30 @@
+WOCHENBERICHT 20.12.2026 - Strategie v5 (papier)
+Bot-Kapital: 1000.00 USDT | Woche: +0.0%
+Trades diese Woche: 0
+Status: aktiv
+=== Seit Start ===
+  Gesamtergebnis                        +0%
+  Rendite pro Jahr                      erst ab 90 Tagen
+  Abgeschlossene Trades                 0
+  Win Rate                              -
+  Durchschn. Gewinn je Trade            -
+  Durchschn. Verlust je Trade           -
+  Profit Factor                         -
+  Expectancy je Trade                   -
+  Average R (1R = Durchschn.-Verlust)   -
+  Sharpe Ratio                          -
+  Sortino Ratio                         -
+  Max Drawdown                          0%
+  Recovery Factor                       -
+  Gebuehren gesamt                      0.00 USDT
+  Gebuehren im Verhaeltnis zum Gewinn   Gewinn <= 0
+Nachrichten: 0 von 141 Pruefungen mit Kaufpause; letzte Gruende: keine
+BUDGET (nur Bot-Kapital - manuelle Bestaende zaehlen nicht mit)
+  Zugewiesen 1000.00 USDT | jetzt 1000.00 USDT (+0.00 USDT nach Gebuehren)
+  Gebunden in BTC: 0.00 USDT | frei: 1000.00 USDT
+  Gebuehren gesamt: 0.00 USDT in 0 Trades
+  Offenes Risiko bis Stop: 0.00 von max. 60.00 USDT
+  Risiko je neuem Trade: max. 50.00 USDT
+  Heute noch erlaubter Verlust bis Kaufsperre: 60.00 USDT
+  Abstand zur Notbremse: 300.00 USDT (aktuell 0.00% unter Hoechststand)
+Warum nicht gehandelt (Woche): 8x Abweichung zu klein
