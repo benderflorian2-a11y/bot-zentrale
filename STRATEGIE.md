@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 21.12.2026 16:36 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 21.12.2026 16:56 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -103,6 +103,8 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 
 - 2026-12-21 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
 
+- 2026-12-21 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
+
 - 2026-12-21 13:00 **Labor:** Schakal ersetzt Wiesel (+0,0%). Neues Rezept: LONG Ausbruch(n=39, m=17), nur wenn auch VolaAusbruch(m=0.99) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern2, 5x Hebel, 1 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +70,6%/Jahr, Pruefung 2025-26 +42,8%/Jahr.
 
 - 2026-12-21 13:00 **Labor:** Otter ersetzt Uhu (+0,0%). Neues Rezept: LONG Marktphase(eff=0.2), nur wenn auch VolaAusbruch(m=1.5) zustimmt, 4-Std.-Kerzen, nur Phase auf/seit, Pause bei extremer Angst, Stop 3.3 ATR, Ausstieg TP5R, 1x Hebel, 12 % Risiko je Trade, hoechstens 30 % gleichzeitig. Geschichte: Training +63,2%/Jahr, Pruefung 2025-26 +56,9%/Jahr.
@@ -158,5 +160,3 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 - 2026-12-21 04:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 328 Trades gemacht: 111 richtig, 217 falsch. Ohne Filter staenden sie 1,276 schlechter da - der Filter hat bisher geschuetzt.
 
 - 2026-12-21 04:00 **Grizzly 2:** Ich liege vorn mit +84,9%. Mein Rezept: Ausbruch SHORT, Ausstieg ohne, 1 richtige und 2 falsche Entscheidungen.
-
-- 2026-12-21 04:00 **Markt-Check:** Fear & Greed 14 (extreme Angst): keine neuen Longs; Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs. Shorts und bestehende Positionen laufen weiter.
