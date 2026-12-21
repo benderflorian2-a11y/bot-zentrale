@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 21.12.2026 10:36 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 21.12.2026 10:56 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -102,6 +102,8 @@ Letzter Lauf 2026-12-20 21:36 UTC: 2.360 Rezepte getestet. 82 haben auch 2025-26
 
 - 2026-12-21 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
 
+- 2026-12-21 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
+
 - 2026-12-21 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 371 Trades gemacht: 117 richtig, 254 falsch. Ohne Filter staenden sie 2,034 schlechter da - der Filter hat bisher geschuetzt.
 
 - 2026-12-21 08:00 **Grizzly 2:** Ich liege vorn mit +98,1%. Mein Rezept: Ausbruch SHORT, Ausstieg ohne, 1 richtige und 2 falsche Entscheidungen.
@@ -157,5 +159,3 @@ Letzter Lauf 2026-12-20 21:36 UTC: 2.360 Rezepte getestet. 82 haben auch 2025-26
 - 2026-12-20 21:00 **Labor:** Kobra 3 ersetzt Luchs (+0,0%). Neues Rezept: LONG Momentum(l=250), nur wenn auch Volumen(f=3.16) zustimmt, 4-Std.-Kerzen, Pause wenn Bitcoin faellt, Stop 2.5 ATR, Ausstieg ohne, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig. Geschichte: Training +224,7%/Jahr, Pruefung 2025-26 +120,7%/Jahr.
 
 - 2026-12-20 21:00 **Labor:** Wolf 3 ersetzt Tiger (+0,0%). Neues Rezept: LONG Volumen(f=2.59), nur wenn auch VolaAusbruch(m=1.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.3 ATR, Ausstieg ohne, 1x Hebel, 3 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +243,1%/Jahr, Pruefung 2025-26 +163,9%/Jahr.
-
-- 2026-12-20 21:00 **Labor:** Impala 2 ersetzt Falke (+0,0%). Neues Rezept: SHORT MehrfachZeitrahmen(w=10), 4-Std.-Kerzen, nur Phase ab, Stop 3.9 ATR, Ausstieg TP2R, 2x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig. Geschichte: Training +36,0%/Jahr, Pruefung 2025-26 +59,1%/Jahr.
