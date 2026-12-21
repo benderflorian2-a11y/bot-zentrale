@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 21.12.2026 02:55 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 21.12.2026 03:15 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -32,6 +32,7 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 | Spieler (10x Hebel) | 13 | 38 % | +11,5 % | 142 |
 | Studien-Bots (4 Std.) | 43 | 35 % | +2,9 % | 236 |
 | Team-Bot | 14 | 36 % | +2,3 % | -24 |
+| Labor-Rezepte | 3 | 0 % | -17,3 % | -90 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
@@ -47,7 +48,7 @@ Beste Coins: SOXSB +113,0 %, ZEC +25,0 %, NEAR +13,6 %, ETH +5,2 %, BTC +0,8 %.
 
 Schwierigste Coins: BNB -8,0 %, MSTRB -7,0 %, PAXG -6,2 %, BTC +0,8 %, ETH +5,2 %.
 
-Wie Trades enden: Signal weg 54x (+9,4 %), Team uneinig 13x (+4,0 %), Stop 7x (-26,2 %), Gewinnmitnahme 2x (+52,9 %).
+Wie Trades enden: Signal weg 54x (+9,4 %), Team uneinig 13x (+4,0 %), Stop 10x (-23,6 %), Gewinnmitnahme 2x (+52,9 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -71,13 +72,13 @@ Letzter Lauf 2026-12-20 21:36 UTC: 2.360 Rezepte getestet. 82 haben auch 2025-26
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.283, bester Grizzly 2 1.983, schwaechster 1.000.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.298, bester Grizzly 2 2.044, schwaechster 1.000.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.003, bester Hermelin 2 1.047, schwaechster 999.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.004, bester Hermelin 2 1.041, schwaechster 999.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 601 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 1.145 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -98,6 +99,12 @@ Letzter Lauf 2026-12-20 21:36 UTC: 2.360 Rezepte getestet. 82 haben auch 2025-26
 - 2026-12-20 12:00: Specht 2 ersetzt Kobra (1.000) - LONG VolaAusbruch(m=1.3), nur wenn auch Volumen(f=3.0) zustimmt, Tageskerzen, nur Phase ab/seit, Stop 2.9 ATR, Ausstieg ohne, 3x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-21 02:00 **Hai 3:** DODO LONG -9,3% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+
+- 2026-12-21 02:00 **Falke 3:** DODO LONG -9,3% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+
+- 2026-12-21 02:00 **Adler 3:** DODO LONG -33,3% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
 
 - 2026-12-21 00:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 250 Trades gemacht: 98 richtig, 152 falsch. Ohne Filter staenden sie 660 besser da - der Filter hat bisher gekostet.
 
@@ -152,9 +159,3 @@ Letzter Lauf 2026-12-20 21:36 UTC: 2.360 Rezepte getestet. 82 haben auch 2025-26
 - 2026-12-20 12:00 **Labor:** Steinadler 2 ersetzt Orca 2 (-0,8%). Neues Rezept: SHORT Ausbruch(n=60, m=11), nur wenn auch Momentum(l=120) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 2.2 ATR, Ausstieg Sichern, 1x Hebel, 5 % Risiko je Trade, hoechstens 10 % gleichzeitig. Geschichte: Training +39,9%/Jahr, Pruefung 2025-26 +57,6%/Jahr.
 
 - 2026-12-20 12:00 **Labor:** Wildkatze 2 ersetzt Waran (-1,4%). Neues Rezept: SHORT VolaAusbruch(m=1.66), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 1.9 ATR, Ausstieg TP1R, 3x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig. Geschichte: Training +44,9%/Jahr, Pruefung 2025-26 +100,2%/Jahr.
-
-- 2026-12-20 12:00 **Labor:** Bueffel 2 ersetzt Falter (-1,6%). Neues Rezept: SHORT Ausbruch(n=56, m=8), 4-Std.-Kerzen, nur Phase ab, Stop 2.4 ATR, Ausstieg TP5R, 1x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig. Geschichte: Training +67,4%/Jahr, Pruefung 2025-26 +45,5%/Jahr.
-
-- 2026-12-20 12:00 **Labor:** Nashorn 2 ersetzt Kojote (-1,6%). Neues Rezept: LONG Volumen(f=3.0), nur wenn auch Momentum(l=147) zustimmt, 4-Std.-Kerzen, nur Phase auf, Stop 2.5 ATR, Ausstieg Sichern, 1x Hebel, 5 % Risiko je Trade, hoechstens 30 % gleichzeitig. Geschichte: Training +335,2%/Jahr, Pruefung 2025-26 +93,2%/Jahr.
-
-- 2026-12-20 12:00 **Labor:** Gorilla 2 ersetzt Dachs (-1,6%). Neues Rezept: LONG VolaAusbruch(m=2.98), nur wenn auch MehrfachZeitrahmen(w=25) zustimmt, 4-Std.-Kerzen, nur Phase auf/seit, Stop 2.6 ATR, Ausstieg ohne, 1x Hebel, 8 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +311,8%/Jahr, Pruefung 2025-26 +150,2%/Jahr.
