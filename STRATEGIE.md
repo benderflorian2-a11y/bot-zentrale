@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 21.12.2026 22:57 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 21.12.2026 23:17 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -7,7 +7,7 @@ Stand 21.12.2026 22:57 - wird bei jedem Lauf automatisch neu geschrieben. Nur Sp
 
 Geschichte: 2018-24 +224,8 % pro Jahr, Pruefung 2025-26 +202,6 % pro Jahr, groesster Rueckgang -68,4 %, Trefferquote 40 % in der Pruefzeit.
 
-**Team-Bot Team:** Kontostand 1.019 (Start 1.000), 14 Trades, 5 richtig / 9 falsch, 2 offen. Hebel 3x, Risiko 3 % je Trade, hoechstens 30 % gleichzeitig. Echtgeld-Kriterien: 3 von 7 erfuellt.
+**Team-Bot Team:** Kontostand 1.023 (Start 1.000), 14 Trades, 5 richtig / 9 falsch, 2 offen. Hebel 3x, Risiko 3 % je Trade, hoechstens 30 % gleichzeitig. Echtgeld-Kriterien: 3 von 7 erfuellt.
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
@@ -73,13 +73,13 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.399, bester Grizzly 2 2.568, schwaechster 1.000.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.459, bester Grizzly 2 2.556, schwaechster 1.000.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.016, bester Hermelin 2 1.132, schwaechster 999.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.014, bester Hermelin 2 1.119, schwaechster 999.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.187 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.100 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -100,6 +100,8 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 - 2026-12-21 13:00: Tiger 3 ersetzt Bison (1.000) - LONG Volumen(f=2.59), nur wenn auch VolaAusbruch(m=1.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg ohne, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-21 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
 
 - 2026-12-21 21:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
 
@@ -158,5 +160,3 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 - 2026-12-21 12:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 451 Trades gemacht: 127 richtig, 324 falsch. Ohne Filter staenden sie 4,984 schlechter da - der Filter hat bisher geschuetzt.
 
 - 2026-12-21 12:00 **Grizzly 2:** Ich liege vorn mit +169,1%. Mein Rezept: Ausbruch SHORT, Ausstieg ohne, 1 richtige und 2 falsche Entscheidungen.
-
-- 2026-12-21 12:00 **Hai 3:** PEPE LONG -2,7% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
