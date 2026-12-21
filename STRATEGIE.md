@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 21.12.2026 04:56 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 21.12.2026 05:16 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -7,7 +7,7 @@ Stand 21.12.2026 04:56 - wird bei jedem Lauf automatisch neu geschrieben. Nur Sp
 
 Geschichte: 2018-24 +243,1 % pro Jahr, Pruefung 2025-26 +163,9 % pro Jahr, groesster Rueckgang -63,3 %, Trefferquote 40 % in der Pruefzeit.
 
-**Team-Bot Team:** Kontostand 973 (Start 1.000), 14 Trades, 5 richtig / 9 falsch, 0 offen. Hebel 1x, Risiko 3 % je Trade, hoechstens 50 % gleichzeitig. Echtgeld-Kriterien: 1 von 7 erfuellt.
+**Team-Bot Team:** Kontostand 973 (Start 1.000), 14 Trades, 5 richtig / 9 falsch, 0 offen. Hebel 1x, Risiko 3 % je Trade, hoechstens 50 % gleichzeitig. Echtgeld-Kriterien: 2 von 7 erfuellt.
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
@@ -72,13 +72,13 @@ Letzter Lauf 2026-12-20 21:36 UTC: 2.360 Rezepte getestet. 82 haben auch 2025-26
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.311, bester Grizzly 2 2.068, schwaechster 1.000.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.276, bester Grizzly 2 1.849, schwaechster 1.000.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.004, bester Hermelin 2 1.046, schwaechster 999.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.005, bester Hermelin 2 1.048, schwaechster 999.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 1.306 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 1.276 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -99,6 +99,16 @@ Letzter Lauf 2026-12-20 21:36 UTC: 2.360 Rezepte getestet. 82 haben auch 2025-26
 - 2026-12-20 12:00: Specht 2 ersetzt Kobra (1.000) - LONG VolaAusbruch(m=1.3), nur wenn auch Volumen(f=3.0) zustimmt, Tageskerzen, nur Phase ab/seit, Stop 2.9 ATR, Ausstieg ohne, 3x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-21 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
+
+- 2026-12-21 04:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 328 Trades gemacht: 111 richtig, 217 falsch. Ohne Filter staenden sie 1,276 schlechter da - der Filter hat bisher geschuetzt.
+
+- 2026-12-21 04:00 **Grizzly 2:** Ich liege vorn mit +84,9%. Mein Rezept: Ausbruch SHORT, Ausstieg ohne, 1 richtige und 2 falsche Entscheidungen.
+
+- 2026-12-21 04:00 **Markt-Check:** Fear & Greed 14 (extreme Angst): keine neuen Longs; Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs. Shorts und bestehende Positionen laufen weiter.
+
+- 2026-12-21 04:00 **Nachrichten-Check:** Neueste Meldung: "North Korean hackers’ record $8B haul, AI IPOs could hit crypto: Asia Express" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-21 03:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
 
@@ -149,13 +159,3 @@ Letzter Lauf 2026-12-20 21:36 UTC: 2.360 Rezepte getestet. 82 haben auch 2025-26
 - 2026-12-20 16:00 **Grizzly 2:** Ich liege vorn mit +51,7%. Mein Rezept: Ausbruch SHORT, Ausstieg ohne, 1 richtige und 2 falsche Entscheidungen.
 
 - 2026-12-20 16:00 **Markt-Check:** Fear & Greed 13 (extreme Angst): keine neuen Longs; Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs. Shorts und bestehende Positionen laufen weiter.
-
-- 2026-12-20 16:00 **Nachrichten-Check:** Neueste Meldung: "North Korean hackers’ record $8B haul, AI IPOs could hit crypto: Asia Express" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-20 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
-
-- 2026-12-20 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
-
-- 2026-12-20 12:00 **Labor:** Specht 2 ersetzt Kobra (+0,0%). Neues Rezept: LONG VolaAusbruch(m=1.3), nur wenn auch Volumen(f=3.0) zustimmt, Tageskerzen, nur Phase ab/seit, Stop 2.9 ATR, Ausstieg ohne, 3x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +82,5%/Jahr, Pruefung 2025-26 +37,7%/Jahr.
-
-- 2026-12-20 12:00 **Labor:** Falter 2 ersetzt Wolf (+0,0%). Neues Rezept: LONG Ausbruch(n=20, m=10), nur wenn auch Marktphase(eff=0.39) zustimmt, 4-Std.-Kerzen, nur Phase auf/seit, Stop 3.3 ATR, Ausstieg TP5R, 1x Hebel, 12 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +81,0%/Jahr, Pruefung 2025-26 +37,9%/Jahr.
