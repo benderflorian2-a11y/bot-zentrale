@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 21.12.2026 19:56 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 21.12.2026 20:16 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -7,7 +7,7 @@ Stand 21.12.2026 19:56 - wird bei jedem Lauf automatisch neu geschrieben. Nur Sp
 
 Geschichte: 2018-24 +224,8 % pro Jahr, Pruefung 2025-26 +202,6 % pro Jahr, groesster Rueckgang -68,4 %, Trefferquote 40 % in der Pruefzeit.
 
-**Team-Bot Team:** Kontostand 1.021 (Start 1.000), 14 Trades, 5 richtig / 9 falsch, 2 offen. Hebel 3x, Risiko 3 % je Trade, hoechstens 30 % gleichzeitig. Echtgeld-Kriterien: 3 von 7 erfuellt.
+**Team-Bot Team:** Kontostand 1.017 (Start 1.000), 14 Trades, 5 richtig / 9 falsch, 2 offen. Hebel 3x, Risiko 3 % je Trade, hoechstens 30 % gleichzeitig. Echtgeld-Kriterien: 3 von 7 erfuellt.
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
@@ -77,9 +77,9 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.013, bester Hermelin 2 1.123, schwaechster 999.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.014, bester Hermelin 2 1.125, schwaechster 999.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.088 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 5.969 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
