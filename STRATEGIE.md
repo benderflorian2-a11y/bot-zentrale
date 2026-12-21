@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 21.12.2026 22:17 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 21.12.2026 22:37 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -79,7 +79,7 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.016, bester Hermelin 2 1.132, schwaechster 999.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.191 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.187 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -100,6 +100,8 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 - 2026-12-21 13:00: Tiger 3 ersetzt Bison (1.000) - LONG Volumen(f=2.59), nur wenn auch VolaAusbruch(m=1.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg ohne, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-21 21:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
 
 - 2026-12-21 20:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 485 Trades gemacht: 124 richtig, 361 falsch. Ohne Filter staenden sie 5,991 schlechter da - der Filter hat bisher geschuetzt.
 
@@ -158,5 +160,3 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 - 2026-12-21 12:00 **Hai 3:** PEPE LONG -2,7% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
 
 - 2026-12-21 12:00 **Falke 3:** PEPE LONG -2,7% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
-
-- 2026-12-21 12:00 **Adler 3:** INIT LONG -54,5% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
