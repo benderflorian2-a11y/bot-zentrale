@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 22.12.2026 20:58 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 22.12.2026 21:19 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -29,30 +29,30 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 
 | Gruppe | Trades | Treffer | Ø je Trade | Gewinn |
 |---|---|---|---|---|
-| Vollgas (100 % Risiko) | 7 | 57 % | +41,2 % | 981 |
-| Spieler (10x Hebel) | 18 | 50 % | +33,2 % | 1.117 |
 | Meme-Coin-Bots | 1 | 100 % | +30,2 % | 106 |
+| Vollgas (100 % Risiko) | 8 | 50 % | +29,0 % | 106 |
+| Spieler (10x Hebel) | 20 | 50 % | +27,2 % | 1.001 |
 | Tagesbots | 1 | 100 % | +20,1 % | 18 |
 | Team-Bot | 18 | 33 % | +2,3 % | 12 |
-| Studien-Bots (4 Std.) | 62 | 37 % | +2,1 % | 454 |
-| Labor-Rezepte | 16 | 25 % | -3,9 % | 132 |
+| Studien-Bots (4 Std.) | 63 | 37 % | +1,8 % | 418 |
+| Labor-Rezepte | 17 | 24 % | -4,2 % | 107 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
-| Ausbruch Short | 26 | 50 % | +25,2 % |
-| VolaAusbruch Short | 15 | 47 % | +21,8 % |
-| MehrfachZeitrahmen Short | 41 | 39 % | +3,5 % |
+| Ausbruch Short | 29 | 48 % | +20,4 % |
+| VolaAusbruch Short | 16 | 44 % | +16,9 % |
+| MehrfachZeitrahmen Short | 42 | 38 % | +3,0 % |
 | Team Short | 18 | 33 % | +2,3 % |
 | TrendMix Short | 10 | 30 % | -3,5 % |
 | MehrfachZeitrahmen Long | 6 | 0 % | -4,9 % |
 
-Beste Coins: SOXSB +69,6 %, ONDO +60,7 %, ZEC +25,0 %, NEAR +16,1 %, ETH +5,2 %.
+Beste Coins: SOXSB +69,6 %, ONDO +60,7 %, NEAR +16,1 %, ETH +5,2 %, ZEC +1,5 %.
 
 Schwierigste Coins: DODO -34,7 %, MIRA -12,7 %, BNB -8,0 %, MSTRB -7,0 %, PAXG -6,2 %.
 
-Wie Trades enden: Signal weg 71x (+11,0 %), Stop 21x (-29,5 %), Team uneinig 17x (+3,6 %), Gewinnmitnahme 14x (+58,9 %).
+Wie Trades enden: Signal weg 72x (+10,6 %), Stop 25x (-29,5 %), Team uneinig 17x (+3,6 %), Gewinnmitnahme 14x (+58,9 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -76,13 +76,13 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.366, bester Grizzly 2 2.034, schwaechster 1.000.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.092, bester Python 2 1.769, schwaechster 693.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.020, bester Hermelin 2 1.132, schwaechster 997.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.018, bester Hermelin 2 1.127, schwaechster 997.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.170 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.441 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -103,6 +103,22 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-21 13:00: Otter ersetzt Uhu (1.000) - LONG Marktphase(eff=0.2), nur wenn auch VolaAusbruch(m=1.5) zustimmt, 4-Std.-Kerzen, nur Phase auf/seit, Pause bei extremer Angst, Stop 3.3 ATR, Ausstieg TP5R, 1x Hebel, 12 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-22 20:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 563 Trades gemacht: 145 richtig, 418 falsch. Ohne Filter staenden sie 6,441 schlechter da - der Filter hat bisher geschuetzt.
+
+- 2026-12-22 20:00 **Pelikan:** Ich liege vorn mit +94,4%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 6 richtige und 3 falsche Entscheidungen.
+
+- 2026-12-22 20:00 **Hai:** ZEC SHORT -15,7% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-22 20:00 **Flamingo:** ZEC SHORT -56,1% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
+
+- 2026-12-22 20:00 **Grizzly 2:** ZEC SHORT -56,1% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+
+- 2026-12-22 20:00 **Pelikan:** ZEC SHORT mit +3,4% (+13.11) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
+
+- 2026-12-22 20:00 **Team:** Die Besten sind sich einig bei: ONDO SHORT (Gewicht 3.3: Wildkatze 2, Steinadler 2, Bueffel 2).
+
+- 2026-12-22 20:00 **Nachrichten-Check:** Neueste Meldung: "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-22 17:00 **Fuchs:** NEAR SHORT mit +38,4% (+76.20) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
@@ -147,19 +163,3 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-22 12:00 **Steinadler:** MIRA SHORT -18,5% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
 
 - 2026-12-22 12:00 **Habicht:** MIRA SHORT -18,5% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
-
-- 2026-12-22 12:00 **Hai:** MIRA SHORT -18,5% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
-
-- 2026-12-22 12:00 **Grizzly 2:** MIRA SHORT mit +3,4% (+51.71) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
-
-- 2026-12-22 12:00 **Pelikan:** MIRA SHORT mit +3,4% (+8.38) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
-
-- 2026-12-22 12:00 **Hermelin 2:** WIF SHORT mit +30,2% (+105.77) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-22 12:00 **Team:** Die Besten sind sich einig bei: ONDO SHORT (Gewicht 3.3: Wildkatze 2, Bueffel 2, Steinadler 2).
-
-- 2026-12-22 12:00 **Nachrichten-Check:** Neueste Meldung: "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-22 11:00 **Steinadler:** ONDO SHORT mit +50,8% (+101.83) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-22 11:00 **Flamingo:** ONDO SHORT mit +169,3% (+335.21) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
