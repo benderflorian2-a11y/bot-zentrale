@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 22.12.2026 17:58 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 22.12.2026 18:18 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -7,7 +7,7 @@ Stand 22.12.2026 17:58 - wird bei jedem Lauf automatisch neu geschrieben. Nur Sp
 
 Geschichte: 2018-24 +273,4 % pro Jahr, Pruefung 2025-26 +261,3 % pro Jahr, groesster Rueckgang -84,0 %, Trefferquote 40 % in der Pruefzeit.
 
-**Team-Bot Team:** Kontostand 1.009 (Start 1.000), 18 Trades, 6 richtig / 12 falsch, 1 offen. Hebel 2x, Risiko 8 % je Trade, hoechstens 100 % gleichzeitig. Echtgeld-Kriterien: 4 von 7 erfuellt.
+**Team-Bot Team:** Kontostand 1.016 (Start 1.000), 18 Trades, 6 richtig / 12 falsch, 1 offen. Hebel 2x, Risiko 8 % je Trade, hoechstens 100 % gleichzeitig. Echtgeld-Kriterien: 4 von 7 erfuellt.
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
@@ -34,8 +34,8 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 | Meme-Coin-Bots | 1 | 100 % | +30,2 % | 106 |
 | Tagesbots | 1 | 100 % | +20,1 % | 18 |
 | Team-Bot | 18 | 33 % | +2,3 % | 12 |
-| Studien-Bots (4 Std.) | 61 | 36 % | +1,5 % | 377 |
-| Labor-Rezepte | 15 | 20 % | -6,9 % | -11 |
+| Studien-Bots (4 Std.) | 62 | 37 % | +2,1 % | 454 |
+| Labor-Rezepte | 16 | 25 % | -3,9 % | 132 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
@@ -43,16 +43,16 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 |---|---|---|---|
 | Ausbruch Short | 26 | 50 % | +25,2 % |
 | VolaAusbruch Short | 15 | 47 % | +21,8 % |
-| MehrfachZeitrahmen Short | 40 | 38 % | +2,5 % |
+| MehrfachZeitrahmen Short | 41 | 39 % | +3,5 % |
 | Team Short | 18 | 33 % | +2,3 % |
+| TrendMix Short | 10 | 30 % | -3,5 % |
 | MehrfachZeitrahmen Long | 6 | 0 % | -4,9 % |
-| TrendMix Short | 9 | 22 % | -8,2 % |
 
-Beste Coins: SOXSB +69,6 %, ONDO +62,7 %, ZEC +25,0 %, NEAR +13,6 %, ETH +5,2 %.
+Beste Coins: SOXSB +69,6 %, ONDO +60,7 %, ZEC +25,0 %, NEAR +16,1 %, ETH +5,2 %.
 
 Schwierigste Coins: DODO -34,7 %, MIRA -12,7 %, BNB -8,0 %, MSTRB -7,0 %, PAXG -6,2 %.
 
-Wie Trades enden: Signal weg 71x (+11,0 %), Stop 21x (-29,5 %), Team uneinig 17x (+3,6 %), Gewinnmitnahme 12x (+62,1 %).
+Wie Trades enden: Signal weg 71x (+11,0 %), Stop 21x (-29,5 %), Team uneinig 17x (+3,6 %), Gewinnmitnahme 14x (+58,9 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -76,13 +76,13 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.294, bester Python 2 1.805, schwaechster 1.000.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.428, bester Python 2 2.292, schwaechster 1.000.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.020, bester Hermelin 2 1.133, schwaechster 997.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.023, bester Hermelin 2 1.142, schwaechster 997.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.202 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.661 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -103,6 +103,10 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-21 13:00: Otter ersetzt Uhu (1.000) - LONG Marktphase(eff=0.2), nur wenn auch VolaAusbruch(m=1.5) zustimmt, 4-Std.-Kerzen, nur Phase auf/seit, Pause bei extremer Angst, Stop 3.3 ATR, Ausstieg TP5R, 1x Hebel, 12 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-22 17:00 **Fuchs:** NEAR SHORT mit +38,4% (+76.20) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-22 17:00 **Impala 2:** ONDO SHORT mit +41,0% (+143.35) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-22 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
@@ -159,7 +163,3 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-22 11:00 **Steinadler:** ONDO SHORT mit +50,8% (+101.83) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-22 11:00 **Flamingo:** ONDO SHORT mit +169,3% (+335.21) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-22 11:00 **Pelikan:** ONDO SHORT mit +169,3% (+450.45) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-22 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
