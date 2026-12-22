@@ -65,6 +65,18 @@ MEME = [(klasse, p, seite, 3, 10, 2.5, {"gruppe": "Meme", "sichern": [4, 2]})
         {"gruppe": "Meme", "tp_r": 3.0, "filter": {"klasse": "MehrfachZeitrahmen", "p": {"w": 25}}, "offen": 60})]
 AKTUELLE_COINS = None        # wird je Lauf gesetzt: die 30 normalen Coins
 
+# Florians Regeln seit 22.12.: alle Arena-Bots (ausser Team-Bot) gehen 100 % Risiko, nehmen Gewinn frueh mit
+# (bei +1,5 x Stop-Abstand) und sichern ab +1 x Stop-Abstand den Einstieg (Stop knapp ueber Einstand).
+# Gewinne bleiben im Konto -> der naechste Trade setzt automatisch das groessere Konto ein (Zinseszins).
+ALLE_RISIKO, FRUEH_TP_R, FRUEH_SICHERN = 100, 1.5, [1.0, 0.1]
+
+def florian_regeln(b):
+    if b.get("team"):
+        return                                    # Team-Bot behaelt die im Labor gepruefte Einsatzhoehe
+    b["risiko"], b["offen"] = ALLE_RISIKO, 100
+    b["tp_r"] = min(b.get("tp_r") or FRUEH_TP_R, FRUEH_TP_R)
+    b["sichern"] = FRUEH_SICHERN
+
 def coin_ok(b, asset):
     """Meme-Bots handeln nur Meme-Coins, alle anderen nur die 30 normalen Coins."""
     if b.get("gruppe") == "Meme":
@@ -785,9 +797,8 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
     if not any(b.get("gruppe") == "Meme" for b in a["bots"]):      # 20.12.: 15 Meme-Coin-Bots dazu
         a["bots"][-1:-1] = [neuer_bot(*x[:6], {**x[6], "geboren": jetzt.strftime("%Y-%m-%d %H:00")}, 1, start_kapital)
                             for x in MEME]
-    for b in a["bots"]:                                           # Florian 18.12.: Vollgas mit bis zu 100 % Risiko
-        if b.get("gruppe") == "Vollgas" and b["risiko"] != 100:
-            b["risiko"], b["offen"] = 100, 100
+    for b in a["bots"]:                                           # Florian 22.12.: alle 100 %, Gewinn frueh mitnehmen
+        florian_regeln(b)
     namen_vergeben(a)
     minute = jetzt.strftime("%Y-%m-%d %H:%M")
     if a.get("lauf_minute") == minute:
