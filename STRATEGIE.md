@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 22.12.2026 16:38 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 22.12.2026 16:58 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -106,6 +106,8 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 
 - 2026-12-22 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
+- 2026-12-22 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
+
 - 2026-12-22 14:00 **Fuchs:** SOXSB SHORT -54,7% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
 
 - 2026-12-22 13:00 **Fuchs:** MIRA SHORT -54,7% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
@@ -161,5 +163,3 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-22 08:00 **Adler 3:** STRK LONG -32,3% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
 
 - 2026-12-22 08:00 **Team:** Die Besten sind sich einig bei: ONDO SHORT (Gewicht 3.3: Wildkatze 2, Bueffel 2, Steinadler 2).
-
-- 2026-12-22 08:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin slips below $46k after $900M in weekly ETF outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
