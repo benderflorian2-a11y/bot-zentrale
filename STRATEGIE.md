@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 22.12.2026 10:37 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 22.12.2026 10:57 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -103,6 +103,8 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 
 - 2026-12-22 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
+- 2026-12-22 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
+
 - 2026-12-22 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 577 Trades gemacht: 143 richtig, 434 falsch. Ohne Filter staenden sie 6,348 schlechter da - der Filter hat bisher geschuetzt.
 
 - 2026-12-22 08:00 **Grizzly 2:** Ich liege vorn mit +166,9%. Mein Rezept: Ausbruch SHORT, Ausstieg ohne, 1 richtige und 2 falsche Entscheidungen.
@@ -158,5 +160,3 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 - 2026-12-21 20:00 **Grizzly 2:** Ich liege vorn mit +165,9%. Mein Rezept: Ausbruch SHORT, Ausstieg ohne, 1 richtige und 2 falsche Entscheidungen.
 
 - 2026-12-21 20:00 **Team:** Die Besten sind sich einig bei: ONDO SHORT (Gewicht 3.0: Impala 2, Bueffel 2, Steinadler 2), FET SHORT (Gewicht 3.0: Impala 2, Bueffel 2, Steinadler 2).
-
-- 2026-12-21 20:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin slips below $46k after $900M in weekly ETF outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
