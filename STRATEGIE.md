@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 22.12.2026 04:17 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 22.12.2026 04:37 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -101,6 +101,8 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 
 ## Gespraech der Bots (neueste zuerst)
 
+- 2026-12-22 03:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.784 gut / 0.0 schlecht), Krake (1.521 gut / 0.673 schlecht), Mamba (1.521 gut / 0.941 schlecht).
+
 - 2026-12-22 01:00 **Wildkatze 2:** ONDO SHORT mit +30,4% (+101.84) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-22 00:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 517 Trades gemacht: 134 richtig, 383 falsch. Ohne Filter staenden sie 6,186 schlechter da - der Filter hat bisher geschuetzt.
@@ -158,5 +160,3 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 - 2026-12-21 13:00 **Labor:** Otter ersetzt Uhu (+0,0%). Neues Rezept: LONG Marktphase(eff=0.2), nur wenn auch VolaAusbruch(m=1.5) zustimmt, 4-Std.-Kerzen, nur Phase auf/seit, Pause bei extremer Angst, Stop 3.3 ATR, Ausstieg TP5R, 1x Hebel, 12 % Risiko je Trade, hoechstens 30 % gleichzeitig. Geschichte: Training +63,2%/Jahr, Pruefung 2025-26 +56,9%/Jahr.
 
 - 2026-12-21 13:00 **Labor:** Rabe 2 ersetzt Piranha (+0,0%). Neues Rezept: LONG Volumen(f=3.41), nur wenn auch TrendMix(stop=0.15) zustimmt, Tageskerzen, nur Phase ab/seit, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.3 ATR, Ausstieg TP5R, 1x Hebel, 8 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +63,3%/Jahr, Pruefung 2025-26 +59,1%/Jahr.
-
-- 2026-12-21 13:00 **Labor:** Jaguar 2 ersetzt Leopard (+0,0%). Neues Rezept: LONG TrendMix(stop=0.19), nur wenn auch Ausbruch(n=55, m=10) zustimmt, Tageskerzen, nur Phase seit, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.0 ATR, Ausstieg TP2R, 2x Hebel, 20 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +160,9%/Jahr, Pruefung 2025-26 +71,7%/Jahr.
