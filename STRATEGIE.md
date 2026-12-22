@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 22.12.2026 23:58 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 23.12.2026 00:18 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -7,7 +7,7 @@ Stand 22.12.2026 23:58 - wird bei jedem Lauf automatisch neu geschrieben. Nur Sp
 
 Geschichte: 2018-24 +273,4 % pro Jahr, Pruefung 2025-26 +261,3 % pro Jahr, groesster Rueckgang -84,0 %, Trefferquote 40 % in der Pruefzeit.
 
-**Team-Bot Team:** Kontostand 1.005 (Start 1.000), 18 Trades, 6 richtig / 12 falsch, 1 offen. Hebel 2x, Risiko 8 % je Trade, hoechstens 100 % gleichzeitig. Echtgeld-Kriterien: 4 von 7 erfuellt.
+**Team-Bot Team:** Kontostand 1.002 (Start 1.000), 18 Trades, 6 richtig / 12 falsch, 1 offen. Hebel 2x, Risiko 8 % je Trade, hoechstens 100 % gleichzeitig. Echtgeld-Kriterien: 4 von 7 erfuellt.
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
@@ -17,7 +17,7 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 
 - Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs
 
-- Gemeinsam gesperrt (7 von 10 Trades verloren): TRX short
+- Gemeinsam gesperrt (7 von 10 Trades verloren): TRX short, ZEC short
 
 - Florians Regel seit 22.12.: alle Arena-Bots ausser dem Team-Bot setzen 100 % Risiko je Trade, nehmen den Gewinn bei +1,5 x Stop-Abstand mit, sichern ab +1 x Stop-Abstand den Einstand und reinvestieren alles.
 
@@ -32,29 +32,29 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 | Gruppe | Trades | Treffer | Ø je Trade | Gewinn |
 |---|---|---|---|---|
 | Vollgas (100 % Risiko) | 9 | 56 % | +26,2 % | 153 |
-| Spieler (10x Hebel) | 21 | 52 % | +26,1 % | 1.009 |
+| Spieler (10x Hebel) | 22 | 50 % | +23,0 % | 898 |
 | Tagesbots | 1 | 100 % | +20,1 % | 18 |
 | Meme-Coin-Bots | 3 | 67 % | +2,9 % | 84 |
 | Team-Bot | 18 | 33 % | +2,3 % | 12 |
-| Studien-Bots (4 Std.) | 73 | 37 % | +0,4 % | 267 |
-| Labor-Rezepte | 17 | 24 % | -4,2 % | 107 |
+| Studien-Bots (4 Std.) | 76 | 36 % | -0,2 % | 237 |
+| Labor-Rezepte | 18 | 22 % | -7,0 % | -13 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
-| Ausbruch Short | 32 | 50 % | +17,8 % |
-| VolaAusbruch Short | 17 | 47 % | +16,1 % |
+| Ausbruch Short | 34 | 47 % | +14,7 % |
+| VolaAusbruch Short | 18 | 44 % | +12,8 % |
 | Team Short | 18 | 33 % | +2,3 % |
-| MehrfachZeitrahmen Short | 49 | 41 % | +1,7 % |
+| MehrfachZeitrahmen Short | 51 | 39 % | +1,0 % |
 | TrendMix Short | 12 | 25 % | -3,9 % |
 | MehrfachZeitrahmen Long | 6 | 0 % | -4,9 % |
 
 Beste Coins: SOXSB +69,6 %, ONDO +56,0 %, NEAR +16,1 %, ETH +5,2 %, BTC -0,3 %.
 
-Schwierigste Coins: DODO -34,7 %, MIRA -12,7 %, BNB -8,6 %, MSTRB -7,0 %, PAXG -6,2 %.
+Schwierigste Coins: DODO -34,7 %, MIRA -12,7 %, XRP -9,0 %, BNB -8,6 %, HBAR -7,9 %.
 
-Wie Trades enden: Signal weg 72x (+10,6 %), Stop 39x (-21,4 %), Team uneinig 17x (+3,6 %), Gewinnmitnahme 14x (+58,9 %).
+Wie Trades enden: Signal weg 72x (+10,6 %), Stop 44x (-22,2 %), Team uneinig 17x (+3,6 %), Gewinnmitnahme 14x (+58,9 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -78,13 +78,13 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 993, bester Python 2 1.430, schwaechster 535.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 977, bester Python 2 1.430, schwaechster 455.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.002, bester Hermelin 2 1.070, schwaechster 970.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.060, schwaechster 965.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 3.961 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 3.204 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -105,6 +105,14 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-21 13:00: Otter ersetzt Uhu (1.000) - LONG Marktphase(eff=0.2), nur wenn auch VolaAusbruch(m=1.5) zustimmt, 4-Std.-Kerzen, nur Phase auf/seit, Pause bei extremer Angst, Stop 3.3 ATR, Ausstieg TP5R, 1x Hebel, 12 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-22 23:00 **Habicht:** XRP SHORT -15,0% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
+
+- 2026-12-22 23:00 **Flamingo:** HBAR SHORT -43,0% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
+
+- 2026-12-22 23:00 **Piranha 2:** ZEC SHORT -54,7% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
+
+- 2026-12-22 23:00 **Alle:** Achtung: ZEC SHORT ist 24 Stunden fuer alle gesperrt - 7 unserer letzten 10 Trades dort waren Verluste.
 
 - 2026-12-22 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
@@ -157,11 +165,3 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-22 16:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 545 Trades gemacht: 143 richtig, 402 falsch. Ohne Filter staenden sie 6,202 schlechter da - der Filter hat bisher geschuetzt.
 
 - 2026-12-22 16:00 **Pelikan:** Ich liege vorn mit +99,5%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 5 richtige und 3 falsche Entscheidungen.
-
-- 2026-12-22 16:00 **Team:** Die Besten sind sich einig bei: ONDO SHORT (Gewicht 3.3: Wildkatze 2, Bueffel 2, Steinadler 2).
-
-- 2026-12-22 16:00 **Markt-Check:** Fear & Greed 12 (extreme Angst): keine neuen Longs; Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs. Shorts und bestehende Positionen laufen weiter.
-
-- 2026-12-22 16:00 **Nachrichten-Check:** Neueste Meldung: "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-22 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
