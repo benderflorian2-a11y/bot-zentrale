@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 22.12.2026 11:37 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 22.12.2026 11:57 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -16,6 +16,8 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 - Fear & Greed 12 (extreme Angst): keine neuen Longs
 
 - Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs
+
+- Florians Regel seit 22.12.: alle Arena-Bots ausser dem Team-Bot setzen 100 % Risiko je Trade, nehmen den Gewinn bei +1,5 x Stop-Abstand mit, sichern ab +1 x Stop-Abstand den Einstand und reinvestieren alles.
 
 - Stop-Loss ist Pflicht und liegt immer vor der Liquidation.
 
