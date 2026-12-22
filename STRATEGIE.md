@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 22.12.2026 01:57 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 22.12.2026 02:17 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -7,7 +7,7 @@ Stand 22.12.2026 01:57 - wird bei jedem Lauf automatisch neu geschrieben. Nur Sp
 
 Geschichte: 2018-24 +224,8 % pro Jahr, Pruefung 2025-26 +202,6 % pro Jahr, groesster Rueckgang -68,4 %, Trefferquote 40 % in der Pruefzeit.
 
-**Team-Bot Team:** Kontostand 1.030 (Start 1.000), 15 Trades, 5 richtig / 10 falsch, 3 offen. Hebel 3x, Risiko 3 % je Trade, hoechstens 30 % gleichzeitig. Echtgeld-Kriterien: 3 von 7 erfuellt.
+**Team-Bot Team:** Kontostand 1.021 (Start 1.000), 15 Trades, 5 richtig / 10 falsch, 3 offen. Hebel 3x, Risiko 3 % je Trade, hoechstens 30 % gleichzeitig. Echtgeld-Kriterien: 3 von 7 erfuellt.
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
@@ -32,14 +32,14 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 | Spieler (10x Hebel) | 15 | 40 % | +17,0 % | 323 |
 | Studien-Bots (4 Std.) | 52 | 38 % | +3,4 % | 336 |
 | Team-Bot | 15 | 33 % | +2,1 % | -26 |
-| Labor-Rezepte | 10 | 0 % | -13,3 % | -211 |
+| Labor-Rezepte | 11 | 9 % | -9,4 % | -109 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
 | Ausbruch Short | 20 | 40 % | +23,1 % |
-| VolaAusbruch Short | 13 | 38 % | +9,8 % |
+| VolaAusbruch Short | 14 | 43 % | +11,2 % |
 | TrendMix Short | 7 | 29 % | +5,1 % |
 | Team Short | 15 | 33 % | +2,1 % |
 | MehrfachZeitrahmen Short | 34 | 38 % | +1,7 % |
@@ -49,7 +49,7 @@ Beste Coins: SOXSB +79,9 %, ZEC +25,0 %, NEAR +13,6 %, ETH +5,2 %, BTC +0,8 %.
 
 Schwierigste Coins: DODO -34,7 %, BNB -8,0 %, MSTRB -7,0 %, PAXG -6,2 %, BTC +0,8 %.
 
-Wie Trades enden: Signal weg 65x (+13,7 %), Stop 16x (-32,2 %), Team uneinig 14x (+3,7 %), Gewinnmitnahme 4x (+52,7 %).
+Wie Trades enden: Signal weg 65x (+13,7 %), Stop 16x (-32,2 %), Team uneinig 14x (+3,7 %), Gewinnmitnahme 5x (+48,2 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -73,13 +73,13 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.538, bester Grizzly 2 2.428, schwaechster 1.000.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.423, bester Grizzly 2 2.446, schwaechster 1.000.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.015, bester Hermelin 2 1.113, schwaechster 999.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.016, bester Hermelin 2 1.125, schwaechster 999.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.186 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.118 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -100,6 +100,8 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 - 2026-12-21 13:00: Tiger 3 ersetzt Bison (1.000) - LONG Volumen(f=2.59), nur wenn auch VolaAusbruch(m=1.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg ohne, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-22 01:00 **Wildkatze 2:** ONDO SHORT mit +30,4% (+101.84) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-22 00:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 517 Trades gemacht: 134 richtig, 383 falsch. Ohne Filter staenden sie 6,186 schlechter da - der Filter hat bisher geschuetzt.
 
@@ -158,5 +160,3 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 - 2026-12-21 13:00 **Labor:** Rabe 2 ersetzt Piranha (+0,0%). Neues Rezept: LONG Volumen(f=3.41), nur wenn auch TrendMix(stop=0.15) zustimmt, Tageskerzen, nur Phase ab/seit, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.3 ATR, Ausstieg TP5R, 1x Hebel, 8 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +63,3%/Jahr, Pruefung 2025-26 +59,1%/Jahr.
 
 - 2026-12-21 13:00 **Labor:** Jaguar 2 ersetzt Leopard (+0,0%). Neues Rezept: LONG TrendMix(stop=0.19), nur wenn auch Ausbruch(n=55, m=10) zustimmt, Tageskerzen, nur Phase seit, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.0 ATR, Ausstieg TP2R, 2x Hebel, 20 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +160,9%/Jahr, Pruefung 2025-26 +71,7%/Jahr.
-
-- 2026-12-21 13:00 **Labor:** Kondor 2 ersetzt Gepard (+0,0%). Neues Rezept: LONG MehrfachZeitrahmen(w=31), nur wenn auch Volumen(f=2.29) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause wenn Bitcoin faellt, Stop 3.6 ATR, Ausstieg TP5R, 3x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +318,2%/Jahr, Pruefung 2025-26 +119,3%/Jahr.
