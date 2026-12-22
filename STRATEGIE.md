@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 22.12.2026 12:57 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 22.12.2026 13:18 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -7,7 +7,7 @@ Stand 22.12.2026 12:57 - wird bei jedem Lauf automatisch neu geschrieben. Nur Sp
 
 Geschichte: 2018-24 +224,8 % pro Jahr, Pruefung 2025-26 +202,6 % pro Jahr, groesster Rueckgang -68,4 %, Trefferquote 40 % in der Pruefzeit.
 
-**Team-Bot Team:** Kontostand 1.004 (Start 1.000), 18 Trades, 6 richtig / 12 falsch, 1 offen. Hebel 3x, Risiko 3 % je Trade, hoechstens 30 % gleichzeitig. Echtgeld-Kriterien: 4 von 7 erfuellt.
+**Team-Bot Team:** Kontostand 1.007 (Start 1.000), 18 Trades, 6 richtig / 12 falsch, 1 offen. Hebel 3x, Risiko 3 % je Trade, hoechstens 30 % gleichzeitig. Echtgeld-Kriterien: 4 von 7 erfuellt.
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
@@ -29,10 +29,11 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 
 | Gruppe | Trades | Treffer | Ø je Trade | Gewinn |
 |---|---|---|---|---|
-| Vollgas (100 % Risiko) | 6 | 50 % | +47,5 % | 930 |
-| Spieler (10x Hebel) | 17 | 47 % | +35,0 % | 1.108 |
+| Vollgas (100 % Risiko) | 7 | 57 % | +41,2 % | 981 |
+| Spieler (10x Hebel) | 18 | 50 % | +33,2 % | 1.117 |
+| Meme-Coin-Bots | 1 | 100 % | +30,2 % | 106 |
 | Tagesbots | 1 | 100 % | +20,1 % | 18 |
-| Studien-Bots (4 Std.) | 54 | 41 % | +5,2 % | 539 |
+| Studien-Bots (4 Std.) | 59 | 37 % | +3,4 % | 440 |
 | Team-Bot | 18 | 33 % | +2,3 % | 12 |
 | Labor-Rezepte | 15 | 20 % | -6,9 % | -11 |
 
@@ -40,18 +41,18 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
-| Ausbruch Short | 23 | 48 % | +29,0 % |
+| Ausbruch Short | 26 | 50 % | +25,2 % |
 | VolaAusbruch Short | 15 | 47 % | +21,8 % |
 | TrendMix Short | 7 | 29 % | +5,1 % |
-| MehrfachZeitrahmen Short | 36 | 42 % | +4,5 % |
+| MehrfachZeitrahmen Short | 40 | 38 % | +2,5 % |
 | Team Short | 18 | 33 % | +2,3 % |
 | MehrfachZeitrahmen Long | 6 | 0 % | -4,9 % |
 
 Beste Coins: SOXSB +79,9 %, ONDO +62,7 %, ZEC +25,0 %, NEAR +13,6 %, ETH +5,2 %.
 
-Schwierigste Coins: DODO -34,7 %, BNB -8,0 %, MSTRB -7,0 %, PAXG -6,2 %, BTC -0,3 %.
+Schwierigste Coins: DODO -34,7 %, BNB -8,0 %, MSTRB -7,0 %, MIRA -6,7 %, PAXG -6,2 %.
 
-Wie Trades enden: Signal weg 66x (+13,0 %), Stop 17x (-30,4 %), Team uneinig 17x (+3,6 %), Gewinnmitnahme 11x (+65,0 %).
+Wie Trades enden: Signal weg 71x (+11,0 %), Stop 19x (-26,9 %), Team uneinig 17x (+3,6 %), Gewinnmitnahme 12x (+62,1 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -75,13 +76,13 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.359, bester Grizzly 2 2.390, schwaechster 1.000.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.240, bester Python 2 1.640, schwaechster 1.000.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.014, bester Hermelin 2 1.097, schwaechster 999.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.019, bester Hermelin 2 1.136, schwaechster 997.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.556 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.859 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -102,6 +103,26 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 - 2026-12-21 13:00: Tiger 3 ersetzt Bison (1.000) - LONG Volumen(f=2.59), nur wenn auch VolaAusbruch(m=1.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg ohne, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-22 12:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 591 Trades gemacht: 149 richtig, 442 falsch. Ohne Filter staenden sie 7,859 schlechter da - der Filter hat bisher geschuetzt.
+
+- 2026-12-22 12:00 **Pelikan:** Ich liege vorn mit +100,2%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 5 richtige und 3 falsche Entscheidungen.
+
+- 2026-12-22 12:00 **Steinadler:** MIRA SHORT -18,5% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-22 12:00 **Habicht:** MIRA SHORT -18,5% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-22 12:00 **Hai:** MIRA SHORT -18,5% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-22 12:00 **Grizzly 2:** MIRA SHORT mit +3,4% (+51.71) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
+
+- 2026-12-22 12:00 **Pelikan:** MIRA SHORT mit +3,4% (+8.38) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
+
+- 2026-12-22 12:00 **Hermelin 2:** WIF SHORT mit +30,2% (+105.77) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-22 12:00 **Team:** Die Besten sind sich einig bei: ONDO SHORT (Gewicht 3.3: Wildkatze 2, Bueffel 2, Steinadler 2).
+
+- 2026-12-22 12:00 **Nachrichten-Check:** Neueste Meldung: "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-22 11:00 **Steinadler:** ONDO SHORT mit +50,8% (+101.83) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
@@ -142,23 +163,3 @@ Letzter Lauf 2026-12-21 13:00 UTC: 68.925 Rezepte getestet. 729 haben auch 2025-
 - 2026-12-22 04:00 **Markt-Check:** Fear & Greed 12 (extreme Angst): keine neuen Longs; Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs. Shorts und bestehende Positionen laufen weiter.
 
 - 2026-12-22 04:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin slips below $46k after $900M in weekly ETF outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-22 03:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.784 gut / 0.0 schlecht), Krake (1.521 gut / 0.673 schlecht), Mamba (1.521 gut / 0.941 schlecht).
-
-- 2026-12-22 03:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.784 gut / 0.0 schlecht), Krake (1.521 gut / 0.673 schlecht), Mamba (1.521 gut / 0.941 schlecht).
-
-- 2026-12-22 01:00 **Wildkatze 2:** ONDO SHORT mit +30,4% (+101.84) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-22 00:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 517 Trades gemacht: 134 richtig, 383 falsch. Ohne Filter staenden sie 6,186 schlechter da - der Filter hat bisher geschuetzt.
-
-- 2026-12-22 00:00 **Grizzly 2:** Ich liege vorn mit +142,8%. Mein Rezept: Ausbruch SHORT, Ausstieg ohne, 1 richtige und 2 falsche Entscheidungen.
-
-- 2026-12-22 00:00 **Team:** FET SHORT -0,8% (Team uneinig). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
-
-- 2026-12-22 00:00 **Team:** Die Besten sind sich einig bei: ONDO SHORT (Gewicht 6.0: Impala 2, Bueffel 2, Piranha 2, Steinadler 2), BTC SHORT (Gewicht 3.0: Impala 2, Piranha 2, Taipan 2), XRP SHORT (Gewicht 3.0: Impala 2, Piranha 2, Taipan 2).
-
-- 2026-12-22 00:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin slips below $46k after $900M in weekly ETF outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-21 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
-
-- 2026-12-21 21:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.808 gut / 0.0 schlecht), Krake (1.568 gut / 0.694 schlecht), Mamba (1.568 gut / 0.97 schlecht).
