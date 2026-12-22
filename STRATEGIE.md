@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 22.12.2026 16:58 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 22.12.2026 17:18 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -7,7 +7,7 @@ Stand 22.12.2026 16:58 - wird bei jedem Lauf automatisch neu geschrieben. Nur Sp
 
 Geschichte: 2018-24 +273,4 % pro Jahr, Pruefung 2025-26 +261,3 % pro Jahr, groesster Rueckgang -84,0 %, Trefferquote 40 % in der Pruefzeit.
 
-**Team-Bot Team:** Kontostand 1.010 (Start 1.000), 18 Trades, 6 richtig / 12 falsch, 1 offen. Hebel 2x, Risiko 8 % je Trade, hoechstens 100 % gleichzeitig. Echtgeld-Kriterien: 4 von 7 erfuellt.
+**Team-Bot Team:** Kontostand 1.009 (Start 1.000), 18 Trades, 6 richtig / 12 falsch, 1 offen. Hebel 2x, Risiko 8 % je Trade, hoechstens 100 % gleichzeitig. Echtgeld-Kriterien: 4 von 7 erfuellt.
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
@@ -76,13 +76,13 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.319, bester Python 2 1.875, schwaechster 1.000.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.294, bester Python 2 1.805, schwaechster 1.000.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.020, bester Hermelin 2 1.137, schwaechster 997.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.020, bester Hermelin 2 1.133, schwaechster 997.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.346 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.202 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -103,6 +103,18 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-21 13:00: Otter ersetzt Uhu (1.000) - LONG Marktphase(eff=0.2), nur wenn auch VolaAusbruch(m=1.5) zustimmt, 4-Std.-Kerzen, nur Phase auf/seit, Pause bei extremer Angst, Stop 3.3 ATR, Ausstieg TP5R, 1x Hebel, 12 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-22 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
+
+- 2026-12-22 16:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 545 Trades gemacht: 143 richtig, 402 falsch. Ohne Filter staenden sie 6,202 schlechter da - der Filter hat bisher geschuetzt.
+
+- 2026-12-22 16:00 **Pelikan:** Ich liege vorn mit +99,5%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 5 richtige und 3 falsche Entscheidungen.
+
+- 2026-12-22 16:00 **Team:** Die Besten sind sich einig bei: ONDO SHORT (Gewicht 3.3: Wildkatze 2, Bueffel 2, Steinadler 2).
+
+- 2026-12-22 16:00 **Markt-Check:** Fear & Greed 12 (extreme Angst): keine neuen Longs; Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs. Shorts und bestehende Positionen laufen weiter.
+
+- 2026-12-22 16:00 **Nachrichten-Check:** Neueste Meldung: "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-22 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
@@ -151,15 +163,3 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-22 11:00 **Pelikan:** ONDO SHORT mit +169,3% (+450.45) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-22 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
-
-- 2026-12-22 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
-
-- 2026-12-22 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
-
-- 2026-12-22 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 577 Trades gemacht: 143 richtig, 434 falsch. Ohne Filter staenden sie 6,348 schlechter da - der Filter hat bisher geschuetzt.
-
-- 2026-12-22 08:00 **Grizzly 2:** Ich liege vorn mit +166,9%. Mein Rezept: Ausbruch SHORT, Ausstieg ohne, 1 richtige und 2 falsche Entscheidungen.
-
-- 2026-12-22 08:00 **Adler 3:** STRK LONG -32,3% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
-
-- 2026-12-22 08:00 **Team:** Die Besten sind sich einig bei: ONDO SHORT (Gewicht 3.3: Wildkatze 2, Bueffel 2, Steinadler 2).
