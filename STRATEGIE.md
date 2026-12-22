@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 22.12.2026 16:18 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 22.12.2026 16:38 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -82,7 +82,7 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.020, bester Hermelin 2 1.137, schwaechster 997.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.348 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.346 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -103,6 +103,8 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-21 13:00: Otter ersetzt Uhu (1.000) - LONG Marktphase(eff=0.2), nur wenn auch VolaAusbruch(m=1.5) zustimmt, 4-Std.-Kerzen, nur Phase auf/seit, Pause bei extremer Angst, Stop 3.3 ATR, Ausstieg TP5R, 1x Hebel, 12 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-22 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
 - 2026-12-22 14:00 **Fuchs:** SOXSB SHORT -54,7% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
 
@@ -161,5 +163,3 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-22 08:00 **Team:** Die Besten sind sich einig bei: ONDO SHORT (Gewicht 3.3: Wildkatze 2, Bueffel 2, Steinadler 2).
 
 - 2026-12-22 08:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin slips below $46k after $900M in weekly ETF outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-22 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
