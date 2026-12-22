@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 22.12.2026 22:38 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 22.12.2026 22:58 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -108,6 +108,8 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 
 - 2026-12-22 21:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
+- 2026-12-22 21:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
+
 - 2026-12-22 21:00 **Fuchs:** TRX SHORT -0,2% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
 
 - 2026-12-22 21:00 **Habicht:** ZEC SHORT -26,4% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
@@ -163,5 +165,3 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-22 13:00 **Labor:** Yak ersetzt Otter 2 (+0,0%). Neues Rezept: LONG Ausbruch(n=41, m=12), nur wenn auch VolaAusbruch(m=1.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg ohne, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig. Geschichte: Training +294,0%/Jahr, Pruefung 2025-26 +110,3%/Jahr.
 
 - 2026-12-22 13:00 **Labor:** Rabe ersetzt Wiesel 2 (+0,0%). Neues Rezept: LONG MehrfachZeitrahmen(w=31), nur wenn auch Volumen(f=2.68) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 3.6 ATR, Ausstieg TP5R, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig. Geschichte: Training +227,3%/Jahr, Pruefung 2025-26 +161,2%/Jahr.
-
-- 2026-12-22 13:00 **Labor:** Panther 2 ersetzt Krake 2 (+0,0%). Neues Rezept: LONG VolaAusbruch(m=3.0), nur wenn auch MehrfachZeitrahmen(w=25) zustimmt, 4-Std.-Kerzen, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.4 ATR, Ausstieg ohne, 1x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +254,7%/Jahr, Pruefung 2025-26 +264,1%/Jahr.
