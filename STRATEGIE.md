@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 23.12.2026 23:59 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 24.12.2026 00:20 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -17,7 +17,7 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 
 - Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs
 
-- Gemeinsam gesperrt (7 von 10 Trades verloren): ZEC short, BTC short, LTC short
+- Gemeinsam gesperrt (7 von 10 Trades verloren): BTC short, LTC short
 
 - Florians Regel seit 22.12.: alle Arena-Bots ausser dem Team-Bot setzen 100 % Risiko je Trade, nehmen den Gewinn bei +1,5 x Stop-Abstand mit, sichern ab +1 x Stop-Abstand den Einstand und reinvestieren alles.
 
@@ -79,13 +79,13 @@ Letzter Lauf 2026-12-23 12:51 UTC: 51.968 Rezepte getestet. 454 haben auch 2025-
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 4 Bots, Ø 1.067, bester Python 2 1.266, schwaechster 1.000.
+- **Vollgas (100 % Risiko):** 4 Bots, Ø 1.071, bester Python 2 1.284, schwaechster 1.000.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.009, bester Yak 2 1.115, schwaechster 972.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.008, bester Yak 2 1.103, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.930 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.848 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
