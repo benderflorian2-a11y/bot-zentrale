@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 23.12.2026 08:59 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 23.12.2026 09:19 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -7,7 +7,7 @@ Stand 23.12.2026 08:59 - wird bei jedem Lauf automatisch neu geschrieben. Nur Sp
 
 Geschichte: 2018-24 +273,4 % pro Jahr, Pruefung 2025-26 +261,3 % pro Jahr, groesster Rueckgang -84,0 %, Trefferquote 40 % in der Pruefzeit.
 
-**Team-Bot Team:** Kontostand 1.008 (Start 1.000), 18 Trades, 6 richtig / 12 falsch, 1 offen. Hebel 2x, Risiko 8 % je Trade, hoechstens 100 % gleichzeitig. Echtgeld-Kriterien: 4 von 7 erfuellt.
+**Team-Bot Team:** Kontostand 1.005 (Start 1.000), 18 Trades, 6 richtig / 12 falsch, 1 offen. Hebel 2x, Risiko 8 % je Trade, hoechstens 100 % gleichzeitig. Echtgeld-Kriterien: 3 von 7 erfuellt.
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
@@ -35,9 +35,9 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 | Vollgas (100 % Risiko) | 10 | 50 % | +22,3 % | 63 |
 | Tagesbots | 1 | 100 % | +20,1 % | 18 |
 | Team-Bot | 18 | 33 % | +2,3 % | 12 |
-| Studien-Bots (4 Std.) | 81 | 38 % | -0,0 % | 259 |
+| Studien-Bots (4 Std.) | 83 | 37 % | -0,4 % | -83 |
 | Meme-Coin-Bots | 7 | 29 % | -1,0 % | 28 |
-| Labor-Rezepte | 25 | 16 % | -7,8 % | -248 |
+| Labor-Rezepte | 28 | 14 % | -7,4 % | -257 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
@@ -46,15 +46,16 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 | VolaAusbruch Short | 18 | 44 % | +12,8 % |
 | Ausbruch Short | 42 | 40 % | +10,8 % |
 | Team Short | 18 | 33 % | +2,3 % |
-| MehrfachZeitrahmen Short | 56 | 41 % | +0,9 % |
+| MehrfachZeitrahmen Short | 58 | 40 % | +0,3 % |
 | TrendMix Short | 12 | 25 % | -3,9 % |
-| MehrfachZeitrahmen Long | 6 | 0 % | -4,9 % |
+| MehrfachZeitrahmen Long | 8 | 0 % | -4,3 % |
+| TrendMix Long | 5 | 0 % | -25,9 % |
 
 Beste Coins: SOXSB +69,6 %, ONDO +56,0 %, NEAR +16,1 %, ETH +5,2 %, FET +0,9 %.
 
 Schwierigste Coins: DODO -34,7 %, MIRA -12,7 %, BNB -9,2 %, XRP -8,4 %, HBAR -7,9 %.
 
-Wie Trades enden: Signal weg 89x (+7,6 %), Stop 44x (-22,2 %), Team uneinig 17x (+3,6 %), Gewinnmitnahme 14x (+58,9 %).
+Wie Trades enden: Signal weg 94x (+6,7 %), Stop 44x (-22,2 %), Team uneinig 17x (+3,6 %), Gewinnmitnahme 14x (+58,9 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -78,13 +79,13 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.043, bester Python 2 1.511, schwaechster 705.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 991, bester Python 2 1.341, schwaechster 614.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.005, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.343 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.356 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -105,6 +106,20 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-21 13:00: Otter ersetzt Uhu (1.000) - LONG Marktphase(eff=0.2), nur wenn auch VolaAusbruch(m=1.5) zustimmt, 4-Std.-Kerzen, nur Phase auf/seit, Pause bei extremer Angst, Stop 3.3 ATR, Ausstieg TP5R, 1x Hebel, 12 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-23 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 701 Trades gemacht: 178 richtig, 523 falsch. Ohne Filter staenden sie 8,356 schlechter da - der Filter hat bisher geschuetzt.
+
+- 2026-12-23 08:00 **Pelikan:** Ich liege vorn mit +138,5%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 7 richtige und 3 falsche Entscheidungen.
+
+- 2026-12-23 08:00 **Adler 3:** FRAX LONG -7,6% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
+
+- 2026-12-23 08:00 **Specht:** SOXLB SHORT -16,2% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
+
+- 2026-12-23 08:00 **Steinadler:** SOXLB SHORT -16,2% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
+
+- 2026-12-23 08:00 **Team:** Die Besten sind sich einig bei: ONDO SHORT (Gewicht 3.3: Wildkatze 2, Steinadler 2, Bueffel 2).
+
+- 2026-12-23 08:00 **Nachrichten-Check:** Neueste Meldung: "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-23 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
@@ -151,17 +166,3 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-22 23:00 **Flamingo:** HBAR SHORT -43,0% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
 
 - 2026-12-22 23:00 **Piranha 2:** ZEC SHORT -54,7% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
-
-- 2026-12-22 23:00 **Alle:** Achtung: ZEC SHORT ist 24 Stunden fuer alle gesperrt - 7 unserer letzten 10 Trades dort waren Verluste.
-
-- 2026-12-22 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
-
-- 2026-12-22 22:00 **Steinadler:** ADA SHORT -16,2% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
-
-- 2026-12-22 22:00 **Hai:** ADA SHORT -16,2% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
-
-- 2026-12-22 22:00 **Hermelin 2:** TRUMP SHORT -22,7% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
-
-- 2026-12-22 22:00 **Hai:** HBAR SHORT mit +0,9% (+3.04) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
-
-- 2026-12-22 22:00 **Tapir 2:** PENGU SHORT mit +1,2% (+4.47) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
