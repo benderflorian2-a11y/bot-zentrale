@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 23.12.2026 10:59 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 23.12.2026 11:19 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -79,13 +79,13 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.020, bester Python 2 1.453, schwaechster 648.
+- **Vollgas (100 % Risiko):** 5 Bots, Ø 1.011, bester Python 2 1.414, schwaechster 642.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.004, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.830 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.615 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -106,6 +106,8 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-21 13:00: Otter ersetzt Uhu (1.000) - LONG Marktphase(eff=0.2), nur wenn auch VolaAusbruch(m=1.5) zustimmt, 4-Std.-Kerzen, nur Phase auf/seit, Pause bei extremer Angst, Stop 3.3 ATR, Ausstieg TP5R, 1x Hebel, 12 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-23 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
 - 2026-12-23 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
@@ -164,5 +166,3 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-23 00:00 **Alle:** Achtung: BTC SHORT ist 24 Stunden fuer alle gesperrt - 7 unserer letzten 10 Trades dort waren Verluste.
 
 - 2026-12-23 00:00 **Nachrichten-Check:** Neueste Meldung: "Crypto exchange Paribu halts withdrawals after hot wallet incident" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-22 23:00 **Habicht:** XRP SHORT -15,0% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
