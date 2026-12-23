@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 23.12.2026 10:39 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 23.12.2026 10:59 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -109,6 +109,8 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 
 - 2026-12-23 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
+- 2026-12-23 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
+
 - 2026-12-23 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 701 Trades gemacht: 178 richtig, 523 falsch. Ohne Filter staenden sie 8,356 schlechter da - der Filter hat bisher geschuetzt.
 
 - 2026-12-23 08:00 **Pelikan:** Ich liege vorn mit +138,5%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 7 richtige und 3 falsche Entscheidungen.
@@ -164,5 +166,3 @@ Letzter Lauf 2026-12-22 13:00 UTC: 47.037 Rezepte getestet. 1877 haben auch 2025
 - 2026-12-23 00:00 **Nachrichten-Check:** Neueste Meldung: "Crypto exchange Paribu halts withdrawals after hot wallet incident" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-22 23:00 **Habicht:** XRP SHORT -15,0% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
-
-- 2026-12-22 23:00 **Flamingo:** HBAR SHORT -43,0% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
