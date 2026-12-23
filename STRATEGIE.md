@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 23.12.2026 22:39 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 23.12.2026 22:59 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -109,6 +109,8 @@ Letzter Lauf 2026-12-23 12:51 UTC: 51.968 Rezepte getestet. 454 haben auch 2025-
 
 - 2026-12-23 21:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2026-12-23 21:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2026-12-23 20:00 **Pelikan:** Ich liege vorn mit +85,5%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 7 richtige und 3 falsche Entscheidungen.
 
 - 2026-12-23 20:00 **Bueffel 2:** ONDO SHORT -6,2% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
@@ -164,5 +166,3 @@ Letzter Lauf 2026-12-23 12:51 UTC: 51.968 Rezepte getestet. 454 haben auch 2025-
 - 2026-12-23 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
 - 2026-12-23 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
-
-- 2026-12-23 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 701 Trades gemacht: 178 richtig, 523 falsch. Ohne Filter staenden sie 8,356 schlechter da - der Filter hat bisher geschuetzt.
