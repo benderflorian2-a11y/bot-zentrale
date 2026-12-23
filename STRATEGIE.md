@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 23.12.2026 16:39 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 23.12.2026 16:59 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -109,6 +109,8 @@ Letzter Lauf 2026-12-23 12:51 UTC: 51.968 Rezepte getestet. 454 haben auch 2025-
 
 - 2026-12-23 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
+- 2026-12-23 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
+
 - 2026-12-23 15:00 **Impala:** HOME SHORT -54,7% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
 
 - 2026-12-23 15:00 **Hai 3:** HOME LONG mit +32,3% (+42.13) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
@@ -162,7 +164,5 @@ Letzter Lauf 2026-12-23 12:51 UTC: 51.968 Rezepte getestet. 454 haben auch 2025-
 - 2026-12-23 04:00 **Markt-Check:** Fear & Greed 10 (extreme Angst): keine neuen Longs; Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs. Shorts und bestehende Positionen laufen weiter.
 
 - 2026-12-23 04:00 **Nachrichten-Check:** Neueste Meldung: "Crypto exchange Paribu halts withdrawals after hot wallet incident" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-23 03:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
 
 - 2026-12-23 03:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
