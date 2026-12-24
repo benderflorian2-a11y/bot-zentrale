@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 24.12.2026 06:40 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 24.12.2026 07:00 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
