@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 24.12.2026 22:21 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 24.12.2026 22:41 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -106,6 +106,8 @@ Letzter Lauf 2026-12-24 12:55 UTC: 34.742 Rezepte getestet. 328 haben auch 2025-
 
 - 2026-12-24 21:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2026-12-24 21:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2026-12-24 20:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 872 Trades gemacht: 242 richtig, 630 falsch. Ohne Filter staenden sie 7,699 schlechter da - der Filter hat bisher geschuetzt.
 
 - 2026-12-24 20:00 **Pelikan:** Ich liege vorn mit +93,5%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 7 richtige und 4 falsche Entscheidungen.
@@ -159,7 +161,5 @@ Letzter Lauf 2026-12-24 12:55 UTC: 34.742 Rezepte getestet. 328 haben auch 2025-
 - 2026-12-24 12:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-24 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-24 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2026-12-24 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
