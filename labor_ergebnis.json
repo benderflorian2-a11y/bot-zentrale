@@ -1,8 +1,8 @@
 {
- "version": "2026-12-23 12:51",
- "generationen": 1409,
- "getestet": 51968,
- "geprueft": 454,
+ "version": "2026-12-24 12:55",
+ "generationen": 944,
+ "getestet": 34742,
+ "geprueft": 328,
  "minuten": 240,
  "training": "2018-01 bis 2024-12",
  "pruefung": "2025-01 bis heute",
@@ -146,7 +146,7 @@
   {
    "rezept": {
     "markt": "beide",
-    "offen": 30,
+    "offen": 50,
     "klasse": "Volumen",
     "p": {
      "f": 2.59
@@ -154,40 +154,86 @@
     "seite": "long",
     "kerze": "4h",
     "filter": {
+     "klasse": "TrendMix",
+     "p": {
+      "stop": 0.13
+     }
+    },
+    "phasen": [
+     "auf"
+    ],
+    "stop_atr": 3.9,
+    "ausstieg": "ohne",
+    "hebel": 5,
+    "risiko": 5
+   },
+   "id": "long|4h|Volumen|f=2.59|TrendMix:stop=0.13|auf|stop3.9|ohne|5x|5%|offen50%|markt-beide",
+   "train": {
+    "end": 10854234.49,
+    "jahr": 3.0257,
+    "dd": -0.8117,
+    "trades": 2135,
+    "pleite": false,
+    "treffer": 0.357
+   },
+   "test": {
+    "end": 7198.99,
+    "jahr": 2.0625,
+    "dd": -0.4815,
+    "trades": 570,
+    "pleite": false,
+    "treffer": 0.386
+   },
+   "robust": 2.0625,
+   "fit": 3.0257,
+   "geprueft": true,
+   "beschreibung": "LONG Volumen(f=2.59), nur wenn auch TrendMix(stop=0.13) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.9 ATR, Ausstieg ohne, 5x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "klasse": "Momentum",
+    "p": {
+     "l": 64
+    },
+    "seite": "long",
+    "kerze": "4h",
+    "filter": {
      "klasse": "VolaAusbruch",
      "p": {
-      "m": 1.0
+      "m": 1.71
      }
     },
     "phasen": [
      "auf"
     ],
     "stop_atr": 2.7,
-    "ausstieg": "ohne",
-    "hebel": 3,
-    "risiko": 3
+    "ausstieg": "Sichern",
+    "hebel": 5,
+    "risiko": 5,
+    "offen": 100,
+    "markt": "beide"
    },
-   "id": "long|4h|Volumen|f=2.59|VolaAusbruch:m=1.0|auf|stop2.7|ohne|3x|3%|offen30%|markt-beide",
+   "id": "long|4h|Momentum|l=64|VolaAusbruch:m=1.71|auf|stop2.7|Sichern|5x|5%|offen100%|markt-beide",
    "train": {
-    "end": 2591383.61,
-    "jahr": 2.248,
-    "dd": -0.6843,
-    "trades": 2007,
+    "end": 49279472.35,
+    "jahr": 4.0198,
+    "dd": -0.8024,
+    "trades": 1786,
     "pleite": false,
-    "treffer": 0.361
+    "treffer": 0.376
    },
    "test": {
-    "end": 7049.34,
-    "jahr": 2.0263,
-    "dd": -0.3656,
-    "trades": 536,
+    "end": 6717.37,
+    "jahr": 1.9815,
+    "dd": -0.7244,
+    "trades": 498,
     "pleite": false,
-    "treffer": 0.397
+    "treffer": 0.406
    },
-   "robust": 2.0263,
-   "fit": 2.248,
+   "robust": 1.9815,
+   "fit": 4.0198,
    "geprueft": true,
-   "beschreibung": "LONG Volumen(f=2.59), nur wenn auch VolaAusbruch(m=1.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg ohne, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig"
+   "beschreibung": "LONG Momentum(l=64), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern, 5x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig"
   },
   {
    "rezept": {
@@ -300,30 +346,123 @@
     "phasen": null,
     "stop_atr": 2.5,
     "ausstieg": "ohne",
-    "hebel": 3,
+    "hebel": 10,
     "risiko": 3
    },
-   "id": "long|4h|Momentum|l=250|Volumen:f=3.16|alle|stop2.5|ohne|3x|3%|offen30%|markt-btc",
+   "id": "long|4h|Momentum|l=250|Volumen:f=3.16|alle|stop2.5|ohne|10x|3%|offen30%|markt-btc",
    "train": {
-    "end": 1434734.54,
-    "jahr": 2.2474,
-    "dd": -0.6626,
-    "trades": 1924,
+    "end": 1063219.21,
+    "jahr": 2.0935,
+    "dd": -0.7447,
+    "trades": 1916,
     "pleite": false,
-    "treffer": 0.339
+    "treffer": 0.305
    },
    "test": {
-    "end": 4196.56,
-    "jahr": 1.2072,
-    "dd": -0.6255,
+    "end": 5211.21,
+    "jahr": 1.4875,
+    "dd": -0.6288,
     "trades": 649,
+    "pleite": false,
+    "treffer": 0.341
+   },
+   "robust": 1.4875,
+   "fit": 2.0935,
+   "geprueft": true,
+   "beschreibung": "LONG Momentum(l=250), nur wenn auch Volumen(f=3.16) zustimmt, 4-Std.-Kerzen, Pause wenn Bitcoin faellt, Stop 2.5 ATR, Ausstieg ohne, 10x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "markt": "btc",
+    "offen": 30,
+    "klasse": "TrendMix",
+    "p": {
+     "stop": 0.06
+    },
+    "seite": "long",
+    "kerze": "4h",
+    "filter": {
+     "klasse": "Volumen",
+     "p": {
+      "f": 3.0
+     }
+    },
+    "phasen": [
+     "auf"
+    ],
+    "stop_atr": 2.6,
+    "ausstieg": "Sichern2",
+    "hebel": 5,
+    "risiko": 3
+   },
+   "id": "long|4h|TrendMix|stop=0.06|Volumen:f=3.0|auf|stop2.6|Sichern2|5x|3%|offen30%|markt-btc",
+   "train": {
+    "end": 198254.93,
+    "jahr": 1.2726,
+    "dd": -0.6683,
+    "trades": 1791,
+    "pleite": false,
+    "treffer": 0.37
+   },
+   "test": {
+    "end": 5293.62,
+    "jahr": 1.6034,
+    "dd": -0.5224,
+    "trades": 519,
+    "pleite": false,
+    "treffer": 0.378
+   },
+   "robust": 1.2726,
+   "fit": 1.2726,
+   "geprueft": true,
+   "beschreibung": "LONG TrendMix(stop=0.06), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause wenn Bitcoin faellt, Stop 2.6 ATR, Ausstieg Sichern2, 5x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "markt": "angst",
+    "offen": 20,
+    "klasse": "Ausbruch",
+    "p": {
+     "n": 39,
+     "m": 18
+    },
+    "seite": "long",
+    "kerze": "4h",
+    "filter": {
+     "klasse": "Volumen",
+     "p": {
+      "f": 3.0
+     }
+    },
+    "phasen": [
+     "auf"
+    ],
+    "stop_atr": 1.7,
+    "ausstieg": "ohne",
+    "hebel": 5,
+    "risiko": 8
+   },
+   "id": "long|4h|Ausbruch|m=18,n=39|Volumen:f=3.0|auf|stop1.7|ohne|5x|8%|offen20%|markt-angst",
+   "train": {
+    "end": 1768113.51,
+    "jahr": 2.1915,
+    "dd": -0.8235,
+    "trades": 1628,
+    "pleite": false,
+    "treffer": 0.322
+   },
+   "test": {
+    "end": 3971.32,
+    "jahr": 1.212,
+    "dd": -0.7629,
+    "trades": 420,
     "pleite": false,
     "treffer": 0.348
    },
-   "robust": 1.2072,
-   "fit": 2.2474,
+   "robust": 1.212,
+   "fit": 2.1915,
    "geprueft": true,
-   "beschreibung": "LONG Momentum(l=250), nur wenn auch Volumen(f=3.16) zustimmt, 4-Std.-Kerzen, Pause wenn Bitcoin faellt, Stop 2.5 ATR, Ausstieg ohne, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig"
+   "beschreibung": "LONG Ausbruch(n=39, m=18), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 1.7 ATR, Ausstieg ohne, 5x Hebel, 8 % Risiko je Trade, hoechstens 20 % gleichzeitig"
   },
   {
    "rezept": {
@@ -371,97 +510,6 @@
    "fit": 2.9396,
    "geprueft": true,
    "beschreibung": "LONG Ausbruch(n=41, m=12), nur wenn auch VolaAusbruch(m=1.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg ohne, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig"
-  },
-  {
-   "rezept": {
-    "markt": null,
-    "offen": 100,
-    "klasse": "Momentum",
-    "p": {
-     "l": 250
-    },
-    "seite": "long",
-    "kerze": "4h",
-    "filter": {
-     "klasse": "VolaAusbruch",
-     "p": {
-      "m": 1.72
-     }
-    },
-    "phasen": null,
-    "stop_atr": 1.4,
-    "ausstieg": "ohne",
-    "hebel": 3,
-    "risiko": 1
-   },
-   "id": "long|4h|Momentum|l=250|VolaAusbruch:m=1.72|alle|stop1.4|ohne|3x|1%|offen100%|markt-None",
-   "train": {
-    "end": 213271.41,
-    "jahr": 1.2277,
-    "dd": -0.4792,
-    "trades": 2093,
-    "pleite": false,
-    "treffer": 0.31
-   },
-   "test": {
-    "end": 4118.04,
-    "jahr": 1.0928,
-    "dd": -0.4752,
-    "trades": 741,
-    "pleite": false,
-    "treffer": 0.332
-   },
-   "robust": 1.0928,
-   "fit": 1.2277,
-   "geprueft": true,
-   "beschreibung": "LONG Momentum(l=250), nur wenn auch VolaAusbruch(m=1.72) zustimmt, 4-Std.-Kerzen, Stop 1.4 ATR, Ausstieg ohne, 3x Hebel, 1 % Risiko je Trade, hoechstens 100 % gleichzeitig"
-  },
-  {
-   "rezept": {
-    "markt": "beide",
-    "offen": 30,
-    "klasse": "Ausbruch",
-    "p": {
-     "n": 26,
-     "m": 9
-    },
-    "seite": "long",
-    "kerze": "4h",
-    "filter": {
-     "klasse": "VolaAusbruch",
-     "p": {
-      "m": 1.12
-     }
-    },
-    "phasen": [
-     "auf"
-    ],
-    "stop_atr": 2.6,
-    "ausstieg": "ohne",
-    "hebel": 3,
-    "risiko": 3
-   },
-   "id": "long|4h|Ausbruch|m=9,n=26|VolaAusbruch:m=1.12|auf|stop2.6|ohne|3x|3%|offen30%|markt-beide",
-   "train": {
-    "end": 2197865.42,
-    "jahr": 2.1615,
-    "dd": -0.7956,
-    "trades": 2785,
-    "pleite": false,
-    "treffer": 0.352
-   },
-   "test": {
-    "end": 3252.2,
-    "jahr": 0.9264,
-    "dd": -0.4752,
-    "trades": 720,
-    "pleite": false,
-    "treffer": 0.367
-   },
-   "robust": 0.9264,
-   "fit": 2.1615,
-   "geprueft": true,
-   "beschreibung": "LONG Ausbruch(n=26, m=9), nur wenn auch VolaAusbruch(m=1.12) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig"
   },
   {
    "rezept": {
@@ -694,50 +742,6 @@
   },
   {
    "rezept": {
-    "markt": "angst",
-    "offen": 100,
-    "klasse": "MehrfachZeitrahmen",
-    "p": {
-     "w": 20
-    },
-    "seite": "long",
-    "kerze": "1d",
-    "filter": {
-     "klasse": "Ruecksetzer",
-     "p": {
-      "rsi": 23
-     }
-    },
-    "phasen": null,
-    "stop_atr": 1.6,
-    "ausstieg": "TP5R",
-    "hebel": 1,
-    "risiko": 20
-   },
-   "id": "long|1d|MehrfachZeitrahmen|w=20|Ruecksetzer:rsi=23|alle|stop1.6|TP5R|1x|20%|offen100%|markt-angst",
-   "train": {
-    "end": 13264.74,
-    "jahr": 0.6201,
-    "dd": -0.7134,
-    "trades": 141,
-    "pleite": false,
-    "treffer": 0.582
-   },
-   "test": {
-    "end": 2384.4,
-    "jahr": 0.6671,
-    "dd": -0.2802,
-    "trades": 31,
-    "pleite": false,
-    "treffer": 0.742
-   },
-   "robust": 0.6201,
-   "fit": 0.6201,
-   "geprueft": true,
-   "beschreibung": "LONG MehrfachZeitrahmen(w=20), nur wenn auch Ruecksetzer(rsi=23) zustimmt, Tageskerzen, Pause bei extremer Angst, Stop 1.6 ATR, Ausstieg TP5R, 1x Hebel, 20 % Risiko je Trade, hoechstens 100 % gleichzeitig"
-  },
-  {
-   "rezept": {
     "markt": null,
     "offen": 20,
     "klasse": "VolaAusbruch",
@@ -860,10 +864,10 @@
     "treffer": 0.32
    },
    "test": {
-    "end": 2231.19,
-    "jahr": 0.5349,
+    "end": 2193.24,
+    "jahr": 0.5196,
     "dd": -0.3446,
-    "trades": 2263,
+    "trades": 2266,
     "pleite": false,
     "treffer": 0.337
    },
