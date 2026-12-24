@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 24.12.2026 04:20 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 24.12.2026 04:40 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -83,7 +83,7 @@ Letzter Lauf 2026-12-23 12:51 UTC: 51.968 Rezepte getestet. 454 haben auch 2025-
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.006, bester Yak 2 1.080, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.654 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.602 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -104,6 +104,8 @@ Letzter Lauf 2026-12-23 12:51 UTC: 51.968 Rezepte getestet. 454 haben auch 2025-
 - 2026-12-22 13:00: Rabe ersetzt Wiesel 2 (1.000) - LONG MehrfachZeitrahmen(w=31), nur wenn auch Volumen(f=2.68) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 3.6 ATR, Ausstieg TP5R, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-24 03:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2026-12-24 00:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 812 Trades gemacht: 206 richtig, 606 falsch. Ohne Filter staenden sie 7,041 schlechter da - der Filter hat bisher geschuetzt.
 
@@ -162,5 +164,3 @@ Letzter Lauf 2026-12-23 12:51 UTC: 51.968 Rezepte getestet. 454 haben auch 2025-
 - 2026-12-23 12:00 **Labor:** Frettchen ersetzt Grizzly 2 (-37,0%). Neues Rezept: LONG Volumen(f=2.68), nur wenn auch TrendMix(stop=0.13) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 3.4 ATR, Ausstieg TP5R, 1x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +313,5%/Jahr, Pruefung 2025-26 +246,1%/Jahr.
 
 - 2026-12-23 12:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 709 Trades gemacht: 179 richtig, 530 falsch. Ohne Filter staenden sie 8,329 schlechter da - der Filter hat bisher geschuetzt.
-
-- 2026-12-23 12:00 **Pelikan:** Ich liege vorn mit +146,8%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 7 richtige und 3 falsche Entscheidungen.
