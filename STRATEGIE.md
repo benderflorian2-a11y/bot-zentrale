@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 24.12.2026 16:40 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 24.12.2026 17:00 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -32,9 +32,9 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 | Spieler (10x Hebel) | 24 | 46 % | +18,7 % | 293 |
 | Vollgas (100 % Risiko) | 5 | 60 % | +13,8 % | -308 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
-| Meme-Coin-Bots | 8 | 38 % | +0,2 % | 114 |
-| Studien-Bots (4 Std.) | 32 | 34 % | -0,9 % | 91 |
-| Labor-Rezepte | 25 | 24 % | -3,7 % | -166 |
+| Meme-Coin-Bots | 9 | 33 % | -0,9 % | 7 |
+| Studien-Bots (4 Std.) | 33 | 33 % | -1,2 % | 88 |
+| Labor-Rezepte | 26 | 23 % | -3,8 % | -249 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
@@ -43,16 +43,16 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 | Ausbruch Short | 21 | 43 % | +19,1 % |
 | VolaAusbruch Short | 21 | 38 % | +4,7 % |
 | MehrfachZeitrahmen Long | 5 | 20 % | +3,0 % |
-| MehrfachZeitrahmen Short | 24 | 42 % | +1,4 % |
 | Team Short | 19 | 32 % | +1,1 % |
-| TrendMix Short | 12 | 25 % | -3,9 % |
+| MehrfachZeitrahmen Short | 25 | 40 % | +1,0 % |
+| TrendMix Short | 13 | 23 % | -4,5 % |
 | TrendMix Long | 5 | 0 % | -25,9 % |
 
 Beste Coins: SOXSB +65,8 %, ONDO +35,5 %, NEAR +13,3 %, ZEC +2,5 %, FET -0,8 %.
 
 Schwierigste Coins: BNB -9,4 %, FET -0,8 %, ZEC +2,5 %, NEAR +13,3 %, ONDO +35,5 %.
 
-Wie Trades enden: Signal weg 52x (+8,1 %), Stop 31x (-24,0 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 12x (+58,6 %).
+Wie Trades enden: Signal weg 55x (+7,1 %), Stop 31x (-24,0 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 12x (+58,6 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -80,9 +80,9 @@ Letzter Lauf 2026-12-24 12:55 UTC: 34.742 Rezepte getestet. 328 haben auch 2025-
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.001, bester Hermelin 2 1.066, schwaechster 972.
+- **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.091 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 5.630 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -103,6 +103,22 @@ Letzter Lauf 2026-12-24 12:55 UTC: 34.742 Rezepte getestet. 328 haben auch 2025-
 - 2026-12-23 12:00: Kondor ersetzt Steinadler (876) - LONG Ausbruch(n=26, m=9), nur wenn auch VolaAusbruch(m=1.12) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-24 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
+- 2026-12-24 16:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 854 Trades gemacht: 242 richtig, 612 falsch. Ohne Filter staenden sie 5,630 schlechter da - der Filter hat bisher geschuetzt.
+
+- 2026-12-24 16:00 **Pelikan:** Ich liege vorn mit +57,5%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 7 richtige und 4 falsche Entscheidungen.
+
+- 2026-12-24 16:00 **Impala 2:** SNDKB SHORT -8,0% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-24 16:00 **Yak 2:** NEIRO SHORT -9,9% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-24 16:00 **Fuchs:** LINK SHORT -11,3% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-24 16:00 **Markt-Check:** Fear & Greed 13 (extreme Angst): keine neuen Longs. Shorts und bestehende Positionen laufen weiter.
+
+- 2026-12-24 16:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-24 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -147,19 +163,3 @@ Letzter Lauf 2026-12-24 12:55 UTC: 34.742 Rezepte getestet. 328 haben auch 2025-
 - 2026-12-24 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2026-12-24 04:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 816 Trades gemacht: 208 richtig, 608 falsch. Ohne Filter staenden sie 6,571 schlechter da - der Filter hat bisher geschuetzt.
-
-- 2026-12-24 04:00 **Pelikan:** Ich liege vorn mit +75,8%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 7 richtige und 4 falsche Entscheidungen.
-
-- 2026-12-24 04:00 **Impala 2:** ONDO SHORT -2,0% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
-
-- 2026-12-24 04:00 **Pelikan:** UNI SHORT -3,8% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
-
-- 2026-12-24 04:00 **Wildkatze 2:** ONDO SHORT -26,6% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
-
-- 2026-12-24 04:00 **Alle:** Achtung: UNI SHORT ist 24 Stunden fuer alle gesperrt - 7 unserer letzten 10 Trades dort waren Verluste.
-
-- 2026-12-24 04:00 **Markt-Check:** Fear & Greed 13 (extreme Angst): keine neuen Longs; Bitcoin faellt (20 Tage): keine neuen Altcoin-Longs. Shorts und bestehende Positionen laufen weiter.
-
-- 2026-12-24 04:00 **Nachrichten-Check:** Neueste Meldung: "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-24 03:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
