@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 24.12.2026 10:40 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 24.12.2026 11:00 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -107,6 +107,8 @@ Letzter Lauf 2026-12-23 12:51 UTC: 51.968 Rezepte getestet. 454 haben auch 2025-
 
 - 2026-12-24 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2026-12-24 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2026-12-24 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 824 Trades gemacht: 214 richtig, 610 falsch. Ohne Filter staenden sie 6,881 schlechter da - der Filter hat bisher geschuetzt.
 
 - 2026-12-24 08:00 **Pelikan:** Ich liege vorn mit +80,2%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 7 richtige und 4 falsche Entscheidungen.
@@ -162,5 +164,3 @@ Letzter Lauf 2026-12-23 12:51 UTC: 51.968 Rezepte getestet. 454 haben auch 2025-
 - 2026-12-23 20:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin trades near $47K as US inflation fuels rate hike expectations" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-23 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Wildkatze 2 (0.941 gut / 0.0 schlecht), Frettchen (0.715 gut / 0.0 schlecht), Krake (1.388 gut / 0.614 schlecht).
-
-- 2026-12-23 16:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 780 Trades gemacht: 189 richtig, 591 falsch. Ohne Filter staenden sie 7,168 schlechter da - der Filter hat bisher geschuetzt.
