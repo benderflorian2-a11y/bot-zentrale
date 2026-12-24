@@ -25,7 +25,7 @@ button{background:#1f6feb;color:#fff;border:0;border-radius:10px;padding:9px 14p
 button:active{background:#1858c4}pre{white-space:pre-wrap;font-size:12px}.blitz{animation:blitz 1s}@keyframes blitz{0%{background:#24324a}}
 </style></head><body>
 <div class="kopf"><h1>Bot-Zentrale</h1><button id="neu" onclick="aktualisieren()">&#x21bb; Aktualisieren</button></div>
-<div class="leise">Dauer-Arena &middot; 30 Krypto-Coins &middot; 1h/4h/Tag &middot; long + short mit Hebel &middot; NUR SPIELGELD &middot; Stand 24.12.2026 00:40</div>
+<div class="leise">Dauer-Arena &middot; 30 Krypto-Coins &middot; 1h/4h/Tag &middot; long + short mit Hebel &middot; NUR SPIELGELD &middot; Stand 24.12.2026 01:00</div>
 <p><a href="strategie.html" style="color:#9ecbff;font-weight:bold">&#128214; Strategie-Buch der Bots &ndash; alles, was sie zusammen wissen</a></p>
 <div class="live" id="live"><span class="punkt"></span>Live-Kurse werden geladen ...</div>
 <div class="karten"><div class='karte'><div class='leise'>Alle Bots zusammen</div><div class='gross' id='gesamt'>108.475</div><div id='gesamt_pz'><span class='plus'>+0,4 %</span></div></div><div class='karte'><div class='leise'>Bester Bot</div><div class='gross'>Pelikan</div><div>2.031 <span class='plus'>+103,1 %</span></div></div><div class='karte'><div class='leise'>Trades</div><div class='gross'>132</div><div class='leise'>36% Gewinner</div></div><div class='karte'><div class='leise'>Gestorben</div><div class='gross'>0</div><div class='leise'>Generation 58</div></div></div>
@@ -105,7 +105,7 @@ async function tick() {
     setze('gesamt', fmt(gesamt, 0)); setze('gesamt_pz', pz(gesamt / START - 1));
     document.getElementById('live').innerHTML = '<span class="punkt"></span>LIVE &middot; Kurse von ' + new Date().toLocaleTimeString('de-DE');
   } catch (x) { const l = document.getElementById('live'); l.style.background = '#3a2a12'; l.style.color = '#f0b44c';
-    l.innerHTML = 'Live-Kurse hier nicht erreichbar (kein Internet oder Vorschau blockiert) - Stand von 24.12.2026 00:40'; }
+    l.innerHTML = 'Live-Kurse hier nicht erreichbar (kein Internet oder Vorschau blockiert) - Stand von 24.12.2026 01:00'; }
 }
 async function aktualisieren() {
   const k = document.getElementById('neu'); k.textContent = 'Lade ...'; k.disabled = true;
