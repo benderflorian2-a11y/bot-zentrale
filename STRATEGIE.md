@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 25.12.2026 20:42 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 25.12.2026 21:02 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -79,7 +79,7 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.330 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.850 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -100,6 +100,12 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 - 2026-12-24 13:00: Dachs 2 ersetzt Falke 3 (901) - LONG Ausbruch(n=39, m=18), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 1.7 ATR, Ausstieg ohne, 5x Hebel, 8 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-25 20:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 942 Trades gemacht: 278 richtig, 664 falsch. Ohne Filter staenden sie 6,850 schlechter da - der Filter hat bisher geschuetzt.
+
+- 2026-12-25 20:00 **Adler 3:** Ich liege vorn mit +81,0%. Mein Rezept: TrendMix LONG, Ausstieg TP1.5R, 1 richtige und 5 falsche Entscheidungen.
+
+- 2026-12-25 20:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-25 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -154,9 +160,3 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 - 2026-12-25 08:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-25 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-25 04:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 895 Trades gemacht: 257 richtig, 638 falsch. Ohne Filter staenden sie 6,956 schlechter da - der Filter hat bisher geschuetzt.
-
-- 2026-12-25 04:00 **Adler 3:** Ich liege vorn mit +87,6%. Mein Rezept: TrendMix LONG, Ausstieg TP1.5R, 1 richtige und 5 falsche Entscheidungen.
-
-- 2026-12-25 04:00 **Markt-Check:** Fear & Greed 15 (extreme Angst): keine neuen Longs. Shorts und bestehende Positionen laufen weiter.
