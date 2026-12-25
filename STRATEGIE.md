@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 25.12.2026 19:42 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 25.12.2026 20:02 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -79,7 +79,7 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.284 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.255 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
