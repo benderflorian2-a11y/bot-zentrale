@@ -1,0 +1,49 @@
+2026-12-12 14:50  [PAPIER] Bot-Buch angelegt: 1000.00 USDT zugewiesen, vorhandene Coins bleiben unangetastet.
+2026-12-12 14:50  [PAPIER] BTCUSDT 46,962.88 | v5: Ziel 0% von max. 25.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-12 14:50  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-12 14:50  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-12 15:19  [PAPIER] BTCUSDT 46,962.88 | v5: Ziel 0% von max. 200.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-12 15:19  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-12 15:19  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-13 09:48  [PAPIER] BTCUSDT 47,625.38 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-13 09:48  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-13 09:48  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-14 15:50  [PAPIER] BTCUSDT 47,601.21 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-14 15:50  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-14 15:50  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-15 12:10  [PAPIER] BTCUSDT 45,740.22 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-15 12:10  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-15 12:10  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-16 09:11  [PAPIER] BTCUSDT 44,306.35 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-16 09:11  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-16 09:11  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-17 09:12  [PAPIER] BTCUSDT 44,038.03 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-17 09:12  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-17 09:12  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-17 18:32  ALARM: Starke Kursbewegung: +5.1% seit gestern (44,038.03 -> 46,262.38).
+2026-12-18 09:13  [PAPIER] BTCUSDT 44,843.37 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-18 09:13  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-18 09:13  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-19 08:33  ALARM: Starke Kursbewegung: +5.2% seit gestern (44,843.37 -> 47,169.70).
+2026-12-19 09:14  [PAPIER] BTCUSDT 45,741.63 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-19 09:14  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-19 09:14  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-20 09:15  [PAPIER] BTCUSDT 47,076.66 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-20 09:15  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-20 09:15  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-21 09:16  [PAPIER] BTCUSDT 46,442.97 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-21 09:16  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-21 09:16  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-22 09:17  [PAPIER] BTCUSDT 45,047.52 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-22 09:17  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-22 09:17  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-22 22:38  ALARM: Starke Kursbewegung: +5.9% seit gestern (45,047.52 -> 47,722.82).
+2026-12-23 01:38  ALARM: Starke Kursbewegung: +5.2% seit gestern (45,047.52 -> 47,408.84).
+2026-12-23 09:18  [PAPIER] BTCUSDT 48,033.77 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-23 09:18  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-23 09:18  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-24 09:19  [PAPIER] BTCUSDT 47,067.71 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-24 09:19  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-24 09:19  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
+2026-12-24 17:20  ALARM: Starke Kursbewegung: +5.8% seit gestern (47,067.71 -> 49,820.41).
+2026-12-25 03:20  ALARM: Starke Kursbewegung: +5.1% seit gestern (47,067.71 -> 49,448.45).
