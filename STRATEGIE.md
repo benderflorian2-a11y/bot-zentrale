@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 25.12.2026 04:41 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 25.12.2026 05:01 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -14,8 +14,6 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 ## Regeln, die gerade gelten
 
 - Fear & Greed 15 (extreme Angst): keine neuen Longs
-
-- Gemeinsam gesperrt (7 von 10 Trades verloren): UNI short
 
 - Florians Regel seit 22.12.: alle Arena-Bots ausser dem Team-Bot setzen 100 % Risiko je Trade, nehmen den Gewinn bei +1,5 x Stop-Abstand mit, sichern ab +1 x Stop-Abstand den Einstand und reinvestieren alles.
 
@@ -77,13 +75,13 @@ Letzter Lauf 2026-12-24 12:55 UTC: 34.742 Rezepte getestet. 328 haben auch 2025-
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 4 Bots, Ø 906, bester Barrakuda 2 1.000, schwaechster 623.
+- **Vollgas (100 % Risiko):** 4 Bots, Ø 910, bester Barrakuda 2 1.000, schwaechster 641.
 
 - **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.192 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.956 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -104,6 +102,16 @@ Letzter Lauf 2026-12-24 12:55 UTC: 34.742 Rezepte getestet. 328 haben auch 2025-
 - 2026-12-23 12:00: Kondor ersetzt Steinadler (876) - LONG Ausbruch(n=26, m=9), nur wenn auch VolaAusbruch(m=1.12) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 3x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-25 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
+- 2026-12-25 04:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 895 Trades gemacht: 257 richtig, 638 falsch. Ohne Filter staenden sie 6,956 schlechter da - der Filter hat bisher geschuetzt.
+
+- 2026-12-25 04:00 **Adler 3:** Ich liege vorn mit +87,6%. Mein Rezept: TrendMix LONG, Ausstieg TP1.5R, 1 richtige und 5 falsche Entscheidungen.
+
+- 2026-12-25 04:00 **Markt-Check:** Fear & Greed 15 (extreme Angst): keine neuen Longs. Shorts und bestehende Positionen laufen weiter.
+
+- 2026-12-25 04:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-25 03:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -154,13 +162,3 @@ Letzter Lauf 2026-12-24 12:55 UTC: 34.742 Rezepte getestet. 328 haben auch 2025-
 - 2026-12-24 16:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-24 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-24 15:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-24 15:00 **Python 2:** SNDKB SHORT -52,8% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
-
-- 2026-12-24 15:00 **Flamingo:** SNDKB SHORT -52,8% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
-
-- 2026-12-24 13:00 **Labor:** Dachs 2 ersetzt Falke 3 (-9,9%). Neues Rezept: LONG Ausbruch(n=39, m=18), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 1.7 ATR, Ausstieg ohne, 5x Hebel, 8 % Risiko je Trade, hoechstens 20 % gleichzeitig. Geschichte: Training +219,2%/Jahr, Pruefung 2025-26 +121,2%/Jahr.
-
-- 2026-12-24 13:00 **Labor:** Adler ersetzt Taipan 2 (-12,8%). Neues Rezept: LONG TrendMix(stop=0.06), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause wenn Bitcoin faellt, Stop 2.6 ATR, Ausstieg Sichern2, 5x Hebel, 3 % Risiko je Trade, hoechstens 30 % gleichzeitig. Geschichte: Training +127,3%/Jahr, Pruefung 2025-26 +160,3%/Jahr.
