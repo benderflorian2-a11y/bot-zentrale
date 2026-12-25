@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 25.12.2026 10:22 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 25.12.2026 10:42 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -105,6 +105,8 @@ Letzter Lauf 2026-12-24 12:55 UTC: 34.742 Rezepte getestet. 328 haben auch 2025-
 
 - 2026-12-25 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2026-12-25 09:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2026-12-25 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 904 Trades gemacht: 262 richtig, 642 falsch. Ohne Filter staenden sie 6,805 schlechter da - der Filter hat bisher geschuetzt.
 
 - 2026-12-25 08:00 **Adler 3:** Ich liege vorn mit +87,4%. Mein Rezept: TrendMix LONG, Ausstieg TP1.5R, 1 richtige und 5 falsche Entscheidungen.
@@ -160,5 +162,3 @@ Letzter Lauf 2026-12-24 12:55 UTC: 34.742 Rezepte getestet. 328 haben auch 2025-
 - 2026-12-24 16:00 **Pelikan:** Ich liege vorn mit +57,5%. Mein Rezept: Ausbruch SHORT, Ausstieg TP1.5R, 7 richtige und 4 falsche Entscheidungen.
 
 - 2026-12-24 16:00 **Impala 2:** SNDKB SHORT -8,0% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
-
-- 2026-12-24 16:00 **Yak 2:** NEIRO SHORT -9,9% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
