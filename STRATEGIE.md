@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 26.12.2026 11:27 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 26.12.2026 11:47 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -103,6 +103,8 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 
 - 2026-12-26 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2026-12-26 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2026-12-26 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 998 Trades gemacht: 289 richtig, 709 falsch. Ohne Filter staenden sie 7,811 schlechter da - der Filter hat bisher geschuetzt.
 
 - 2026-12-26 08:00 **Viper:** Ich liege vorn mit +80,6%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 1 richtige und 0 falsche Entscheidungen.
@@ -158,5 +160,3 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 - 2026-12-25 13:00 **Labor:** Falter ersetzt Kobra 3 (-3,9%). Neues Rezept: LONG TrendMix(stop=0.05), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.1 ATR, Ausstieg Sichern2, 5x Hebel, 3 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +156,5%/Jahr, Pruefung 2025-26 +127,2%/Jahr.
 
 - 2026-12-25 13:00 **Labor:** Kojote ersetzt Bueffel 2 (-4,6%). Neues Rezept: LONG MehrfachZeitrahmen(w=22), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +399,1%/Jahr, Pruefung 2025-26 +183,8%/Jahr.
-
-- 2026-12-25 13:00 **Labor:** Dachs ersetzt Impala 2 (-4,7%). Neues Rezept: LONG Momentum(l=60), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 3.4 ATR, Ausstieg TP5R, 3x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +388,0%/Jahr, Pruefung 2025-26 +199,8%/Jahr.
