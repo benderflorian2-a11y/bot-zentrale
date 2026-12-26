@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 26.12.2026 11:07 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 26.12.2026 11:27 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -79,7 +79,7 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.333 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.305 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -100,6 +100,8 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 - 2026-12-24 13:00: Dachs 2 ersetzt Falke 3 (901) - LONG Ausbruch(n=39, m=18), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 1.7 ATR, Ausstieg ohne, 5x Hebel, 8 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-26 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2026-12-26 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 998 Trades gemacht: 289 richtig, 709 falsch. Ohne Filter staenden sie 7,811 schlechter da - der Filter hat bisher geschuetzt.
 
@@ -158,5 +160,3 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 - 2026-12-25 13:00 **Labor:** Kojote ersetzt Bueffel 2 (-4,6%). Neues Rezept: LONG MehrfachZeitrahmen(w=22), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +399,1%/Jahr, Pruefung 2025-26 +183,8%/Jahr.
 
 - 2026-12-25 13:00 **Labor:** Dachs ersetzt Impala 2 (-4,7%). Neues Rezept: LONG Momentum(l=60), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 3.4 ATR, Ausstieg TP5R, 3x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +388,0%/Jahr, Pruefung 2025-26 +199,8%/Jahr.
-
-- 2026-12-25 13:00 **Labor:** Mamba ersetzt Hai 2 (-5,1%). Neues Rezept: LONG MehrfachZeitrahmen(w=18), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern, 2x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +392,8%/Jahr, Pruefung 2025-26 +206,7%/Jahr.
