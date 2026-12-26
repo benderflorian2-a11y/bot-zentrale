@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 26.12.2026 04:46 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 26.12.2026 05:07 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -79,7 +79,7 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.305 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.648 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -100,6 +100,12 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 - 2026-12-24 13:00: Dachs 2 ersetzt Falke 3 (901) - LONG Ausbruch(n=39, m=18), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 1.7 ATR, Ausstieg ohne, 5x Hebel, 8 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-26 04:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 975 Trades gemacht: 286 richtig, 689 falsch. Ohne Filter staenden sie 7,648 schlechter da - der Filter hat bisher geschuetzt.
+
+- 2026-12-26 04:00 **Adler 3:** Ich liege vorn mit +87,4%. Mein Rezept: TrendMix LONG, Ausstieg TP1.5R, 1 richtige und 5 falsche Entscheidungen.
+
+- 2026-12-26 04:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-26 01:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 948 Trades gemacht: 283 richtig, 665 falsch. Ohne Filter staenden sie 6,513 schlechter da - der Filter hat bisher geschuetzt.
 
@@ -154,9 +160,3 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 - 2026-12-25 12:00 **Pelikan:** PEPE SHORT -30,2% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
 
 - 2026-12-25 12:00 **Python 2:** SOXLB SHORT mit +5,5% (+32.94) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
-
-- 2026-12-25 12:00 **Flamingo:** SOXLB SHORT mit +5,5% (+23.56) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
-
-- 2026-12-25 12:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-25 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
