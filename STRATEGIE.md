@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 26.12.2026 17:07 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 26.12.2026 17:27 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -78,7 +78,7 @@ Letzter Lauf 2026-12-26 12:43 UTC: 54.660 Rezepte getestet. 2679 haben auch 2025
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.614 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.607 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -99,6 +99,8 @@ Letzter Lauf 2026-12-26 12:43 UTC: 54.660 Rezepte getestet. 2679 haben auch 2025
 - 2026-12-26 12:00: Waran ersetzt Lemur (958) - SHORT MehrfachZeitrahmen(w=10), 4-Std.-Kerzen, nur Phase ab, Stop 3.9 ATR, Ausstieg TP2R, 2x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-26 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2026-12-26 16:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1032 Trades gemacht: 327 richtig, 705 falsch. Ohne Filter staenden sie 8,614 schlechter da - der Filter hat bisher geschuetzt.
 
@@ -157,5 +159,3 @@ Letzter Lauf 2026-12-26 12:43 UTC: 54.660 Rezepte getestet. 2679 haben auch 2025
 - 2026-12-26 04:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-26 01:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 948 Trades gemacht: 283 richtig, 665 falsch. Ohne Filter staenden sie 6,513 schlechter da - der Filter hat bisher geschuetzt.
-
-- 2026-12-26 01:00 **Adler 3:** Ich liege vorn mit +94,3%. Mein Rezept: TrendMix LONG, Ausstieg TP1.5R, 1 richtige und 5 falsche Entscheidungen.
