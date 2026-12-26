@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 26.12.2026 08:47 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 26.12.2026 09:08 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -79,7 +79,7 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.931 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.811 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -100,6 +100,14 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 - 2026-12-24 13:00: Dachs 2 ersetzt Falke 3 (901) - LONG Ausbruch(n=39, m=18), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 1.7 ATR, Ausstieg ohne, 5x Hebel, 8 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-26 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 998 Trades gemacht: 289 richtig, 709 falsch. Ohne Filter staenden sie 7,811 schlechter da - der Filter hat bisher geschuetzt.
+
+- 2026-12-26 08:00 **Viper:** Ich liege vorn mit +80,6%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 1 richtige und 0 falsche Entscheidungen.
+
+- 2026-12-26 08:00 **Markt-Check:** Fear & Greed 15 (extreme Angst): keine neuen Longs. Shorts und bestehende Positionen laufen weiter.
+
+- 2026-12-26 08:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-26 05:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -152,11 +160,3 @@ Letzter Lauf 2026-12-25 13:05 UTC: 46.182 Rezepte getestet. 624 haben auch 2025-
 - 2026-12-25 13:00 **Labor:** Dachs ersetzt Impala 2 (-4,7%). Neues Rezept: LONG Momentum(l=60), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 3.4 ATR, Ausstieg TP5R, 3x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +388,0%/Jahr, Pruefung 2025-26 +199,8%/Jahr.
 
 - 2026-12-25 13:00 **Labor:** Mamba ersetzt Hai 2 (-5,1%). Neues Rezept: LONG MehrfachZeitrahmen(w=18), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern, 2x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +392,8%/Jahr, Pruefung 2025-26 +206,7%/Jahr.
-
-- 2026-12-25 13:00 **Labor:** Rochen ersetzt Hermelin (-6,5%). Neues Rezept: LONG Volumen(f=3.0), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +378,5%/Jahr, Pruefung 2025-26 +399,9%/Jahr.
-
-- 2026-12-25 13:00 **Labor:** Tarantel ersetzt Python 2 (-36,1%). Neues Rezept: LONG Volumen(f=3.0), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.3 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +579,4%/Jahr, Pruefung 2025-26 +420,3%/Jahr.
-
-- 2026-12-25 13:00 **Labor:** Krake ersetzt Flamingo (-54,3%). Neues Rezept: SHORT MehrfachZeitrahmen(w=10), Tageskerzen, Stop 1.2 ATR, Ausstieg Nachziehen, 2x Hebel, 5 % Risiko je Trade, hoechstens 30 % gleichzeitig. Geschichte: Training +40,4%/Jahr, Pruefung 2025-26 +107,7%/Jahr.
-
-- 2026-12-25 12:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 920 Trades gemacht: 274 richtig, 646 falsch. Ohne Filter staenden sie 5,864 schlechter da - der Filter hat bisher geschuetzt.
