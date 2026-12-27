@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 27.12.2026 08:48 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 27.12.2026 09:09 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -78,7 +78,7 @@ Letzter Lauf 2026-12-26 12:43 UTC: 54.660 Rezepte getestet. 2679 haben auch 2025
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.454 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.397 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -99,6 +99,14 @@ Letzter Lauf 2026-12-26 12:43 UTC: 54.660 Rezepte getestet. 2679 haben auch 2025
 - 2026-12-26 12:00: Waran ersetzt Lemur (958) - SHORT MehrfachZeitrahmen(w=10), 4-Std.-Kerzen, nur Phase ab, Stop 3.9 ATR, Ausstieg TP2R, 2x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-27 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1128 Trades gemacht: 364 richtig, 764 falsch. Ohne Filter staenden sie 9,397 schlechter da - der Filter hat bisher geschuetzt.
+
+- 2026-12-27 08:00 **Viper:** Ich liege vorn mit +107,8%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
+
+- 2026-12-27 08:00 **Markt-Check:** Fear & Greed 16 (extreme Angst): keine neuen Longs. Shorts und bestehende Positionen laufen weiter.
+
+- 2026-12-27 08:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-27 05:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -151,11 +159,3 @@ Letzter Lauf 2026-12-26 12:43 UTC: 54.660 Rezepte getestet. 2679 haben auch 2025
 - 2026-12-26 12:00 **Labor:** Luchs ersetzt Specht 2 (+0,0%). Neues Rezept: LONG Ausbruch(n=22, m=18), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern, 3x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +359,4%/Jahr, Pruefung 2025-26 +203,9%/Jahr.
 
 - 2026-12-26 12:00 **Labor:** Tiger ersetzt Falter 2 (+0,0%). Neues Rezept: LONG MehrfachZeitrahmen(w=16), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern, 2x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +377,1%/Jahr, Pruefung 2025-26 +207,1%/Jahr.
-
-- 2026-12-26 12:00 **Labor:** Falke ersetzt Hai 3 (-2,4%). Neues Rezept: LONG Momentum(l=47), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.3 ATR, Ausstieg ohne, 3x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig. Geschichte: Training +542,0%/Jahr, Pruefung 2025-26 +232,1%/Jahr.
-
-- 2026-12-26 12:00 **Labor:** Kobra ersetzt Kondor 2 (-2,7%). Neues Rezept: LONG MehrfachZeitrahmen(w=24), nur wenn auch VolaAusbruch(m=2.46) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +240,3%/Jahr, Pruefung 2025-26 +320,0%/Jahr.
-
-- 2026-12-26 12:00 **Labor:** Wolf ersetzt Steinadler 2 (-3,5%). Neues Rezept: LONG Momentum(l=64), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern2, 5x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +276,5%/Jahr, Pruefung 2025-26 +264,6%/Jahr.
-
-- 2026-12-26 12:00 **Labor:** Orca 2 ersetzt Wildkatze 2 (-4,0%). Neues Rezept: LONG Volumen(f=3.07), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.3 ATR, Ausstieg ohne, 5x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +482,5%/Jahr, Pruefung 2025-26 +413,6%/Jahr.
