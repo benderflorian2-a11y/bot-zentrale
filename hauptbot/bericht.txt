@@ -1,4 +1,4 @@
-WOCHENBERICHT 20.12.2026 - Strategie v5 (papier)
+WOCHENBERICHT 27.12.2026 - Strategie v5 (papier)
 Bot-Kapital: 1000.00 USDT | Woche: +0.0%
 Trades diese Woche: 0
 Status: aktiv
@@ -18,7 +18,7 @@ Status: aktiv
   Recovery Factor                       -
   Gebuehren gesamt                      0.00 USDT
   Gebuehren im Verhaeltnis zum Gewinn   Gewinn <= 0
-Nachrichten: 0 von 141 Pruefungen mit Kaufpause; letzte Gruende: keine
+Nachrichten: 0 von 184 Pruefungen mit Kaufpause; letzte Gruende: keine
 BUDGET (nur Bot-Kapital - manuelle Bestaende zaehlen nicht mit)
   Zugewiesen 1000.00 USDT | jetzt 1000.00 USDT (+0.00 USDT nach Gebuehren)
   Gebunden in BTC: 0.00 USDT | frei: 1000.00 USDT
