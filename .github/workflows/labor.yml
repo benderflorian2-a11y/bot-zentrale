@@ -21,11 +21,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
+      - name: Ideen von ChatGPT holen (nur wenn Secret OPENAI_API_KEY gesetzt)
+        run: python -u chatgpt_ideen.py
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       - run: python -u labor.py
       - name: Speichern
         run: |
           git config user.name "bot-zentrale"
           git config user.email "bot-zentrale@users.noreply.github.com"
-          git add labor_ergebnis.json
+          git add labor_ergebnis.json ideen_chatgpt.json 2>/dev/null || git add labor_ergebnis.json
           git commit -m "Labor-Lauf $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; sleep 10; done

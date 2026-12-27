@@ -118,6 +118,16 @@ def abschnitte(st, jetzt=None):
         lt.append("Noch kein Labor-Ergebnis.")
     s.append(("Strategie-Labor: die besten Rezepte", lt))
 
+    # 4b. Ideen von ChatGPT
+    cg = lab.get("chatgpt") or []
+    if cg:
+        ct = [f"ChatGPT ({cg[0].get('von', '?')}) hat am {lab.get('chatgpt_datum', '?')} UTC {len(cg)} Ideen geliefert, "
+              f"{sum(1 for x in cg if x['geprueft'])} haben den Labor-Test bestanden. Die besten kommen als Startpunkt "
+              f"in die Evolution."]
+        ct += [f"- {'BESTANDEN' if x['geprueft'] else 'durchgefallen'} (Training {_pz(x['train']['jahr'])}, Pruefung "
+               f"{_pz(x['test']['jahr'])}): {x['beschreibung']} - Idee: {x.get('begruendung', '')}" for x in cg[:10]]
+        s.append(("Ideen von ChatGPT", ct))
+
     # 5. Experimente
     ex = []
     for kat in ("Vollgas (100 % Risiko)", "Scalper (Stundenkerzen)", "Meme-Coin-Bots"):

@@ -377,6 +377,21 @@ def main():
     kerzen = kerzen_laden(os.environ.get("LABOR_CACHE"))
     rechner = Rechner(kerzen, angst_laden())
     seeds = arena_seeds(os.path.join(os.path.dirname(DATEI), "zustand.json"))
+    try:                                                         # Ideen von ChatGPT: zuerst einzeln pruefen
+        ideen = json.load(open(os.path.join(os.path.dirname(DATEI), "ideen_chatgpt.json"), encoding="utf-8"))
+    except Exception:
+        ideen = {}
+    chatgpt = []
+    for x in ideen.get("ideen", []):
+        try:
+            e = bewerten(rechner, x["rezept"])
+            chatgpt.append({**e, "beschreibung": beschreibung(x["rezept"]), "begruendung": x.get("begruendung", ""),
+                            "von": ideen.get("modell")})
+            seeds.insert(0, x["rezept"])
+        except Exception as fehler:
+            print("ChatGPT-Idee nicht pruefbar:", fehler)
+    if chatgpt:
+        print(f"ChatGPT-Ideen: {sum(1 for c in chatgpt if c['geprueft'])} von {len(chatgpt)} bestanden", flush=True)
     print(f"{len(seeds)} Start-Rezepte aus Arena und Vorwoche", flush=True)
     archiv, gens = evolution(rechner, seeds, minuten - (time.time() - t0) / 60,
                              seed=int(time.time()), log=lambda s: print(s, flush=True))
@@ -395,7 +410,8 @@ def main():
     rezepte.sort(key=lambda e: -e["robust"])
     erg = {"version": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "generationen": gens,
            "getestet": len(archiv), "geprueft": len(gut), "minuten": round((time.time() - t0) / 60),
-           "training": "2018-01 bis 2024-12", "pruefung": "2025-01 bis heute", "rezepte": rezepte}
+           "training": "2018-01 bis 2024-12", "pruefung": "2025-01 bis heute", "rezepte": rezepte,
+           "chatgpt": sorted(chatgpt, key=lambda e: -e["robust"]), "chatgpt_datum": ideen.get("datum")}
     with open(DATEI + ".tmp", "w", encoding="utf-8") as f:
         json.dump(erg, f, ensure_ascii=False, indent=1)
     os.replace(DATEI + ".tmp", DATEI)

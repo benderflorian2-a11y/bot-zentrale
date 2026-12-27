@@ -37,7 +37,12 @@ def signale(klasse, p, kz, short):
     d = Daten(k["t"], k["c"], k["o"], k["h"], k["l"], k["v"], 365 * 24)
     s = sb.__dict__[klasse](**p)
     s.vorbereiten(d)
-    return [s.signal(i)[0] > 0 for i in range(len(d))]
+    def an(i):
+        try:
+            return s.signal(i)[0] > 0
+        except TypeError:                      # Indikator fuer lange Fenster noch nicht berechnet (Anlaufphase)
+            return False
+    return [an(i) for i in range(len(d))]
 
 def simulieren(kz, drin, seite, hebel, stop_atr, tp_r, nachziehen, sichern=None, kerze_std=None):
     """Gibt Liste (phase, R-Ergebnis) je Trade zurueck. kerze_std: Stunden je Kerze (4 oder 24)."""
