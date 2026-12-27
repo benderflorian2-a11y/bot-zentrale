@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 27.12.2026 15:48 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 27.12.2026 16:08 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -33,7 +33,9 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 
 ## Regeln, die gerade gelten
 
-- Fear & Greed 16 (extreme Angst): keine neuen Longs
+- Fear & Greed 16 (extreme Angst): keine neuen Longs (gilt nur noch fuer die Firma)
+
+- Seit 27.12.: Die Arena-Bots handeln auch bei extremer Angst und fallendem Bitcoin, um Erfahrung zu sammeln. Nur die Firma behaelt die im Labor getesteten Marktpausen.
 
 - Florians Regel seit 22.12.: alle Arena-Bots ausser dem Team-Bot setzen 100 % Risiko je Trade, nehmen den Gewinn bei +1,5 x Stop-Abstand mit, sichern ab +1 x Stop-Abstand den Einstand und reinvestieren alles.
 
@@ -93,11 +95,11 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 
 - **Vollgas (100 % Risiko):** 3 Bots, Ø 1.000, bester Barrakuda 2 1.000, schwaechster 1.000.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.000, bester Viper 2 1.000, schwaechster 1.000.
+- **Scalper (Stundenkerzen):** 4 Bots, Ø 997, bester Viper 2 997, schwaechster 997.
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.790 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.601 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
