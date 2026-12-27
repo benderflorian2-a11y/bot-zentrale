@@ -77,7 +77,9 @@ def abschnitte(st, jetzt=None):
     if sperren:
         regeln.append("- Gemeinsam gesperrt (7 von 10 Trades verloren): " + ", ".join(
             k.replace("USDT", "").replace("|", " ") for k in sperren))
-    regeln += ["- Florians Regel seit 22.12.: alle Arena-Bots ausser dem Team-Bot setzen 100 % Risiko je Trade, "
+    regeln += ["- Seit 27.12.: Die Arena-Bots handeln auch bei extremer Angst und fallendem Bitcoin, um Erfahrung zu "
+               "sammeln. Nur die Firma behaelt die im Labor getesteten Marktpausen.",
+               "- Florians Regel seit 22.12.: alle Arena-Bots ausser dem Team-Bot setzen 100 % Risiko je Trade, "
                "nehmen den Gewinn bei +1,5 x Stop-Abstand mit, sichern ab +1 x Stop-Abstand den Einstand und "
                "reinvestieren alles.",
                "- Stop-Loss ist Pflicht und liegt immer vor der Liquidation.",

@@ -332,11 +332,16 @@ def bot_drin(b, asset, kz, signale):
     return sig(b["klasse"], b["p"]) and (not f or sig(f["klasse"], f["p"]))
 
 NEWS_SPERRE = set()      # je Lauf: Richtungen, die allein wegen Nachrichten pausiert sind
+# Florian 27.12.: Arena-Bots handeln auch bei Angst und fallendem Bitcoin (Erfahrung sammeln). Nur die Firma
+# behaelt die im Labor getesteten Marktpausen. Nachrichten koennen weiterhin neue Einstiege pausieren.
+ARENA_OHNE_ANGST = True
 
 def markt_gesperrt(b, asset, nachrichten_sperre, alt_long_sperre):
     """Marktfilter. Labor-Rezepte mit eigenem Markt-Gen entscheiden selbst (im Labor 2018-26 getestet):
     None = keine Pause, angst / btc / beide = Long-Pause bei extremer Angst / fallendem Bitcoin.
     Nachrichten pausieren immer."""
+    if ARENA_OHNE_ANGST and not b.get("firma"):
+        return b["seite"] in nachrichten_sperre                  # Arena bekommt hier nur die Nachrichten-Sperre
     r = b.get("rezept")
     if not r or "markt" not in r:
         return b["seite"] in nachrichten_sperre or (alt_long_sperre and b["seite"] == "long" and asset != "BTCUSDT")
@@ -505,6 +510,7 @@ def firma_aufbauen(a, lab, jetzt, stunde, start=1000.0):
         b["risiko"] = FIRMA_RISIKO * n                           # = 0,5 % des ganzen Firmenkontos je Trade
         b["offen"] = FIRMA_OFFEN                                 # je Abteilung hoechstens 10 % ihres Budgets
         b["spitzname"] = f"Abteilung {i + 1}"
+        b["firma"] = True
         b["beschreibung"] = e.get("beschreibung", "")
         b["labor"] = {"train": e["train"]["jahr"], "test": e["test"]["jahr"],
                       "dd": min(e["train"]["dd"], e["test"]["dd"])}
@@ -520,6 +526,7 @@ def firma_lauf(a, kerzen, kerzen_1d, kerzen_1h, signale, gesperrt, zeugnis, sper
     if not f:
         return
     for b in f["abteilungen"]:
+        b["firma"] = True
         for asset in list(b["pos"]):                           # stuendliche Ueberwachung
             if kerzen_1h.get(asset):
                 try:
@@ -938,7 +945,8 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
         a["btc_jetzt"] = btc["c"][-1]
         a.setdefault("btc_start", btc["c"][-1])
     a["marktwissen"] = {"fng": (markt or {}).get("fng"), "fng_text": (markt or {}).get("fng_text"),
-                        "funding": (markt or {}).get("funding", {}), "gruende": markt_gruende}
+                        "funding": (markt or {}).get("funding", {}),
+                        "gruende": [g_ + (" (gilt nur noch fuer die Firma)" if ARENA_OHNE_ANGST else "") for g_ in markt_gruende]}
     if nachrichten:
         a["markt"] = {"zeit": nachrichten.get("zeit"), "kauf_erlaubt": nachrichten.get("kauf_erlaubt"),
                       "sperre": sorted(sperre_news), "gruende": nachrichten.get("gruende", [])[:3],
@@ -953,7 +961,8 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
                  f"{top[0].get('status', '?')}). " + (f"Wegen Nachrichten: neue {' und '.join(sorted(s.upper() for s in sperre_news))}-Einstiege pausiert."
                                                      if sperre_news else "Die Nachrichten geben keinen Grund zur Sperre."), "news")
     if markt_gruende and neu_4h and a["laeufe"] % 3 == 0:
-        chat(a, zeit_, "Markt-Check", "; ".join(markt_gruende) + ". Shorts und bestehende Positionen laufen weiter.", "news")
+        chat(a, zeit_, "Markt-Check", "; ".join(markt_gruende) + (". Die Arena-Bots handeln trotzdem (Erfahrung sammeln), "
+             "nur die Firma pausiert ihre Longs." if ARENA_OHNE_ANGST else ". Shorts und bestehende Positionen laufen weiter."), "news")
     neue_trades = []
     def neue_von(b, vorher):
         return b["trades"][len(b["trades"]) - min(b["anzahl_trades"] - vorher, len(b["trades"])):]
@@ -986,9 +995,10 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
             continue
         vorher = b["anzahl_trades"]
         kz_ = {"1d": kerzen_1d, "1h": kerzen_1h}.get(iv, kerzen)
-        stundenlauf_bot(b, kz_, signale, fb, set(g["gesperrt_bis"]), zeugnis, sperre_n, alt_long_sperre)
+        stundenlauf_bot(b, kz_, signale, fb, set(g["gesperrt_bis"]), zeugnis,
+                        set(sperre_news) if ARENA_OHNE_ANGST else sperre_n, False if ARENA_OHNE_ANGST else alt_long_sperre)
         neue_trades += [(b, t) for t in neue_von(b, vorher)]
-        if b["seite"] == "long":
+        if b["seite"] == "long" and not ARENA_OHNE_ANGST:
             schatten_lauf(b, kz_, signale, set(g["gesperrt_bis"]), zeugnis)
     def gemeinsam_buchen(trades):
         for b, t in trades:
@@ -1002,7 +1012,8 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
                 chat(a, zeit_, "Alle", f"Achtung: {schl.replace('USDT|', ' ').upper()} ist 24 Stunden fuer alle gesperrt - "
                      f"{GEMEINSAM_VERLUSTE} unserer letzten {GEMEINSAM_N} Trades dort waren Verluste.", "sperre")
     gemeinsam_buchen(neue_trades)
-    stimmen = team_stimmen(a, kerzen, signale, zeugnis, sperre_n, set(g["gesperrt_bis"]), alt_long_sperre,
+    stimmen = team_stimmen(a, kerzen, signale, zeugnis, set(sperre_news) if ARENA_OHNE_ANGST else sperre_n,
+                           set(g["gesperrt_bis"]), False if ARENA_OHNE_ANGST else alt_long_sperre,
                            kerzen_1d) if neu_4h else {}
     for b in [b for b in a["bots"] if b.get("team") and neu_4h]:
         vorher = b["anzahl_trades"]

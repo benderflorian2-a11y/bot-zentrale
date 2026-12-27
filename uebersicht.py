@@ -354,59 +354,104 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
     except Exception:
         jetzt = dt.datetime.now().strftime("%d.%m.%Y %H:%M")
     aktiv = sum(1 for b in bots if b["pos"])
+    rang = sorted((b for b in bots if not b.get("team")), key=lambda b: -b["wert"] / b["start"])[:5]
+    titel_kat = dict((k, t) for k, t, _ in KATEGORIEN)
+    rang_html = "".join(
+        f"<div class='rang'><span class='platz'>{i + 1}</span><span class='rn'><b>{e(b.get('spitzname', '?'))}</b>"
+        f"<br><span class='leise'>{e(titel_kat.get(kategorie(b), ''))} &middot; {'Long' if b['seite'] == 'long' else 'Short'}"
+        f" {b['hebel']}x</span></span><span class='r'><b>{_zahl(b['wert'])}</b><br>{_pz(b['wert'] / b['start'] - 1)}</span></div>"
+        for i, b in enumerate(rang))
+    fi_ = a.get("firma") or {}
+    firma_kurz = (f"<div class='hero2'><div><div class='leise'>Die Firma</div><div class='gross'>{_zahl(fi_.get('wert', 0))}</div>"
+                  f"{_pz(fi_.get('wert', 0) / fi_['start'] - 1) if fi_.get('start') else ''}</div><div class='r leise'>"
+                  f"{len(fi_.get('abteilungen', []))} Abteilungen<br>"
+                  f"{sum(len(x['pos']) for x in fi_.get('abteilungen', []))} Positionen offen</div></div>") if fi_ else ""
+    mw_ = a.get("marktwissen") or {}
+    lage = ("<div class='lage'><b>Marktlage:</b> " + (" &middot; ".join(e(g_) for g_ in mw_.get("gruende", [])[:2])
+            or f"Fear &amp; Greed {mw_.get('fng', '?')}, keine Marktsperre") + "</div>")
     seite = f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bot-Zentrale</title><style>
-*{{box-sizing:border-box}}body{{font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;margin:0 auto;padding:14px;max-width:980px}}
-h1{{font-size:22px;margin:0}}h2{{font-size:16px;margin:24px 0 8px;color:#9ecbff}}
-.leise{{color:#8b949e;font-size:12.5px}}.live{{display:inline-block;background:#1f2a1f;color:#3ddc84;border-radius:20px;padding:3px 10px;font-size:12px;margin-top:6px}}
+*{{box-sizing:border-box}}body{{font-family:system-ui,-apple-system,sans-serif;background:#0b0f14;color:#e6edf3;margin:0 auto;padding:0 12px 40px;max-width:980px}}
+header{{background:linear-gradient(135deg,#132033,#0b0f14 70%);margin:0 -12px;padding:16px 14px 12px;border-bottom:1px solid #1d2733}}
+h1{{font-size:22px;margin:0;letter-spacing:.3px}}h2{{font-size:16px;margin:22px 0 8px;color:#9ecbff}}
+.leise{{color:#8b949e;font-size:12.5px}}.live{{display:inline-block;background:#12261b;color:#3ddc84;border-radius:20px;padding:3px 10px;font-size:12px;margin-top:8px}}
 .punkt{{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:6px;animation:blink 1.6s infinite}}
 @keyframes blink{{50%{{opacity:.25}}}}
-.karten{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}}
-.karte,.bot{{background:#161b22;border:1px solid #21262d;border-radius:12px;padding:12px}}.gross{{font-size:23px;font-weight:700;margin:4px 0}}
+nav{{position:sticky;top:0;z-index:5;background:#0b0f14ee;backdrop-filter:blur(6px);display:flex;gap:6px;overflow-x:auto;margin:0 -12px;padding:10px 12px;border-bottom:1px solid #1d2733}}
+nav a{{flex:0 0 auto;color:#c9d1d9;text-decoration:none;font-size:14px;font-weight:600;padding:7px 13px;border-radius:20px;background:#151b23}}
+nav a.an{{background:#1f6feb;color:#fff}}.seite{{display:none}}.seite.an{{display:block}}
+.karten{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}}
+.karte,.bot{{background:#151b23;border:1px solid #1f2933;border-radius:14px;padding:12px}}.gross{{font-size:24px;font-weight:700;margin:4px 0}}
+.hero2{{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#1a2a44,#151b23);border:1px solid #1f6feb55;border-radius:14px;padding:14px;margin-top:12px}}
+.lage{{background:#151b23;border:1px solid #1f2933;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13.5px}}
+.rang{{display:flex;align-items:center;gap:10px;background:#151b23;border:1px solid #1f2933;border-radius:12px;padding:9px 12px;margin-bottom:6px}}
+.platz{{width:26px;height:26px;border-radius:50%;background:#1f6feb33;color:#9ecbff;display:flex;align-items:center;justify-content:center;font-weight:700}}.rn{{flex:1}}
 .bots{{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}}
 .kopf{{display:flex;justify-content:space-between;align-items:center}}.name{{font-size:19px;font-weight:700}}
 .wert{{font-size:18px;font-weight:600;margin:8px 0 6px}}
 .tag{{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px}}.tag.long{{background:#12361f;color:#3ddc84}}.tag.short{{background:#3d1517;color:#ff6b6b}}
 .balken{{background:#21262d;height:5px;border-radius:3px;margin-bottom:6px}}.balken div{{background:#9ecbff;height:5px;border-radius:3px;min-width:2px}}
 .chips{{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}}.chip{{background:#21262d;border-radius:6px;padding:2px 7px;font-size:12.5px;font-weight:600}}
-.zeile{{display:flex;justify-content:space-between;gap:10px;background:#161b22;border:1px solid #21262d;border-radius:10px;padding:9px 11px;margin-bottom:6px}}
+.zeile{{display:flex;justify-content:space-between;gap:10px;background:#151b23;border:1px solid #1f2933;border-radius:10px;padding:9px 11px;margin-bottom:6px}}
 .r{{text-align:right;white-space:nowrap}}.plus{{color:#3ddc84;font-weight:600}}.minus{{color:#ff6b6b;font-weight:600}}
 .tab{{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}}.tab th,.tab td{{padding:6px 5px;border-bottom:1px solid #21262d;text-align:left}}
-.tab th{{color:#8b949e;font-weight:600}}.scroll{{overflow-x:auto}}.liste{{margin:0 0 8px 18px;padding:0;font-size:13px;line-height:1.6}}.reife{{background:#161b22;border:1px solid #1f6feb;border-radius:12px;padding:12px;font-size:14px;line-height:1.7}}
-.msg{{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:8px 11px;margin-bottom:6px;font-size:13.5px}}
-.msg.team{{border-color:#1f6feb}}.msg.news{{border-color:#8b949e}}.msg.tod{{border-color:#ff6b6b}}.feed{{max-height:460px;overflow-y:auto}}.tot{{background:#161b22;border-left:3px solid #ff6b6b;border-radius:8px;padding:10px;margin-bottom:8px;font-size:13px;line-height:1.5}}
-.kurve{{width:100%;height:auto;background:#161b22;border-radius:12px}}.null{{stroke:#8b949e;stroke-dasharray:4 4}}
-details{{background:#161b22;border-radius:10px;padding:10px;margin-top:8px}}summary{{cursor:pointer;color:#9ecbff}}
+.tab th{{color:#8b949e;font-weight:600}}.scroll{{overflow-x:auto}}.liste{{margin:0 0 8px 18px;padding:0;font-size:13px;line-height:1.6}}.reife{{background:#151b23;border:1px solid #1f6feb;border-radius:12px;padding:12px;font-size:14px;line-height:1.7}}
+.msg{{background:#151b23;border:1px solid #1f2933;border-radius:10px;padding:8px 11px;margin-bottom:6px;font-size:13.5px}}
+.msg.team{{border-color:#1f6feb}}.msg.news{{border-color:#8b949e}}.msg.tod{{border-color:#ff6b6b}}.feed{{max-height:520px;overflow-y:auto}}.tot{{background:#151b23;border-left:3px solid #ff6b6b;border-radius:8px;padding:10px;margin-bottom:8px;font-size:13px;line-height:1.5}}
+.kurve{{width:100%;height:auto;background:#151b23;border-radius:12px}}.null{{stroke:#8b949e;stroke-dasharray:4 4}}
+details{{background:#151b23;border:1px solid #1f2933;border-radius:12px;padding:10px;margin-top:8px}}summary{{cursor:pointer;color:#9ecbff;font-size:14.5px}}
+ul,ol{{padding-left:20px;line-height:1.55;font-size:13.5px}}
 button{{background:#1f6feb;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer}}
 button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.blitz{{animation:blitz 1s}}@keyframes blitz{{0%{{background:#24324a}}}}
+a.buch{{display:block;background:#151b23;border:1px solid #1f2933;border-radius:12px;padding:11px 12px;color:#9ecbff;text-decoration:none;font-weight:600;margin-top:10px}}
 </style></head><body>
-<div class="kopf"><h1>Bot-Zentrale</h1><button id="neu" onclick="aktualisieren()">&#x21bb; Aktualisieren</button></div>
-<div class="leise">Dauer-Arena &middot; {len(a.get('coins', []))} Krypto-Coins &middot; 1h/4h/Tag &middot; long + short mit Hebel &middot; NUR SPIELGELD &middot; Stand {jetzt}</div>
-<p><a href="strategie.html" style="color:#9ecbff;font-weight:bold">&#128214; Strategie-Buch der Bots &ndash; alles, was sie zusammen wissen</a></p>
-<div class="live" id="live"><span class="punkt"></span>Live-Kurse werden geladen ...</div>
+<header><div class="kopf"><h1>&#129302; Bot-Zentrale</h1><button id="neu" onclick="aktualisieren()">&#x21bb; Neu laden</button></div>
+<div class="leise">NUR SPIELGELD &middot; {len(a.get('coins', []))} Coins + Memes &middot; Stand {jetzt}</div>
+<div class="live" id="live"><span class="punkt"></span>Live-Kurse werden geladen ...</div></header>
+<nav id="nav"><a href="#start">&Uuml;berblick</a><a href="#bots">Bots</a><a href="#firma">Firma</a><a href="#labor">Labor &amp; Team</a><a href="#chat">Gespr&auml;ch</a><a href="#mehr">Mehr</a></nav>
+
+<section class="seite" id="s-start">
 <div class="karten">{karten}</div>
+{firma_kurz}
+{lage}
+<h2>Rangliste</h2>{rang_html}
+<h2>Verlauf</h2>{_kurve(_verlauf(os.path.join(ordner, 'dauer_verlauf.csv')))}
+<a class="buch" href="strategie.html">&#128214; Strategie-Buch &ndash; alles, was die Bots zusammen wissen &rarr;</a>
+</section>
+
+<section class="seite" id="s-bots">
+<h2>Die Bots nach Gruppen <span class="leise">({aktiv} von {len(bots)} im Markt, {len(offen)} Positionen)</span></h2>{gruppen_html}
+<details><summary>Alle offenen Positionen im Detail</summary>{offen_html}</details>
+</section>
+
+<section class="seite" id="s-firma">
 <h2>Die Firma: Abteilungen mit eigenem Budget</h2>{firma_html}
-<h2>Strategie-Labor: gemeinsam entwickelte Strategien</h2>{labor_html}
+</section>
+
+<section class="seite" id="s-labor">
+<h2>Strategie-Labor</h2>{labor_html}
 <h2>Team-Bot: Weg zum Echtgeld</h2>{reife_html}
-<h2>Was die Bots sich sagen</h2><div class="feed">{chat_html}</div>
-<h2>Marktlage und Stimmung (live aus dem Internet)</h2>{markt_html}{schatten_html}
-<h2>Die Bots nach Gruppen <span class="leise">({aktiv} von {len(bots)} gerade im Markt, {len(offen)} Positionen)</span></h2>{gruppen_html}
-<h2>Was die Geschichte sagt</h2>{_geschichte(zeugnis)}
-<h2>Strategie-Vergleich (live)</h2><p class="leise">Welche Strategie, welcher Ausstieg und welche Richtung schneidet am besten ab
-(Durchschnitt der lebenden Bots). Daraus soll spaeter der Echtgeld-Bot entstehen - erst nach langer Testzeit.</p>
+<h2>Strategie-Vergleich (live)</h2><p class="leise">Durchschnitt der lebenden Bots je Strategie, Ausstieg, Gruppe und Richtung.</p>
 <div class="scroll">{_vergleich(bots, lambda b: b['klasse'], 'Strategie')}</div>
 <div class="scroll">{_vergleich(bots, d.ausstieg, 'Ausstieg')}</div>
-<div class="scroll">{_vergleich(bots, lambda b: 'Team' if b.get('team') else 'Vollgas (100 %)' if b.get('gruppe') == 'Vollgas' else 'Labor-Rezepte' if b.get('rezept') else {'1d': 'Tageskerzen', '1h': 'Scalper (1 Std.)'}.get(b.get('kerze'), '4-Std.-Kerzen'), 'Kerzen')}</div>
+<div class="scroll">{_vergleich(bots, lambda b: titel_kat.get(kategorie(b), '?'), 'Gruppe')}</div>
 <div class="scroll">{_vergleich(bots, lambda b: ('LONG' if b['seite'] == 'long' else 'SHORT') + f" {b['hebel']}x", 'Richtung / Hebel')}</div>
-<details><summary>Alle offenen Positionen im Detail</summary>{offen_html}</details>
-<h2>Verlauf</h2>{_kurve(_verlauf(os.path.join(ordner, 'dauer_verlauf.csv')))}
+<h2>Was die Geschichte sagt</h2>{_geschichte(zeugnis)}
+</section>
+
+<section class="seite" id="s-chat">
+<h2>Was die Bots sich sagen</h2><div class="feed">{chat_html}</div>
 <h2>Letzte Trades</h2><div class='feed'>{trades}</div>
+</section>
+
+<section class="seite" id="s-mehr">
+<h2>Marktlage und Stimmung</h2>{markt_html}{schatten_html}
 <h2>Friedhof</h2>{friedhof}
 <details><summary>Gemeinsam gelernt ({g.get('sperren_gesamt', 0)} Sperren bisher)</summary><p>{('Gerade fuer alle gesperrt: ' + sperren) if sperren else 'Zurzeit keine Sperre.'}</p>
 <p class="leise">Verlieren alle Bots zusammen 7 von 10 Trades auf einem Coin in einer Richtung, ist diese Kombination 24 Stunden fuer alle gesperrt.</p></details>
-<details open><summary>Bitcoin-Hauptbot und taegliche Konten</summary>{''.join(f'<pre>{w}</pre>' for w in weitere) or '-'}</details>
-<p class="leise">Offene Positionen werden jede Stunde ueberwacht (Stop, Gewinnziel). Neue Entscheidungen: Scalper stuendlich, 4-Std.-Bots 6x am Tag, Tagesbots taeglich. Kurse und Plus/Minus der offenen Positionen laufen hier live mit.
-Am PC laedt sich die Seite alle 5 Minuten neu und zeigt dann auch neue Trades.</p>
+<details><summary>Bitcoin-Hauptbot und taegliche Konten</summary>{''.join(f'<pre>{w}</pre>' for w in weitere) or '-'}</details>
+<p class="leise">Offene Positionen werden jede Stunde ueberwacht. Kurse laufen live mit; die Seite laedt sich alle 5 Minuten neu.</p>
+</section>
 <script>
 const D = {json.dumps(daten)};
 const START = {start};
@@ -444,6 +489,14 @@ async function aktualisieren() {{
   const k = document.getElementById('neu'); k.textContent = 'Lade ...'; k.disabled = true;
   await tick(); setTimeout(() => location.reload(), 300);
 }}
+function zeige() {{
+  const id = (location.hash || '#start').slice(1);
+  const ziel = document.getElementById('s-' + id) ? id : 'start';
+  document.querySelectorAll('.seite').forEach(s => s.classList.toggle('an', s.id === 's-' + ziel));
+  document.querySelectorAll('#nav a').forEach(x => x.classList.toggle('an', x.getAttribute('href') === '#' + ziel));
+}}
+window.addEventListener('hashchange', () => {{ zeige(); window.scrollTo(0, 0); }});
+zeige();
 tick(); setInterval(tick, 15000); setTimeout(() => location.reload(), 300000);
 </script></body></html>"""
     pfad = os.path.join(ordner, datei)
