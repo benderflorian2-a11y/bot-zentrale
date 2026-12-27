@@ -1,11 +1,11 @@
 # Strategie-Buch der Bots
-Stand 27.12.2026 13:48 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 27.12.2026 14:08 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
-**Kandidat fuer den Team-Bot (Labor-Sieger vom 2026-12-26 12:43 UTC):** LONG Volumen(f=3.0), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.3 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
+**Kandidat fuer den Team-Bot (Labor-Sieger vom 2026-12-27 12:55 UTC):** LONG Volumen(f=3.06), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.3 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-Geschichte: 2018-24 +579,4 % pro Jahr, Pruefung 2025-26 +420,3 % pro Jahr, groesster Rueckgang -84,2 %, Trefferquote 42 % in der Pruefzeit.
+Geschichte: 2018-24 +743,4 % pro Jahr, Pruefung 2025-26 +498,8 % pro Jahr, groesster Rueckgang -84,8 %, Trefferquote 40 % in der Pruefzeit.
 
 **Team-Bot Team:** Kontostand 996 (Start 1.000), 19 Trades, 6 richtig / 13 falsch, 0 offen. Hebel 2x, Risiko 8 % je Trade, hoechstens 100 % gleichzeitig. Echtgeld-Kriterien: 1 von 7 erfuellt.
 
@@ -32,13 +32,12 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
 | Meme-Coin-Bots | 9 | 33 % | -0,9 % | 7 |
 | Studien-Bots (4 Std.) | 33 | 33 % | -1,2 % | 88 |
-| Tagesbots | 1 | 0 % | -9,5 % | -9 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
-| Ausbruch Short | 15 | 47 % | +24,2 % |
+| Ausbruch Short | 14 | 50 % | +26,6 % |
 | Team Short | 19 | 32 % | +1,1 % |
 | MehrfachZeitrahmen Short | 20 | 40 % | +0,1 % |
 | TrendMix Short | 13 | 23 % | -4,5 % |
@@ -48,27 +47,27 @@ Beste Coins: SOXSB +63,1 %, NEAR +19,4 %, ZEC +16,4 %.
 
 Schwierigste Coins: ZEC +16,4 %, NEAR +19,4 %, SOXSB +63,1 %.
 
-Wie Trades enden: Signal weg 35x (+4,3 %), Stop 21x (-17,8 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 8x (+69,4 %).
+Wie Trades enden: Signal weg 34x (+4,7 %), Stop 21x (-17,8 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 8x (+69,4 %).
 
 ## Strategie-Labor: die besten Rezepte
 
-Letzter Lauf 2026-12-26 12:43 UTC: 54.660 Rezepte getestet. 2679 haben auch 2025-26 verdient.
+Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025-26 verdient.
 
-1. +420,3 %/Jahr robust (Training +579,4 %, Pruefung +420,3 %, Rueckgang -84,2 %): LONG Volumen(f=3.0), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.3 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
+1. +498,8 %/Jahr robust (Training +743,4 %, Pruefung +498,8 %, Rueckgang -84,8 %): LONG Volumen(f=3.06), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.3 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-2. +413,6 %/Jahr robust (Training +482,5 %, Pruefung +413,6 %, Rueckgang -84,9 %): LONG Volumen(f=3.07), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.3 ATR, Ausstieg ohne, 5x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
+2. +423,1 %/Jahr robust (Training +571,5 %, Pruefung +423,1 %, Rueckgang -84,2 %): LONG Volumen(f=3.0), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.3 ATR, Ausstieg ohne, 3x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-3. +264,6 %/Jahr robust (Training +276,5 %, Pruefung +264,6 %, Rueckgang -81,8 %): LONG Momentum(l=64), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern2, 5x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig
+3. +272,0 %/Jahr robust (Training +807,2 %, Pruefung +272,0 %, Rueckgang -79,9 %): LONG Momentum(l=203), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.1 ATR, Ausstieg ohne, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-4. +261,3 %/Jahr robust (Training +273,4 %, Pruefung +261,3 %, Rueckgang -84,0 %): LONG VolaAusbruch(m=2.4), nur wenn auch MehrfachZeitrahmen(w=25) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
+4. +266,4 %/Jahr robust (Training +373,5 %, Pruefung +266,4 %, Rueckgang -78,8 %): LONG Momentum(l=209), nur wenn auch VolaAusbruch(m=1.62) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.1 ATR, Ausstieg ohne, 2x Hebel, 3 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-5. +254,7 %/Jahr robust (Training +254,7 %, Pruefung +264,1 %, Rueckgang -79,2 %): LONG VolaAusbruch(m=3.0), nur wenn auch MehrfachZeitrahmen(w=25) zustimmt, 4-Std.-Kerzen, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.4 ATR, Ausstieg ohne, 1x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
+5. +261,3 %/Jahr robust (Training +273,4 %, Pruefung +261,3 %, Rueckgang -84,0 %): LONG VolaAusbruch(m=2.4), nur wenn auch MehrfachZeitrahmen(w=25) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-6. +240,3 %/Jahr robust (Training +240,3 %, Pruefung +320,0 %, Rueckgang -79,8 %): LONG MehrfachZeitrahmen(w=24), nur wenn auch VolaAusbruch(m=2.46) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
+6. +254,7 %/Jahr robust (Training +254,7 %, Pruefung +264,1 %, Rueckgang -79,2 %): LONG VolaAusbruch(m=3.0), nur wenn auch MehrfachZeitrahmen(w=25) zustimmt, 4-Std.-Kerzen, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.4 ATR, Ausstieg ohne, 1x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-7. +232,1 %/Jahr robust (Training +542,0 %, Pruefung +232,1 %, Rueckgang -79,4 %): LONG Momentum(l=47), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.3 ATR, Ausstieg ohne, 3x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig
+7. +246,6 %/Jahr robust (Training +259,6 %, Pruefung +246,6 %, Rueckgang -82,1 %): LONG MehrfachZeitrahmen(w=22), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern2, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-8. +207,1 %/Jahr robust (Training +377,1 %, Pruefung +207,1 %, Rueckgang -78,0 %): LONG MehrfachZeitrahmen(w=16), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern, 2x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig
+8. +240,3 %/Jahr robust (Training +240,3 %, Pruefung +320,0 %, Rueckgang -79,8 %): LONG MehrfachZeitrahmen(w=24), nur wenn auch VolaAusbruch(m=2.46) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
 ## Laufende Experimente
 
@@ -78,27 +77,43 @@ Letzter Lauf 2026-12-26 12:43 UTC: 54.660 Rezepte getestet. 2679 haben auch 2025
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.437 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.335 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
-- 2026-12-26 12:00: Puma ersetzt Gorilla (1.000) - LONG Ausbruch(n=25, m=26), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg TP5R, 1x Hebel, 3 % Risiko je Trade, hoechstens 100 % gleichzeitig
+- 2026-12-27 13:00: Leopard ersetzt Yak (1.000) - LONG MehrfachZeitrahmen(w=22), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern2, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-- 2026-12-26 12:00: Luchs ersetzt Specht 2 (1.000) - LONG Ausbruch(n=22, m=18), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern, 3x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig
+- 2026-12-27 13:00: Gepard ersetzt Tiger 3 (1.000) - LONG VolaAusbruch(m=2.4), nur wenn auch MehrfachZeitrahmen(w=25) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-- 2026-12-26 12:00: Tiger ersetzt Falter 2 (1.000) - LONG MehrfachZeitrahmen(w=16), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern, 2x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig
+- 2026-12-27 13:00: Grizzly ersetzt Fuchs 3 (1.000) - LONG Momentum(l=209), nur wenn auch VolaAusbruch(m=1.62) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.1 ATR, Ausstieg ohne, 2x Hebel, 3 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-- 2026-12-26 12:00: Falke ersetzt Hai 3 (976) - LONG Momentum(l=47), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.3 ATR, Ausstieg ohne, 3x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig
+- 2026-12-27 13:00: Barrakuda ersetzt Rabe (1.000) - LONG Momentum(l=203), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.1 ATR, Ausstieg ohne, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-- 2026-12-26 12:00: Kobra ersetzt Kondor 2 (973) - LONG MehrfachZeitrahmen(w=24), nur wenn auch VolaAusbruch(m=2.46) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
+- 2026-12-27 13:00: Bison ersetzt Panther 2 (1.000) - LONG Volumen(f=3.0), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.3 ATR, Ausstieg ohne, 3x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-- 2026-12-26 12:00: Wolf ersetzt Steinadler 2 (965) - LONG Momentum(l=64), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern2, 5x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig
+- 2026-12-27 13:00: Panther ersetzt Dachs 2 (1.000) - LONG Volumen(f=3.06), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.3 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-- 2026-12-26 12:00: Orca 2 ersetzt Wildkatze 2 (960) - LONG Volumen(f=3.07), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.3 ATR, Ausstieg ohne, 5x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
+- 2026-12-27 13:00: Skorpion ersetzt Wolf 3 (1.000) - SHORT Ausbruch(n=60, m=11), nur wenn auch Momentum(l=120) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 2.2 ATR, Ausstieg Sichern, 1x Hebel, 5 % Risiko je Trade, hoechstens 10 % gleichzeitig
 
-- 2026-12-26 12:00: Waran ersetzt Lemur (958) - SHORT MehrfachZeitrahmen(w=10), 4-Std.-Kerzen, nur Phase ab, Stop 3.9 ATR, Ausstieg TP2R, 2x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig
+- 2026-12-27 13:00: Orca ersetzt Zebra (986) - SHORT VolaAusbruch(m=1.66), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 1.9 ATR, Ausstieg TP1R, 3x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-27 13:00 **Labor:** Leopard ersetzt Yak (+0,0%). Neues Rezept: LONG MehrfachZeitrahmen(w=22), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.7 ATR, Ausstieg Sichern2, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +259,6%/Jahr, Pruefung 2025-26 +246,6%/Jahr.
+
+- 2026-12-27 13:00 **Labor:** Gepard ersetzt Tiger 3 (+0,0%). Neues Rezept: LONG VolaAusbruch(m=2.4), nur wenn auch MehrfachZeitrahmen(w=25) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +273,4%/Jahr, Pruefung 2025-26 +261,3%/Jahr.
+
+- 2026-12-27 13:00 **Labor:** Grizzly ersetzt Fuchs 3 (+0,0%). Neues Rezept: LONG Momentum(l=209), nur wenn auch VolaAusbruch(m=1.62) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.1 ATR, Ausstieg ohne, 2x Hebel, 3 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +373,5%/Jahr, Pruefung 2025-26 +266,4%/Jahr.
+
+- 2026-12-27 13:00 **Labor:** Barrakuda ersetzt Rabe (+0,0%). Neues Rezept: LONG Momentum(l=203), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.1 ATR, Ausstieg ohne, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +807,2%/Jahr, Pruefung 2025-26 +272,0%/Jahr.
+
+- 2026-12-27 13:00 **Labor:** Bison ersetzt Panther 2 (+0,0%). Neues Rezept: LONG Volumen(f=3.0), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.3 ATR, Ausstieg ohne, 3x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +571,5%/Jahr, Pruefung 2025-26 +423,1%/Jahr.
+
+- 2026-12-27 13:00 **Labor:** Panther ersetzt Dachs 2 (+0,0%). Neues Rezept: LONG Volumen(f=3.06), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.3 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +743,4%/Jahr, Pruefung 2025-26 +498,8%/Jahr.
+
+- 2026-12-27 13:00 **Labor:** Skorpion ersetzt Wolf 3 (+0,0%). Neues Rezept: SHORT Ausbruch(n=60, m=11), nur wenn auch Momentum(l=120) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 2.2 ATR, Ausstieg Sichern, 1x Hebel, 5 % Risiko je Trade, hoechstens 10 % gleichzeitig. Geschichte: Training +39,9%/Jahr, Pruefung 2025-26 +48,0%/Jahr.
+
+- 2026-12-27 13:00 **Labor:** Orca ersetzt Zebra (-1,4%). Neues Rezept: SHORT VolaAusbruch(m=1.66), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 1.9 ATR, Ausstieg TP1R, 3x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig. Geschichte: Training +44,9%/Jahr, Pruefung 2025-26 +100,2%/Jahr.
 
 - 2026-12-27 12:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1137 Trades gemacht: 367 richtig, 770 falsch. Ohne Filter staenden sie 9,443 schlechter da - der Filter hat bisher geschuetzt.
 
@@ -143,19 +158,3 @@ Letzter Lauf 2026-12-26 12:43 UTC: 54.660 Rezepte getestet. 2679 haben auch 2025
 - 2026-12-26 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2026-12-26 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-26 20:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1040 Trades gemacht: 330 richtig, 710 falsch. Ohne Filter staenden sie 8,688 schlechter da - der Filter hat bisher geschuetzt.
-
-- 2026-12-26 20:00 **Viper:** Ich liege vorn mit +85,1%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
-
-- 2026-12-26 20:00 **Markt-Check:** Fear & Greed 15 (extreme Angst): keine neuen Longs. Shorts und bestehende Positionen laufen weiter.
-
-- 2026-12-26 20:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-26 17:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-26 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-26 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-26 16:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1032 Trades gemacht: 327 richtig, 705 falsch. Ohne Filter staenden sie 8,614 schlechter da - der Filter hat bisher geschuetzt.
