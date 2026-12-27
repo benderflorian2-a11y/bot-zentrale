@@ -394,3 +394,4 @@ Warum nicht gehandelt (Woche): 8x Abweichung zu klein
 Waechter ok (49,842.00)
 Waechter ok (49,810.99)
 Waechter ok (49,745.94)
+Waechter ok (49,739.49)
