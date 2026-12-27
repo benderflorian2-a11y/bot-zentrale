@@ -59,6 +59,17 @@ def abschnitte(st, jetzt=None):
                     "zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.")
     s.append(("Unsere gemeinsame Strategie", teil))
 
+    fi = a.get("firma")
+    if fi and fi.get("abteilungen"):
+        fw = fi.get("wert", 0)
+        ft = [f"Firmenkonto {_z(fw)} (Start {_z(fi['start'])}, {_pz(fw / fi['start'] - 1)}), letzter Umbau {fi.get('umbau')}. "
+              "Jede Abteilung handelt ein Labor-Rezept mit eigenem Budget, 0,5 % Risiko je Trade, hoechstens 10 % "
+              "gleichzeitig. Labor-Test dieser Aufstellung: 2018-24 +168 %/Jahr, 2025-26 +74 %/Jahr, Rueckgang -39 % "
+              "(eher optimistisch)."]
+        ft += [f"- {x['spitzname']}: {_z(x.get('wert', x['geld']))}, {x['anzahl_trades']} Trades, {len(x['pos'])} offen - "
+               f"{x.get('beschreibung', '')}" for x in fi["abteilungen"]]
+        s.append(("Die Firma", ft))
+
     # 2. Regeln, die gerade gelten
     mw = a.get("marktwissen") or {}
     regeln = [f"- {g}" for g in mw.get("gruende", [])]

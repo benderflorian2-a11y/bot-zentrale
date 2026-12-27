@@ -240,6 +240,23 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
                          f"{_zahl(best['wert'])} &middot; {im_markt} im Markt</summary>"
                          f"<p class='leise'>{e(text)}</p><div class='bots'>{''.join(bk[i] for i in idx)}</div></details>")
 
+    # Die Firma
+    fi = a.get("firma")
+    if fi and fi.get("abteilungen"):
+        fw = fi.get("wert", sum(b.get("wert", b["geld"]) for b in fi["abteilungen"]))
+        zeilen = "".join(
+            f"<li><b>{e(b['spitzname'])}</b>: {_zahl(b.get('wert', b['geld']))} &middot; {b['anzahl_trades']} Trades, "
+            f"{len(b['pos'])} offen<br><span class='leise'>{e(b.get('beschreibung', ''))}</span></li>"
+            for b in fi["abteilungen"])
+        firma_html = (f"<p>Firmenkonto <b>{_zahl(fw)}</b> (Start {_zahl(fi['start'])}, {_pz(fw / fi['start'] - 1)}) &middot; "
+                      f"gegruendet {e(fi.get('gegruendet', ''))}, letzter Umbau {e(fi.get('umbau', ''))}</p><ul>{zeilen}</ul>"
+                      "<p class='leise'>Der Chef gibt jeder Abteilung (je ein Labor-Rezept) ein eigenes Budget: 0,5 % Risiko "
+                      "je Trade, hoechstens 10 % gleichzeitig im Markt, Umbau einmal pro Woche. Im Labor war genau diese "
+                      "Aufstellung am besten (2018-24 +168 %/Jahr, 2025-26 +74 %/Jahr, groesster Rueckgang -39 %). Das ist "
+                      "eher zu optimistisch, weil die Rezepte nach diesen Jahren ausgesucht wurden - live zaehlt.</p>")
+    else:
+        firma_html = "<p class='leise'>Die Firma wird beim naechsten Lauf gegruendet.</p>"
+
     # Strategie-Labor
     lab = d.labor_laden() or {}
     if lab.get("rezepte"):
@@ -368,6 +385,7 @@ button:active{{background:#1858c4}}pre{{white-space:pre-wrap;font-size:12px}}.bl
 <p><a href="strategie.html" style="color:#9ecbff;font-weight:bold">&#128214; Strategie-Buch der Bots &ndash; alles, was sie zusammen wissen</a></p>
 <div class="live" id="live"><span class="punkt"></span>Live-Kurse werden geladen ...</div>
 <div class="karten">{karten}</div>
+<h2>Die Firma: Abteilungen mit eigenem Budget</h2>{firma_html}
 <h2>Strategie-Labor: gemeinsam entwickelte Strategien</h2>{labor_html}
 <h2>Team-Bot: Weg zum Echtgeld</h2>{reife_html}
 <h2>Was die Bots sich sagen</h2><div class="feed">{chat_html}</div>

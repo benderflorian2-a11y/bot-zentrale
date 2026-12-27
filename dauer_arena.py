@@ -473,6 +473,70 @@ def labor_id(r):
     import labor
     return labor.rid(r)
 
+# ---------- Die Firma: Abteilungen mit eigenem Budget, der Chef verteilt das Geld ----------
+# Labor-Test (27.12.): ein Portfolio der besten Long-Rezepte mit 0,5 % Risiko je Trade und hoechstens 10 %
+# gleichzeitig war am besten (2018-24 +168 %/J, 2025-26 +74 %/J, groesster Rueckgang -39 %). Mehr Risiko wurde
+# schlechter, eine Verteilung nach Marktlage (Chef schaltet Teams um) ebenfalls. Darum: kleine Einsaetze, viele Rezepte.
+FIRMA_ABTEILUNGEN, FIRMA_RISIKO, FIRMA_OFFEN, FIRMA_UMBAU_TAGE = 8, 0.5, 10, 7
+
+def firma_aufbauen(a, lab, jetzt, stunde, start=1000.0):
+    """Erste Gruendung oder woechentlicher Umbau: die besten Long-Rezepte des Labors bekommen je ein gleiches Budget."""
+    f = a.get("firma")
+    if not lab or not lab.get("rezepte"):
+        return f
+    if f and f.get("umbau") and jetzt - dt.datetime.strptime(f["umbau"], "%Y-%m-%d %H:00").replace(
+            tzinfo=dt.timezone.utc) < dt.timedelta(days=FIRMA_UMBAU_TAGE):
+        return f
+    rez = [e for e in lab["rezepte"] if e["rezept"]["seite"] == "long"][:FIRMA_ABTEILUNGEN]
+    if not rez:
+        return f
+    if f:                                                        # Umbau: alles zum letzten Kurs schliessen
+        for b in f["abteilungen"]:
+            for asset in list(b["pos"]):
+                schliessen(b, asset, b["pos"][asset]["letzter"], "Firmen-Umbau", stunde, None)
+        kasse = sum(wert(b) for b in f["abteilungen"])
+    else:
+        kasse = start
+        f = {"start": start, "gegruendet": stunde, "verlauf": []}
+    n = len(rez)
+    teile = []
+    for i, e in enumerate(rez):
+        b = rezept_zu_bot(e["rezept"], kasse / n, 1, stunde)
+        b["risiko"] = FIRMA_RISIKO * n                           # = 0,5 % des ganzen Firmenkontos je Trade
+        b["offen"] = FIRMA_OFFEN                                 # je Abteilung hoechstens 10 % ihres Budgets
+        b["spitzname"] = f"Abteilung {i + 1}"
+        b["beschreibung"] = e.get("beschreibung", "")
+        b["labor"] = {"train": e["train"]["jahr"], "test": e["test"]["jahr"],
+                      "dd": min(e["train"]["dd"], e["test"]["dd"])}
+        teile.append(b)
+    f.update({"abteilungen": teile, "umbau": stunde, "labor_version": lab.get("version"), "kasse_beim_umbau": round(kasse, 2)})
+    a["firma"] = f
+    chat(a, stunde, "Chef der Firma", f"Neue Aufstellung: {n} Abteilungen mit je {kasse / n:,.0f} Budget, "
+         f"0,5 % Risiko je Trade, hoechstens 10 % gleichzeitig im Markt.", "neu")
+    return f
+
+def firma_lauf(a, kerzen, kerzen_1d, kerzen_1h, signale, gesperrt, zeugnis, sperre_n, alt_long_sperre, neu_4h, neu_1d, stunde):
+    f = a.get("firma")
+    if not f:
+        return
+    for b in f["abteilungen"]:
+        for asset in list(b["pos"]):                           # stuendliche Ueberwachung
+            if kerzen_1h.get(asset):
+                try:
+                    zwischen_pruefen(b, asset, kerzen_1h[asset], None)
+                except Exception:
+                    pass
+        iv = b.get("kerze", "4h")
+        if (iv == "1d" and neu_1d) or (iv != "1d" and neu_4h):
+            stundenlauf_bot(b, kerzen_1d if iv == "1d" else kerzen, signale, None, gesperrt, zeugnis, sperre_n,
+                            alt_long_sperre)
+            b["trades"] = b["trades"][-100:]
+        b["wert"] = wert(b)
+    w = round(sum(b["wert"] for b in f["abteilungen"]), 2)
+    f["wert"] = w
+    if not f["verlauf"] or f["verlauf"][-1][0][:13] != stunde[:13]:
+        f["verlauf"] = (f["verlauf"] + [[stunde, w]])[-1500:]
+
 # ---------- Tod und Nachfolger ----------
 def todesursache(b):
     verluste = [t for t in b["trades"] if t["ergebnis"] < 0]
@@ -971,6 +1035,13 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
             chat(a, zeit_, bester.get("spitzname", "?"), f"Ich liege vorn mit {_pz(bester['wert'] / bester['start'] - 1)}. "
                  f"Mein Rezept: {bester['klasse']} {bester['seite'].upper()}, Ausstieg {ausstieg(bester)}, "
                  f"{bester.get('richtig', 0)} richtige und {bester.get('falsch', 0)} falsche Entscheidungen.", "tipp")
+    if echter_lauf:
+        try:
+            firma_aufbauen(a, labor_laden(), jetzt, stunde, start_kapital)
+        except Exception as x:
+            a.setdefault("fehler", []).append(f"Firma: {x}")
+    firma_lauf(a, kerzen, kerzen_1d, kerzen_1h, signale, set(g["gesperrt_bis"]), zeugnis, sperre_n, alt_long_sperre,
+               neu_4h, neu_1d, stunde)
     if fb is not None and neu_4h:
         for asset, kz in kerzen.items():
             if kz:
