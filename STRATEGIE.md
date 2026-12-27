@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 27.12.2026 04:47 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 27.12.2026 05:08 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -78,7 +78,7 @@ Letzter Lauf 2026-12-26 12:43 UTC: 54.660 Rezepte getestet. 2679 haben auch 2025
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.000, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.745 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.876 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -99,6 +99,12 @@ Letzter Lauf 2026-12-26 12:43 UTC: 54.660 Rezepte getestet. 2679 haben auch 2025
 - 2026-12-26 12:00: Waran ersetzt Lemur (958) - SHORT MehrfachZeitrahmen(w=10), 4-Std.-Kerzen, nur Phase ab, Stop 3.9 ATR, Ausstieg TP2R, 2x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-27 04:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1094 Trades gemacht: 341 richtig, 753 falsch. Ohne Filter staenden sie 9,876 schlechter da - der Filter hat bisher geschuetzt.
+
+- 2026-12-27 04:00 **Viper:** Ich liege vorn mit +117,1%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
+
+- 2026-12-27 04:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-27 00:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1056 Trades gemacht: 332 richtig, 724 falsch. Ohne Filter staenden sie 9,430 schlechter da - der Filter hat bisher geschuetzt.
 
@@ -153,9 +159,3 @@ Letzter Lauf 2026-12-26 12:43 UTC: 54.660 Rezepte getestet. 2679 haben auch 2025
 - 2026-12-26 12:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1024 Trades gemacht: 310 richtig, 714 falsch. Ohne Filter staenden sie 8,304 schlechter da - der Filter hat bisher geschuetzt.
 
 - 2026-12-26 12:00 **Viper:** Ich liege vorn mit +81,0%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 1 richtige und 0 falsche Entscheidungen.
-
-- 2026-12-26 12:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-26 11:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-26 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
