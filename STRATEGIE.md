@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 27.12.2026 21:48 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 27.12.2026 22:08 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -56,7 +56,7 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
 | Meme-Coin-Bots | 12 | 42 % | -0,4 % | 42 |
 | Studien-Bots (4 Std.) | 33 | 33 % | -1,2 % | 88 |
-| Scalper (Stundenkerzen) | 2 | 50 % | -10,8 % | -216 |
+| Scalper (Stundenkerzen) | 3 | 33 % | -8,5 % | -245 |
 | Vollgas (100 % Risiko) | 1 | 0 % | -13,7 % | -135 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
@@ -74,7 +74,7 @@ Beste Coins: SOXSB +63,1 %, NEAR +19,4 %, ZEC +16,4 %.
 
 Schwierigste Coins: ZEC +16,4 %, NEAR +19,4 %, SOXSB +63,1 %.
 
-Wie Trades enden: Signal weg 42x (+2,7 %), Stop 21x (-17,8 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 9x (+70,5 %).
+Wie Trades enden: Signal weg 42x (+2,7 %), Stop 22x (-17,2 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 9x (+70,5 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -98,13 +98,13 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 3 Bots, Ø 848, bester Habicht 2 874, schwaechster 815.
+- **Vollgas (100 % Risiko):** 3 Bots, Ø 707, bester Habicht 2 785, schwaechster 618.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 817, bester Mamba 2 935, schwaechster 774.
+- **Scalper (Stundenkerzen):** 4 Bots, Ø 804, bester Mamba 2 888, schwaechster 745.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.001, bester Hermelin 2 1.066, schwaechster 972.
+- **Meme-Coin-Bots:** 15 Bots, Ø 999, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.338 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.755 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -125,6 +125,10 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-27 13:00: Orca ersetzt Zebra (986) - SHORT VolaAusbruch(m=1.66), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 1.9 ATR, Ausstieg TP1R, 3x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-27 21:00 **Bison 2:** ETH LONG -3,8% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+
+- 2026-12-27 21:00 **Bison 2:** Schlecht getradet (-1.0R): VolaAusbruch LONG ETH, Phase auf, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-27 20:00 **Viper:** Ich liege vorn mit +212,9%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 3 richtige und 0 falsche Entscheidungen.
 
@@ -181,7 +185,3 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-27 12:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1137 Trades gemacht: 367 richtig, 770 falsch. Ohne Filter staenden sie 9,443 schlechter da - der Filter hat bisher geschuetzt.
 
 - 2026-12-27 12:00 **Viper:** Ich liege vorn mit +117,5%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
-
-- 2026-12-27 12:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-27 11:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
