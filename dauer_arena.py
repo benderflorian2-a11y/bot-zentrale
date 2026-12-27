@@ -153,7 +153,7 @@ def ausstieg_extra(name):
 
 def technik(b):
     if b.get("team"):
-        return f"TEAM-Bot (gewichtete Tipps der 15 Besten) {b['hebel']}x #{b['gen']}"
+        return f"TEAM-Bot (lernt aus allen Trades aller Bots) {b['hebel']}x #{b['gen']}"
     if b.get("kerze") == "1d":
         return "TAG-" + _technik(b)
     if b.get("kerze") == "1h":
@@ -218,6 +218,18 @@ def wert_pos(p, preis):
 def wert(b):
     return b["geld"] + sum(wert_pos(p, p["letzter"]) for p in b["pos"].values())
 
+def bewertung(r, grund):
+    """Jeder Bot bewertet seinen Trade selbst: war er gut oder schlecht?"""
+    if r is None:
+        return "?"
+    if r >= 1:
+        return "gut"            # mind. so viel gewonnen wie riskiert
+    if r > 0:
+        return "ok"
+    if r > -0.6:
+        return "schwach"        # kleiner Verlust, frueh raus
+    return "schlecht"           # Stop oder mehr verloren
+
 def schliessen(b, asset, preis, grund, zeit, fb):
     p = b["pos"].pop(asset)
     if grund == "Liquidation":
@@ -229,7 +241,10 @@ def schliessen(b, asset, preis, grund, zeit, fb):
     ergebnis = rueck / p["einsatz"] - 1                           # bezogen auf den Einsatz (mit Hebel)
     t = {"tag": zeit, "einstieg": p["einstieg"], "ausstieg": preis, "ergebnis": ergebnis, "short": p["seite"] == "short",
          "grund": grund, "tage": p["stunden"] // kstd(b), "markt": p.get("markt"), "anstieg_vorher": p["anstieg_vorher"], "hebel": p["hebel"], "phase": p.get("phase"),
-         "gewinn": round(rueck - p["einsatz"], 2)}
+         "gewinn": round(rueck - p["einsatz"], 2), "klasse": b["klasse"], "kerze": b.get("kerze", "4h")}
+    rb = p.get("risiko_betrag") or 0
+    t["r"] = round(max(-5.0, min(20.0, t["gewinn"] / rb)), 2) if rb > 0 else None      # Ergebnis in Vielfachen des Risikos
+    t["bewertung"] = bewertung(t["r"], grund)
     b["trades"] = (b["trades"] + [{"asset": asset, **t}])[-200:]
     b["anzahl_trades"] += 1
     b["richtig" if ergebnis > 0 else "falsch"] = b.get("richtig" if ergebnis > 0 else "falsch", 0) + 1
@@ -471,7 +486,7 @@ def labor_abloesen(a, lab, jetzt, stunde, fb=None):
     champ = lab["rezepte"][0]["rezept"]
     for t in a["bots"]:
         if t.get("team"):
-            t["hebel"], t["risiko"], t["offen"] = champ["hebel"], champ["risiko"], champ.get("offen", 30)
+            pass                                  # seit 27.12. bestimmt der Team-Bot sein Risiko selbst (Erfahrungsbuch)
     return erg
 
 def labor_id(r):
@@ -788,6 +803,115 @@ def team_lauf(t, kerzen, stimmen, fb, a=None):
     t["hoch"] = max(t["hoch"], t["wert"])
     t["max_minus"] = min(t["max_minus"], t["wert"] / t["hoch"] - 1)
 
+# ---------- Lern-Team (Florian 27.12.): der Team-Bot lernt aus JEDEM Trade aller Bots ----------
+# Jeder abgeschlossene Trade landet im Erfahrungsbuch, sortiert nach Strategie, Richtung, Kerze, Marktphase und
+# Stimmung (Angst ja/nein). Neuere Trades zaehlen mehr. Der Team-Bot nimmt nur Signale, deren Lage im
+# Erfahrungsbuch nachweislich Geld bringt, und setzt umso mehr, je besser die Erfahrung ist (bis 25 % Risiko).
+TEAM_MIN_TRADES, TEAM_MIN_E, TEAM_MAX_POS, TEAM_RISIKO_MAX, TEAM_ERF_VERFALL = 8, 0.15, 8, 25, 0.99
+
+def erf_schluessel(klasse, seite, kerze, phase, fng):
+    angst = "angst" if fng is not None and fng < ANGST_GRENZE else "normal"
+    return f"{klasse}|{seite}|{kerze}|{phase or '?'}|{angst}", f"{klasse}|{seite}|{kerze}"
+
+def erfahrung_lernen(a, trades):
+    buch = a.setdefault("erfahrung", {})
+    for b, t in trades:
+        if b.get("team") or b.get("firma") or t.get("r") is None:
+            continue
+        seite = "short" if t["short"] else "long"
+        for k in erf_schluessel(t.get("klasse", b["klasse"]), seite, t.get("kerze", b.get("kerze", "4h")),
+                                t.get("phase"), (t.get("markt") or {}).get("fng")):
+            e = buch.setdefault(k, {"n": 0.0, "r": 0.0, "gut": 0, "schlecht": 0})
+            e["n"] = round(e["n"] * TEAM_ERF_VERFALL + 1, 3)
+            e["r"] = round(e["r"] * TEAM_ERF_VERFALL + max(-3.0, min(10.0, t["r"])), 3)
+            e["gut" if t["r"] > 0 else "schlecht"] += 1
+        a["erfahrung_trades"] = a.get("erfahrung_trades", 0) + 1
+
+def erwartung(a, fein, grob):
+    """Erwarteter Gewinn je Trade in Vielfachen des Risikos (vorsichtig gegen 0 gezogen) und die Datenmenge."""
+    buch = a.get("erfahrung", {})
+    for k in (fein, grob):
+        e = buch.get(k)
+        if e and e["n"] >= TEAM_MIN_TRADES:
+            return e["r"] / (e["n"] + 5), e["n"], k
+    return None, 0, None
+
+def team_lern_lauf(t, a, kerzen, kerzen_1d, signale, nachrichten_sperre, gesperrt, fb, zeit_):
+    fng = MARKT_JETZT.get("fng")
+    t["fehler"] = []
+    # 1) offene Positionen: raus, wenn die Erfahrung fuer diese Lage inzwischen negativ ist
+    for asset in list(t["pos"]):
+        kz = kerzen.get(asset)
+        if not kz:
+            continue
+        try:
+            stunden_pruefen(t, asset, kz, fb)
+            p = t["pos"].get(asset)
+            if p and p.get("quelle"):
+                e = a.get("erfahrung", {}).get(p["quelle"])
+                if e and e["n"] >= TEAM_MIN_TRADES and e["r"] / (e["n"] + 5) < 0:
+                    schliessen(t, asset, kz["c"][-1], "Erfahrung kippt", kz["t"][-1], fb)
+        except Exception as x:
+            t["fehler"].append(f"{asset}: {x}")
+    # 2) alle Signale aller Bots sammeln und nach Erfahrung bewerten
+    beste = {}
+    for b in a["bots"]:
+        if b.get("team") or b.get("kerze") == "1h":
+            continue
+        quelle = kerzen_1d if b.get("kerze") == "1d" else kerzen
+        for asset, kz in (quelle or {}).items():
+            if not kz or len(kz["c"]) < 260 or not coin_ok(b, asset):
+                continue
+            try:
+                if not bot_drin(b, asset, kz, signale):
+                    continue
+                ph = phase_von(b, kz)
+            except Exception:
+                continue
+            if b.get("phasen") and ph not in b["phasen"]:
+                continue
+            fein, grob = erf_schluessel(b["klasse"], b["seite"], b.get("kerze", "4h"), ph, fng)
+            e_, n_, k_ = erwartung(a, fein, grob)
+            if e_ is None:
+                continue
+            alt = beste.get((asset, b["seite"]))
+            if not alt or e_ > alt[0]:
+                beste[(asset, b["seite"])] = (e_, n_, k_, b.get("spitzname", "?"), b)
+    # 3) die besten Gelegenheiten nehmen
+    plan = sorted(((k, v) for k, v in beste.items() if v[0] >= TEAM_MIN_E), key=lambda kv: -kv[1][0])
+    neu = []
+    for (asset, seite), (e_, n_, k_, name, b) in plan:
+        if len(t["pos"]) >= TEAM_MAX_POS:
+            break
+        if asset in t["pos"] or asset in t["gesperrt"] or seite in nachrichten_sperre or f"{asset}|{seite}" in gesperrt:
+            continue
+        if beste.get((asset, "short" if seite == "long" else "long"), (-9,))[0] >= e_:
+            continue                                          # Gegenseite hat bessere Erfahrung
+        if sum(1 for p in t["pos"].values() if p["seite"] == seite) >= TEAM_MAX_JE_RICHTUNG + 1:
+            continue
+        kz = (kerzen_1d if b.get("kerze") == "1d" else kerzen).get(asset)
+        t["seite"], t["stop_atr"] = seite, b["stop_atr"]
+        t["risiko"] = round(min(TEAM_RISIKO_MAX, max(2.0, 40 * e_)), 1)
+        t["offen"] = 100
+        einsteigen(t, asset, kz, wert(t))
+        if asset in t["pos"]:
+            t["pos"][asset].update({"quelle": k_, "tippgeber": [name], "erwartung": round(e_, 2)})
+            neu.append(f"{asset.replace('USDT', '')} {seite.upper()} ({k_.split('|')[0]}, Erfahrung {e_:+.2f}R aus "
+                       f"{n_:.0f} Trades, Risiko {t['risiko']} %)")
+    for asset in list(t["gesperrt"]):
+        if not any(k[0] == asset for k in beste):
+            t["gesperrt"].remove(asset)
+    t["wert"] = wert(t)
+    t["hoch"] = max(t["hoch"], t["wert"])
+    t["max_minus"] = min(t["max_minus"], t["wert"] / t["hoch"] - 1)
+    if neu:
+        chat(a, zeit_, t.get("spitzname", "Team"), "Ich steige ein, weil unsere Erfahrung dafuer spricht: " + "; ".join(neu[:4]), "team")
+
+def erfahrung_top(a, n=5, schlechteste=False):
+    buch = [(k, e["r"] / (e["n"] + 5), e) for k, e in (a.get("erfahrung") or {}).items()
+            if e["n"] >= TEAM_MIN_TRADES and k.count("|") == 4]
+    return sorted(buch, key=lambda x: x[1], reverse=not schlechteste)[:n]
+
 # ---------- Echtgeld-Reife des Team-Bots (nur Anzeige - Echtgeld bleibt gesperrt, Freigabe nur durch Florian) ----------
 REIFE = [("tage", 90, "mind. 90 Tage Laufzeit"), ("trades", 100, "mind. 100 abgeschlossene Trades"),
          ("pf", 1.3, "Profit Factor mind. 1,3 (nach Kosten)"), ("rueckgang", -0.35, "groesster Rueckgang hoechstens -35 %"),
@@ -1012,12 +1136,18 @@ def stundenlauf(st, hole, fb, start_kapital=1000.0, kerzen=None, jetzt=None, fri
                 chat(a, zeit_, "Alle", f"Achtung: {schl.replace('USDT|', ' ').upper()} ist 24 Stunden fuer alle gesperrt - "
                      f"{GEMEINSAM_VERLUSTE} unserer letzten {GEMEINSAM_N} Trades dort waren Verluste.", "sperre")
     gemeinsam_buchen(neue_trades)
-    stimmen = team_stimmen(a, kerzen, signale, zeugnis, set(sperre_news) if ARENA_OHNE_ANGST else sperre_n,
-                           set(g["gesperrt_bis"]), False if ARENA_OHNE_ANGST else alt_long_sperre,
-                           kerzen_1d) if neu_4h else {}
+    erfahrung_lernen(a, neue_trades)
+    bewertet = sorted((x for x in neue_trades if x[1].get("r") is not None and not x[0].get("team")),
+                      key=lambda x: x[1]["r"])
+    for b, t in ([bewertet[-1]] if bewertet and bewertet[-1][1]["r"] >= 1 else []) + \
+                ([bewertet[0]] if bewertet and bewertet[0][1]["r"] <= -0.6 else []):
+        chat(a, zeit_, b.get("spitzname", "?"), f"{'Gut' if t['r'] > 0 else 'Schlecht'} getradet ({t['r']:+.1f}R): "
+             f"{t['klasse']} {'SHORT' if t['short'] else 'LONG'} {t['asset'].replace('USDT', '')}, Phase {t.get('phase')}, "
+             f"{t['grund']}. Steht jetzt im Erfahrungsbuch fuers Team.", "tipp" if t["r"] > 0 else "fehler")
+    stimmen = {}
     for b in [b for b in a["bots"] if b.get("team") and neu_4h]:
         vorher = b["anzahl_trades"]
-        team_lauf(b, kerzen, stimmen, fb, a)
+        team_lern_lauf(b, a, kerzen, kerzen_1d, signale, set(sperre_news), set(g["gesperrt_bis"]), fb, zeit_)
         neu_t = b["trades"][len(b["trades"]) - min(b["anzahl_trades"] - vorher, len(b["trades"])):]
         gemeinsam_buchen([(b, t) for t in neu_t])
         neue_trades += [(b, t) for t in neu_t]

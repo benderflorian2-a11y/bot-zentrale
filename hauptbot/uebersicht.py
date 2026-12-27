@@ -99,7 +99,7 @@ def _geschichte(z):
             f"(ueber 1 = Plus). Die Bots steigen in einer Phase nicht ein, in der ihre Regel frueher mit mind. 30 Trades "
             f"verloren hat.</p>" + "".join(teile))
 
-KATEGORIEN = [("team", "Team-Bot", "Handelt nach den Tipps der Besten - soll spaeter Echtgeld traden"),
+KATEGORIEN = [("team", "Team-Bot", "Lernt aus jedem Trade aller Bots und handelt nur, was sich bewaehrt - soll spaeter Echtgeld traden"),
               ("labor", "Labor-Rezepte", "Im Strategie-Labor gemeinsam entwickelt, 2018-26 geprueft"),
               ("meme", "Meme-Coin-Bots", "Handeln nur Meme-Coins (DOGE, PEPE, SHIB, BONK ...)"),
               ("vollgas", "Vollgas (100 % Risiko)", "Gegenprobe: alles auf eine Karte"),
@@ -188,7 +188,7 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
                         for j, (c, p) in enumerate(b["pos"].items())) or "<span class='leise'>wartet auf Signal</span>"
         param = ", ".join(f"{k}={v}" for k, v in b["p"].items())
         if b.get("team"):
-            param = "gewichtete Tipps der 15 Besten - wer gut tippt, zaehlt mehr"
+            param = "lernt aus jedem Trade aller Bots - nimmt nur, was nachweislich Geld bringt"
         bk.append(f"<div class='bot'><div class='kopf'><span class='name'>{i + 1}. {e(b.get('spitzname', '?'))}</span>"
                   f"<span class='tag {b['seite']}'>{'LONG' if b['seite'] == 'long' else 'SHORT'} {b['hebel']}x</span></div>"
                   f"<div class='leise'>{'Team-Bot' if b.get('team') else e(b['klasse'])} ({e(param)}) &middot; "
@@ -239,6 +239,20 @@ def erstellen(st, ordner, datei="uebersicht.html", extra_texte=()):
                          f"({len(gb)}) &middot; &Oslash; {_zahl(schnitt)} &middot; bester {e(best.get('spitzname', '?'))} "
                          f"{_zahl(best['wert'])} &middot; {im_markt} im Markt</summary>"
                          f"<p class='leise'>{e(text)}</p><div class='bots'>{''.join(bk[i] for i in idx)}</div></details>")
+
+    # Erfahrungsbuch des Team-Bots
+    def _erf_zeilen(liste):
+        return "".join(f"<tr><td>{e(k.replace('|', ' &middot; '))}</td><td class='r'>{_zahl(x['n'], 0)}</td>"
+                       f"<td class='r'><span class='{'plus' if v >= 0 else 'minus'}'>{v:+.2f}R</span></td></tr>"
+                       for k, v, x in liste)
+    top_, flop_ = d.erfahrung_top(a, 6), d.erfahrung_top(a, 6, True)
+    kopf_ = "<tr><th>Lage (Strategie, Richtung, Kerze, Phase, Stimmung)</th><th class='r'>Trades</th><th class='r'>je Trade</th></tr>"
+    erf_html = (f"<p>Gelernt aus <b>{_zahl(a.get('erfahrung_trades', 0))}</b> Trades aller Bots. Der Team-Bot steigt nur ein, wenn "
+                f"die Lage im Schnitt mind. +{d.TEAM_MIN_E}R gebracht hat (aus mind. {d.TEAM_MIN_TRADES} Trades), und setzt "
+                f"je besser die Erfahrung, desto mehr (2 bis {d.TEAM_RISIKO_MAX} % Risiko). Kippt die Erfahrung, steigt er aus.</p>"
+                + (f"<p><b>Was am besten laeuft</b></p><div class='scroll'><table class='tab'>{kopf_}{_erf_zeilen(top_)}</table></div>"
+                   f"<p><b>Was am meisten kostet</b></p><div class='scroll'><table class='tab'>{kopf_}{_erf_zeilen(flop_)}</table></div>"
+                   if top_ else "<p class='leise'>Noch zu wenig Trades je Lage - das Buch fuellt sich mit jedem Trade.</p>"))
 
     # Die Firma
     fi = a.get("firma")
@@ -430,6 +444,7 @@ a.buch{{display:block;background:#151b23;border:1px solid #1f2933;border-radius:
 
 <section class="seite" id="s-labor">
 <h2>Strategie-Labor</h2>{labor_html}
+<h2>Team-Bot: Erfahrungsbuch aller Bots</h2>{erf_html}
 <h2>Team-Bot: Weg zum Echtgeld</h2>{reife_html}
 <h2>Strategie-Vergleich (live)</h2><p class="leise">Durchschnitt der lebenden Bots je Strategie, Ausstieg, Gruppe und Richtung.</p>
 <div class="scroll">{_vergleich(bots, lambda b: b['klasse'], 'Strategie')}</div>

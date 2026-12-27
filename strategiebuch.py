@@ -57,6 +57,10 @@ def abschnitte(st, jetzt=None):
                     f"{team.get('offen', 30)} % gleichzeitig. Echtgeld-Kriterien: {sum(r['ok'] for r in reife)} von {len(reife)} erfuellt.")
         teil.append("So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte "
                     "zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.")
+    top_ = d.erfahrung_top(a, 8)
+    teil.append(f"**Erfahrungsbuch:** {a.get('erfahrung_trades', 0)} Trades aller Bots ausgewertet. Der Team-Bot handelt "
+                "nur Lagen, die nachweislich Geld bringen:" if top_ else "**Erfahrungsbuch:** fuellt sich gerade.")
+    teil += [f"- {k.replace('|', ' / ')}: {v:+.2f}R je Trade aus {x['n']:.0f} Trades" for k, v, x in top_]
     s.append(("Unsere gemeinsame Strategie", teil))
 
     fi = a.get("firma")
