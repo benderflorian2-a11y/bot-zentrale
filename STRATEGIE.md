@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 27.12.2026 17:28 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 27.12.2026 17:48 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -126,6 +126,8 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 
 - 2026-12-27 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2026-12-27 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2026-12-27 16:00 **Viper:** Ich liege vorn mit +166,8%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
 
 - 2026-12-27 16:00 **Mamba 2:** ME LONG mit +0,8% (+8.07) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
@@ -181,5 +183,3 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-27 04:00 **Viper:** Ich liege vorn mit +117,1%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
 
 - 2026-12-27 04:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-27 00:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1056 Trades gemacht: 332 richtig, 724 falsch. Ohne Filter staenden sie 9,430 schlechter da - der Filter hat bisher geschuetzt.
