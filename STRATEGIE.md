@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 27.12.2026 20:48 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 27.12.2026 21:09 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -51,28 +51,30 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 
 | Gruppe | Trades | Treffer | Ø je Trade | Gewinn |
 |---|---|---|---|---|
-| Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
-| Labor-Rezepte | 9 | 44 % | +12,1 % | 2.824 |
+| Spieler (10x Hebel) | 13 | 54 % | +28,2 % | 129 |
+| Labor-Rezepte | 10 | 40 % | +10,8 % | 2.812 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
-| Scalper (Stundenkerzen) | 1 | 100 % | +0,8 % | 8 |
-| Meme-Coin-Bots | 9 | 33 % | -0,9 % | 7 |
+| Meme-Coin-Bots | 12 | 42 % | -0,4 % | 42 |
 | Studien-Bots (4 Std.) | 33 | 33 % | -1,2 % | 88 |
+| Scalper (Stundenkerzen) | 2 | 50 % | -10,8 % | -216 |
+| Vollgas (100 % Risiko) | 1 | 0 % | -13,7 % | -135 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
+| Momentum Long | 5 | 80 % | +32,0 % |
 | Ausbruch Short | 14 | 50 % | +26,6 % |
 | Team Short | 19 | 32 % | +1,1 % |
 | MehrfachZeitrahmen Short | 20 | 40 % | +0,1 % |
 | TrendMix Short | 13 | 23 % | -4,5 % |
-| TrendMix Long | 6 | 17 % | -8,2 % |
+| TrendMix Long | 7 | 14 % | -7,2 % |
 
 Beste Coins: SOXSB +63,1 %, NEAR +19,4 %, ZEC +16,4 %.
 
 Schwierigste Coins: ZEC +16,4 %, NEAR +19,4 %, SOXSB +63,1 %.
 
-Wie Trades enden: Signal weg 35x (+4,6 %), Stop 21x (-17,8 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 9x (+70,5 %).
+Wie Trades enden: Signal weg 42x (+2,7 %), Stop 21x (-17,8 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 9x (+70,5 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -96,13 +98,13 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 3 Bots, Ø 880, bester Barrakuda 2 891, schwaechster 859.
+- **Vollgas (100 % Risiko):** 3 Bots, Ø 848, bester Habicht 2 874, schwaechster 815.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 823, bester Mamba 2 935, schwaechster 785.
+- **Scalper (Stundenkerzen):** 4 Bots, Ø 817, bester Mamba 2 935, schwaechster 774.
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.001, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.954 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.372 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -123,6 +125,24 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-27 13:00: Orca ersetzt Zebra (986) - SHORT VolaAusbruch(m=1.66), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 1.9 ATR, Ausstieg TP1R, 3x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-27 20:00 **Viper:** Ich liege vorn mit +212,9%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 3 richtige und 0 falsche Entscheidungen.
+
+- 2026-12-27 20:00 **Barrakuda 2:** ME LONG -13,7% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-27 20:00 **Kranich:** ME LONG -13,7% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-27 20:00 **Bison 2:** SAHARA LONG -22,4% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-27 20:00 **Wisent 2:** PEPE LONG mit +1,8% (+17.53) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
+
+- 2026-12-27 20:00 **Pirol 2:** BOME LONG mit +3,1% (+31.01) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
+
+- 2026-12-27 20:00 **Bison 2:** Schlecht getradet (-0.8R): VolaAusbruch LONG SAHARA, Phase auf, Signal weg. Steht jetzt im Erfahrungsbuch fuers Team.
+
+- 2026-12-27 20:00 **Markt-Check:** Fear & Greed 16 (extreme Angst): keine neuen Longs. Die Arena-Bots handeln trotzdem (Erfahrung sammeln), nur die Firma pausiert ihre Longs.
+
+- 2026-12-27 20:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin’s government adoption came with a hefty price tag in 2026" (positiv, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-27 17:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -165,21 +185,3 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-27 12:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-27 11:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-27 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-27 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-27 08:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1128 Trades gemacht: 364 richtig, 764 falsch. Ohne Filter staenden sie 9,397 schlechter da - der Filter hat bisher geschuetzt.
-
-- 2026-12-27 08:00 **Viper:** Ich liege vorn mit +107,8%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
-
-- 2026-12-27 08:00 **Markt-Check:** Fear & Greed 16 (extreme Angst): keine neuen Longs. Shorts und bestehende Positionen laufen weiter.
-
-- 2026-12-27 08:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-27 05:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-27 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-27 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
