@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 27.12.2026 17:48 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 27.12.2026 18:08 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -52,7 +52,7 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Gruppe | Trades | Treffer | Ø je Trade | Gewinn |
 |---|---|---|---|---|
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
-| Labor-Rezepte | 8 | 38 % | +3,8 % | 1.436 |
+| Labor-Rezepte | 9 | 44 % | +12,1 % | 2.824 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
 | Scalper (Stundenkerzen) | 1 | 100 % | +0,8 % | 8 |
 | Meme-Coin-Bots | 9 | 33 % | -0,9 % | 7 |
@@ -72,7 +72,7 @@ Beste Coins: SOXSB +63,1 %, NEAR +19,4 %, ZEC +16,4 %.
 
 Schwierigste Coins: ZEC +16,4 %, NEAR +19,4 %, SOXSB +63,1 %.
 
-Wie Trades enden: Signal weg 35x (+4,6 %), Stop 21x (-17,8 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 8x (+69,4 %).
+Wie Trades enden: Signal weg 35x (+4,6 %), Stop 21x (-17,8 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 9x (+70,5 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -96,13 +96,13 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 3 Bots, Ø 990, bester Barrakuda 2 990, schwaechster 990.
+- **Vollgas (100 % Risiko):** 3 Bots, Ø 861, bester Barrakuda 2 927, schwaechster 728.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 864, bester Mamba 2 1.005, schwaechster 816.
+- **Scalper (Stundenkerzen):** 4 Bots, Ø 827, bester Mamba 2 970, schwaechster 779.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 999, bester Hermelin 2 1.066, schwaechster 972.
+- **Meme-Coin-Bots:** 15 Bots, Ø 997, bester Hermelin 2 1.066, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.424 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.817 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -123,6 +123,12 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-27 13:00: Orca ersetzt Zebra (986) - SHORT VolaAusbruch(m=1.66), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 1.9 ATR, Ausstieg TP1R, 3x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-27 17:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
+- 2026-12-27 17:00 **Viper:** PUMP LONG mit +78,8% (+1387.68) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-27 17:00 **Viper:** Gut getradet (+1.4R): Momentum LONG PUMP, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-27 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -177,9 +183,3 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-27 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2026-12-27 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-27 04:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1094 Trades gemacht: 341 richtig, 753 falsch. Ohne Filter staenden sie 9,876 schlechter da - der Filter hat bisher geschuetzt.
-
-- 2026-12-27 04:00 **Viper:** Ich liege vorn mit +117,1%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
-
-- 2026-12-27 04:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
