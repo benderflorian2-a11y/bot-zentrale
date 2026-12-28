@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 28.12.2026 17:09 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 28.12.2026 17:29 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -118,7 +118,7 @@ Letzter Lauf 2026-12-28 13:53 UTC: 42.261 Rezepte getestet. 2317 haben auch 2025
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 1.029, bester Lama 2 1.294, schwaechster 972.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 1.125 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 1.183 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -145,6 +145,8 @@ Letzter Lauf 2026-12-28 13:53 UTC: 42.261 Rezepte getestet. 2317 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-28 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2026-12-28 16:00 **Stier 2:** Ich liege vorn mit +114,6%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 1 richtige und 0 falsche Entscheidungen.
 
@@ -203,5 +205,3 @@ Letzter Lauf 2026-12-28 13:53 UTC: 42.261 Rezepte getestet. 2317 haben auch 2025
 - 2026-12-28 12:00 **Lama:** HOME LONG mit +80,2% (+799.99) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-28 12:00 **Stier 2:** HOME LONG mit +80,2% (+799.99) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-28 12:00 **Marder 2:** HOME LONG mit +80,2% (+799.99) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
