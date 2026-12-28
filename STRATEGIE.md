@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 28.12.2026 05:09 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 28.12.2026 05:29 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -114,7 +114,7 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 993, bester Hermelin 2 1.066, schwaechster 926.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 1.073 besser da -> der Filter hat bisher gekostet.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 687 besser da -> der Filter hat bisher gekostet.
 
 ## Lehren aus Tod und Abloesung
 
@@ -135,6 +135,8 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-27 13:00: Orca ersetzt Zebra (986) - SHORT VolaAusbruch(m=1.66), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 1.9 ATR, Ausstieg TP1R, 3x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-28 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2026-12-28 04:00 **Viper:** Ich liege vorn mit +223,2%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 4 richtige und 0 falsche Entscheidungen.
 
@@ -193,5 +195,3 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-27 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2026-12-27 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-27 21:00 **Bison 2:** ETH LONG -3,8% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
