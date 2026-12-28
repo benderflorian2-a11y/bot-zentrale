@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 28.12.2026 03:48 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 28.12.2026 04:08 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -51,31 +51,31 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 
 | Gruppe | Trades | Treffer | Ø je Trade | Gewinn |
 |---|---|---|---|---|
-| Spieler (10x Hebel) | 14 | 50 % | +23,5 % | -193 |
+| Spieler (10x Hebel) | 16 | 44 % | +13,6 % | -1.299 |
 | Labor-Rezepte | 12 | 33 % | +4,0 % | 2.222 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
 | Meme-Coin-Bots | 12 | 42 % | -0,4 % | 42 |
 | Studien-Bots (4 Std.) | 33 | 33 % | -1,2 % | 88 |
-| Scalper (Stundenkerzen) | 6 | 17 % | -15,7 % | -935 |
-| Vollgas (100 % Risiko) | 2 | 0 % | -25,6 % | -457 |
+| Scalper (Stundenkerzen) | 7 | 29 % | -11,1 % | -815 |
+| Vollgas (100 % Risiko) | 4 | 0 % | -40,8 % | -1.564 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
 | Ausbruch Short | 14 | 50 % | +26,6 % |
-| Momentum Long | 7 | 57 % | +18,5 % |
+| Momentum Long | 9 | 44 % | +2,0 % |
 | Team Short | 19 | 32 % | +1,1 % |
 | MehrfachZeitrahmen Short | 20 | 40 % | +0,1 % |
 | TrendMix Short | 13 | 23 % | -4,5 % |
 | TrendMix Long | 7 | 14 % | -7,2 % |
-| Ausbruch Long | 5 | 0 % | -25,8 % |
+| Ausbruch Long | 6 | 17 % | -18,8 % |
 
-Beste Coins: SOXSB +63,1 %, NEAR +19,4 %, ZEC +13,1 %.
+Beste Coins: SOXSB +63,1 %, NEAR +19,4 %, ZEC +13,1 %, ME -27,7 %.
 
-Schwierigste Coins: ZEC +13,1 %, NEAR +19,4 %, SOXSB +63,1 %.
+Schwierigste Coins: ME -27,7 %, ZEC +13,1 %, NEAR +19,4 %, SOXSB +63,1 %.
 
-Wie Trades enden: Signal weg 45x (+0,8 %), Stop 26x (-19,3 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 9x (+70,5 %).
+Wie Trades enden: Signal weg 45x (+0,8 %), Stop 30x (-24,2 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 10x (+65,1 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -99,13 +99,13 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 3 Bots, Ø 567, bester Gepard 2 639, schwaechster 519.
+- **Vollgas (100 % Risiko):** 3 Bots, Ø 478, bester Barrakuda 2 542, schwaechster 446.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 779, bester Mamba 2 820, schwaechster 707.
+- **Scalper (Stundenkerzen):** 4 Bots, Ø 781, bester Viper 2 851, schwaechster 707.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 993, bester Hermelin 2 1.066, schwaechster 920.
+- **Meme-Coin-Bots:** 15 Bots, Ø 992, bester Hermelin 2 1.066, schwaechster 915.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 881 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 605 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -126,6 +126,16 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-27 13:00: Orca ersetzt Zebra (986) - SHORT VolaAusbruch(m=1.66), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 1.9 ATR, Ausstieg TP1R, 3x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-28 03:00 **Gepard 2:** DYM LONG -55,9% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+
+- 2026-12-28 03:00 **Pirol:** ME LONG -55,9% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+
+- 2026-12-28 03:00 **Albatros:** DYM LONG -55,9% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+
+- 2026-12-28 03:00 **Viper 2:** HOME LONG mit +16,4% (+120.12) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-28 03:00 **Albatros:** Schlecht getradet (-1.0R): VolaAusbruch LONG DYM, Phase seit, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-28 02:00 **Elch 2:** ID LONG -55,9% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
 
@@ -176,13 +186,3 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-27 20:00 **Pirol 2:** BOME LONG mit +3,1% (+31.01) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
 
 - 2026-12-27 20:00 **Bison 2:** Schlecht getradet (-0.8R): VolaAusbruch LONG SAHARA, Phase auf, Signal weg. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2026-12-27 20:00 **Markt-Check:** Fear & Greed 16 (extreme Angst): keine neuen Longs. Die Arena-Bots handeln trotzdem (Erfahrung sammeln), nur die Firma pausiert ihre Longs.
-
-- 2026-12-27 20:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin’s government adoption came with a hefty price tag in 2026" (positiv, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-27 17:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-27 17:00 **Viper:** PUMP LONG mit +78,8% (+1387.68) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-27 17:00 **Viper:** Gut getradet (+1.4R): Momentum LONG PUMP, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
