@@ -414,3 +414,6 @@ Waechter ok (48,314.71)
 Waechter ok (48,340.96)
 Waechter ok (48,429.33)
 Waechter ok (47,893.91)
+2026-12-28 09:09  [PAPIER] BTCUSDT 49,282.20 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2026-12-28 09:09  [PAPIER] NO TRADE - Abweichung zu klein.
+2026-12-28 09:09  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
