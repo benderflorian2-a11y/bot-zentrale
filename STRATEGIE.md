@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 28.12.2026 05:49 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 28.12.2026 06:09 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,7 +11,7 @@ Geschichte: 2018-24 +743,4 % pro Jahr, Pruefung 2025-26 +498,8 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 57 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 62 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Momentum / long / 4h / auf / angst: -0.15R je Trade aus 9 Trades
 
@@ -59,9 +59,9 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 |---|---|---|---|---|
 | Spieler (10x Hebel) | 16 | 44 % | +13,6 % | -1.299 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
-| Meme-Coin-Bots | 12 | 42 % | -0,4 % | 42 |
+| Meme-Coin-Bots | 13 | 38 % | -1,3 % | -87 |
 | Studien-Bots (4 Std.) | 34 | 32 % | -1,6 % | -58 |
-| Scalper (Stundenkerzen) | 7 | 29 % | -11,1 % | -815 |
+| Scalper (Stundenkerzen) | 11 | 36 % | -5,4 % | -662 |
 | Labor-Rezepte | 46 | 11 % | -12,5 % | -3.935 |
 | Vollgas (100 % Risiko) | 4 | 0 % | -40,8 % | -1.564 |
 
@@ -73,18 +73,18 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Team Short | 19 | 32 % | +1,1 % |
 | MehrfachZeitrahmen Short | 20 | 40 % | +0,1 % |
 | TrendMix Short | 13 | 23 % | -4,5 % |
-| Momentum Long | 15 | 33 % | -8,1 % |
+| Momentum Long | 17 | 29 % | -8,3 % |
 | MehrfachZeitrahmen Long | 6 | 0 % | -10,7 % |
 | TrendMix Long | 8 | 12 % | -11,3 % |
-| Ausbruch Long | 11 | 9 % | -20,2 % |
+| Ausbruch Long | 12 | 17 % | -17,2 % |
 | Volumen Long | 12 | 0 % | -23,8 % |
-| VolaAusbruch Long | 6 | 0 % | -32,2 % |
+| VolaAusbruch Long | 7 | 14 % | -25,1 % |
 
-Beste Coins: SOXSB +63,1 %, NEAR +19,4 %, ZEC +13,1 %, TRX -0,6 %, ID -22,7 %.
+Beste Coins: SOXSB +63,1 %, HOME +21,8 %, NEAR +19,4 %, ZEC +13,1 %, TRX -0,6 %.
 
 Schwierigste Coins: ME -25,5 %, ID -22,7 %, TRX -0,6 %, ZEC +13,1 %, NEAR +19,4 %.
 
-Wie Trades enden: Signal weg 79x (-7,7 %), Stop 31x (-23,3 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 10x (+65,1 %).
+Wie Trades enden: Signal weg 79x (-7,7 %), Stop 34x (-22,1 %), Team uneinig 18x (+2,3 %), Gewinnmitnahme 12x (+57,0 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -108,13 +108,13 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 3 Bots, Ø 473, bester Barrakuda 2 537, schwaechster 441.
+- **Vollgas (100 % Risiko):** 3 Bots, Ø 425, bester Barrakuda 2 466, schwaechster 383.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 823, bester Viper 2 939, schwaechster 710.
+- **Scalper (Stundenkerzen):** 4 Bots, Ø 831, bester Viper 2 989, schwaechster 677.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 993, bester Hermelin 2 1.066, schwaechster 926.
+- **Meme-Coin-Bots:** 15 Bots, Ø 992, bester Hermelin 2 1.066, schwaechster 902.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 687 besser da -> der Filter hat bisher gekostet.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 521 besser da -> der Filter hat bisher gekostet.
 
 ## Lehren aus Tod und Abloesung
 
@@ -135,6 +135,20 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-27 13:00: Orca ersetzt Zebra (986) - SHORT VolaAusbruch(m=1.66), nur wenn auch Volumen(f=3.0) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 1.9 ATR, Ausstieg TP1R, 3x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-28 05:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
+- 2026-12-28 05:00 **Mamba 2:** TAO LONG -7,4% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
+
+- 2026-12-28 05:00 **Skorpion 2:** TAO LONG -7,4% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
+
+- 2026-12-28 05:00 **Pirol 2:** NEIRO LONG -12,5% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+
+- 2026-12-28 05:00 **Viper 2:** HOME LONG mit +16,3% (+138.88) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-28 05:00 **Bison 2:** HOME LONG mit +17,5% (+130.23) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-28 05:00 **Skorpion 2:** Schlecht getradet (-1.0R): Momentum LONG TAO, Phase auf, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-28 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -181,17 +195,3 @@ Letzter Lauf 2026-12-27 12:55 UTC: 71.397 Rezepte getestet. 3466 haben auch 2025
 - 2026-12-28 00:00 **Kranich:** AT LONG -37,6% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
 
 - 2026-12-28 00:00 **Kranich:** Schlecht getradet (-0.7R): Ausbruch LONG AT, Phase auf, Signal weg. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2026-12-28 00:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin’s government adoption came with a hefty price tag in 2026" (positiv, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-27 23:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-27 23:00 **Mamba 2:** AT LONG -15,7% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
-
-- 2026-12-27 23:00 **Skorpion 2:** SAHARA LONG -26,7% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
-
-- 2026-12-27 23:00 **Viper 2:** SAHARA LONG -26,7% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
-
-- 2026-12-27 23:00 **Viper 2:** Schlecht getradet (-1.0R): Ausbruch LONG SAHARA, Phase auf, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2026-12-27 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
