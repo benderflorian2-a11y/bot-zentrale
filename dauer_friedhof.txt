@@ -1,0 +1,12 @@
+2026-12-28 11:00 UTC  GESTORBEN: Albatros (LONG-VolaAusbruch(m=1.0) TP1.5R 10x #1) - Endwert 88.90 (Hoch 1000.00), 3 Trades, 0 Liquidationen, 3 Fehlausbrueche
+    Fehler: 3x Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+    Nachfolger: Piranha (LABOR-LONG-VolaAusbruch(m=3.0) ohne 1x #87 +Filter MehrfachZeitrahmen)
+    Lehren: Labor-Erbe: LONG VolaAusbruch(m=3.0), nur wenn auch MehrfachZeitrahmen(w=25) zustimmt, 4-Std.-Kerzen, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.4 ATR, Ausstieg ohne, 1x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
+2026-12-28 11:00 UTC  GESTORBEN: Elch 2 (LABOR-LONG-Volumen(f=3.0) TP1.5R 10x #12 +Filter Momentum) - Endwert 88.90 (Hoch 1000.00), 3 Trades, 0 Liquidationen, 3 Fehlausbrueche
+    Fehler: 3x Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+    Nachfolger: Puma 3 (LABOR-LONG-Ausbruch(n=16,m=23) Sichern 3x #88 +Filter VolaAusbruch)
+    Lehren: Labor: Training +215%/Jahr, Pruefung 2025-26 +76%/Jahr; Labor-Erbe: LONG Ausbruch(n=16, m=23), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.3 ATR, Ausstieg Sichern, 3x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig
+2026-12-28 11:00 UTC  GESTORBEN: Gepard 2 (VOLLGAS-LONG-VolaAusbruch(m=1.0) TP1.5R 10x #1) - Endwert 88.90 (Hoch 1000.00), 3 Trades, 0 Liquidationen, 3 Fehlausbrueche
+    Fehler: 3x Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+    Nachfolger: Orca 3 (VOLLGAS-LONG-TrendMix(stop=0.137) TP1.5R 10x #89)
+    Lehren: 3 von 3 Verlusten waren Fehlausbrueche -> Stop 2.5 ATR; Evolution: TrendMix von Adler 3 (stop 0.15->0.137), Ausstieg TP1.5R von Viper
