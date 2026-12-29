@@ -35,7 +35,7 @@ button:active{background:#1858c4}pre{white-space:pre-wrap;font-size:12px}.blitz{
 a.buch{display:block;background:#151b23;border:1px solid #1f2933;border-radius:12px;padding:11px 12px;color:#9ecbff;text-decoration:none;font-weight:600;margin-top:10px}
 </style></head><body>
 <header><div class="kopf"><h1>&#129302; Bot-Zentrale</h1><button id="neu" onclick="aktualisieren()">&#x21bb; Neu laden</button></div>
-<div class="leise">NUR SPIELGELD &middot; 30 Coins + Memes &middot; Stand 29.12.2026 20:30</div>
+<div class="leise">NUR SPIELGELD &middot; 30 Coins + Memes &middot; Stand 29.12.2026 20:51</div>
 <div class="live" id="live"><span class="punkt"></span>Live-Kurse werden geladen ...</div></header>
 <nav id="nav"><a href="#start">&Uuml;berblick</a><a href="#bots">Bots</a><a href="#firma">Firma</a><a href="#labor">Labor &amp; Team</a><a href="#chat">Gespr&auml;ch</a><a href="#mehr">Mehr</a></nav>
 
@@ -137,7 +137,7 @@ async function tick() {
     setze('gesamt', fmt(gesamt, 0)); setze('gesamt_pz', pz(gesamt / START - 1));
     document.getElementById('live').innerHTML = '<span class="punkt"></span>LIVE &middot; Kurse von ' + new Date().toLocaleTimeString('de-DE');
   } catch (x) { const l = document.getElementById('live'); l.style.background = '#3a2a12'; l.style.color = '#f0b44c';
-    l.innerHTML = 'Live-Kurse hier nicht erreichbar (kein Internet oder Vorschau blockiert) - Stand von 29.12.2026 20:30'; }
+    l.innerHTML = 'Live-Kurse hier nicht erreichbar (kein Internet oder Vorschau blockiert) - Stand von 29.12.2026 20:51'; }
 }
 async function aktualisieren() {
   const k = document.getElementById('neu'); k.textContent = 'Lade ...'; k.disabled = true;
