@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 29.12.2026 19:50 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 29.12.2026 20:10 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,15 +11,15 @@ Geschichte: 2018-24 +752,6 % pro Jahr, Pruefung 2025-26 +520,4 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 203 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 206 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Ausbruch / long / 1h / auf / angst: +0.24R je Trade aus 10 Trades
 
 - VolaAusbruch / long / 1h / auf / angst: +0.18R je Trade aus 10 Trades
 
-- Ruecksetzer / long / 1h / auf / angst: -0.02R je Trade aus 9 Trades
-
 - Momentum / long / 4h / auf / angst: -0.03R je Trade aus 26 Trades
+
+- Ruecksetzer / long / 1h / auf / angst: -0.09R je Trade aus 10 Trades
 
 - Momentum / long / 1h / auf / angst: -0.10R je Trade aus 9 Trades
 
@@ -72,9 +72,9 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Tagesbots | 2 | 100 % | +80,2 % | 1.600 |
 | Vollgas (100 % Risiko) | 1 | 100 % | +78,8 % | 781 |
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
-| Scalper (Stundenkerzen) | 56 | 55 % | +2,2 % | 861 |
+| Scalper (Stundenkerzen) | 58 | 53 % | +1,9 % | 671 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
-| Meme-Coin-Bots | 23 | 35 % | -1,1 % | -207 |
+| Meme-Coin-Bots | 24 | 33 % | -1,9 % | -442 |
 | Labor-Rezepte | 88 | 22 % | -3,2 % | -2.370 |
 | Studien-Bots (4 Std.) | 46 | 28 % | -3,4 % | -1.831 |
 
@@ -83,10 +83,10 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
 | Ausbruch Short | 14 | 50 % | +26,6 % |
-| Ausbruch Long | 26 | 42 % | +6,4 % |
-| Momentum Long | 46 | 43 % | +4,4 % |
-| Ruecksetzer Long | 16 | 69 % | +4,1 % |
+| Ausbruch Long | 27 | 41 % | +6,0 % |
 | MehrfachZeitrahmen Short | 21 | 43 % | +3,9 % |
+| Momentum Long | 47 | 43 % | +3,9 % |
+| Ruecksetzer Long | 17 | 65 % | +3,4 % |
 | TrendMix Long | 14 | 29 % | +1,9 % |
 | Team Short | 19 | 32 % | +1,1 % |
 | Marktphase Long | 6 | 0 % | -1,5 % |
@@ -95,11 +95,11 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | MehrfachZeitrahmen Long | 16 | 6 % | -8,7 % |
 | Volumen Long | 23 | 4 % | -16,2 % |
 
-Beste Coins: SOXSB +63,1 %, HOME +23,3 %, BANK +20,1 %, NEAR +15,5 %, UNI +10,9 %.
+Beste Coins: SOXSB +63,1 %, HOME +23,3 %, BANK +20,1 %, NEAR +15,5 %, ZEC +9,1 %.
 
 Schwierigste Coins: DYM -21,3 %, ID -15,9 %, THE -15,9 %, SAHARA -13,2 %, PAXG -4,4 %.
 
-Wie Trades enden: Signal weg 119x (-7,9 %), Stop 58x (-15,5 %), Gewinnmitnahme 52x (+40,2 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Signal weg 119x (-7,9 %), Stop 61x (-15,3 %), Gewinnmitnahme 52x (+40,2 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -123,13 +123,13 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.527, bester Orca 3 1.527, schwaechster 1.527.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.480, bester Orca 3 1.480, schwaechster 1.480.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.182, bester Mamba 2 1.533, schwaechster 646.
+- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.171, bester Mamba 2 1.498, schwaechster 686.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 961, bester Lama 2 1.270, schwaechster 812.
+- **Meme-Coin-Bots:** 15 Bots, Ø 959, bester Lama 2 1.280, schwaechster 814.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 3.798 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 3.824 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -156,6 +156,14 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-29 19:00 **Viper 2:** PEPE LONG -5,2% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
+
+- 2026-12-29 19:00 **Mamba 2:** UNI LONG -7,0% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+
+- 2026-12-29 19:00 **Pirol 2:** PENGU LONG -20,8% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+
+- 2026-12-29 19:00 **Viper 2:** Schlecht getradet (-1.0R): Ausbruch LONG PEPE, Phase seit, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-29 18:00 **Kaiman:** PAXG SHORT mit +4,3% (+43.12) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
@@ -208,11 +216,3 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 - 2026-12-29 13:00 **Labor:** Schakal 2 ersetzt Orca 2 (-88,2%). Neues Rezept: LONG Volumen(f=3.06), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +752,6%/Jahr, Pruefung 2025-26 +520,4%/Jahr.
 
 - 2026-12-29 12:00 **Stier 2:** Ich liege vorn mit +206,4%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
-
-- 2026-12-29 12:00 **Mamba 2:** HYPE LONG -4,3% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
-
-- 2026-12-29 12:00 **Yak 2:** PENGU SHORT -16,8% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
-
-- 2026-12-29 12:00 **Bison 2:** BANK LONG -27,7% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
-
-- 2026-12-29 12:00 **Mamba 2:** Schlecht getradet (-1.0R): Ruecksetzer LONG HYPE, Phase auf, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
