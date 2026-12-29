@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 29.12.2026 23:31 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 29.12.2026 23:51 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -159,6 +159,8 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 
 - 2026-12-29 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2026-12-29 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2026-12-29 22:00 **Mamba 2:** PUMP LONG mit +1,3% (+18.00) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
 
 - 2026-12-29 21:00 **Viper 2:** LTC LONG -2,0% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
@@ -214,5 +216,3 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 - 2026-12-29 16:00 **Grizzly:** HOME LONG -2,1% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
 
 - 2026-12-29 16:00 **Viper 3:** HOME LONG -2,1% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
-
-- 2026-12-29 16:00 **Hornisse 2:** BANK LONG mit +1,0% (+7.87) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
