@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 29.12.2026 04:50 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 29.12.2026 05:10 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,7 +11,7 @@ Geschichte: 2018-24 +743,4 % pro Jahr, Pruefung 2025-26 +498,8 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 164 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 167 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Ausbruch / long / 1h / auf / angst: +0.32R je Trade aus 9 Trades
 
@@ -51,7 +51,7 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 
 - Fear & Greed 12 (extreme Angst): keine neuen Longs (gilt nur noch fuer die Firma)
 
-- Gemeinsam gesperrt (7 von 10 Trades verloren): ID long, PUMP long, DYM long, THE long
+- Gemeinsam gesperrt (7 von 10 Trades verloren): PUMP long, DYM long, THE long
 
 - Seit 27.12.: Die Arena-Bots handeln auch bei extremer Angst und fallendem Bitcoin, um Erfahrung zu sammeln. Nur die Firma behaelt die im Labor getesteten Marktpausen.
 
@@ -68,8 +68,9 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Gruppe | Trades | Treffer | Ø je Trade | Gewinn |
 |---|---|---|---|---|
 | Tagesbots | 2 | 100 % | +80,2 % | 1.600 |
+| Vollgas (100 % Risiko) | 1 | 100 % | +78,8 % | 781 |
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
-| Scalper (Stundenkerzen) | 36 | 58 % | +2,2 % | 563 |
+| Scalper (Stundenkerzen) | 38 | 58 % | +2,0 % | 504 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
 | Meme-Coin-Bots | 19 | 42 % | +0,0 % | 57 |
 | Studien-Bots (4 Std.) | 45 | 27 % | -3,6 % | -1.875 |
@@ -81,14 +82,14 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 |---|---|---|---|
 | Ausbruch Short | 14 | 50 % | +26,6 % |
 | Ausbruch Long | 20 | 50 % | +7,5 % |
+| Momentum Long | 35 | 43 % | +3,9 % |
 | MehrfachZeitrahmen Short | 21 | 43 % | +3,9 % |
-| Momentum Long | 34 | 41 % | +3,9 % |
 | Team Short | 19 | 32 % | +1,1 % |
 | Ruecksetzer Long | 12 | 67 % | +0,1 % |
+| TrendMix Long | 15 | 33 % | -1,4 % |
 | Marktphase Long | 6 | 0 % | -1,5 % |
 | TrendMix Short | 13 | 23 % | -4,5 % |
-| VolaAusbruch Long | 20 | 35 % | -6,7 % |
-| TrendMix Long | 14 | 29 % | -7,2 % |
+| VolaAusbruch Long | 21 | 33 % | -6,7 % |
 | MehrfachZeitrahmen Long | 16 | 6 % | -8,7 % |
 | Volumen Long | 27 | 4 % | -20,1 % |
 
@@ -96,7 +97,7 @@ Beste Coins: SOXSB +63,1 %, HOME +30,8 %, NEAR +19,4 %, ZEC +10,8 %, MEME +3,2 %
 
 Schwierigste Coins: DYM -21,3 %, THE -20,6 %, ID -19,5 %, SAHARA -13,9 %, TRX -1,2 %.
 
-Wie Trades enden: Signal weg 121x (-10,4 %), Stop 44x (-17,0 %), Gewinnmitnahme 40x (+44,0 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Signal weg 122x (-10,4 %), Stop 44x (-17,0 %), Gewinnmitnahme 42x (+44,0 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -120,13 +121,13 @@ Letzter Lauf 2026-12-28 13:53 UTC: 42.261 Rezepte getestet. 2317 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.602, bester Orca 3 1.602, schwaechster 1.602.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.762, bester Orca 3 1.762, schwaechster 1.762.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.134, bester Viper 2 1.603, schwaechster 630.
+- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.128, bester Viper 2 1.607, schwaechster 648.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 982, bester Lama 2 1.184, schwaechster 842.
+- **Meme-Coin-Bots:** 15 Bots, Ø 999, bester Lama 2 1.273, schwaechster 846.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 3.749 besser da -> der Filter hat bisher gekostet.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 2.430 besser da -> der Filter hat bisher gekostet.
 
 ## Lehren aus Tod und Abloesung
 
@@ -153,6 +154,20 @@ Letzter Lauf 2026-12-28 13:53 UTC: 42.261 Rezepte getestet. 2317 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-29 04:00 **Stier 2:** Ich liege vorn mit +190,2%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
+
+- 2026-12-29 04:00 **Bison 2:** PROM LONG -6,5% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-29 04:00 **Skorpion 2:** UNI LONG mit +5,4% (+33.20) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-29 04:00 **Orca 3:** UNI LONG mit +78,8% (+780.60) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-29 04:00 **Bison 2:** Schlecht getradet (-0.7R): VolaAusbruch LONG PROM, Phase ab, Signal weg. Steht jetzt im Erfahrungsbuch fuers Team.
+
+- 2026-12-29 04:00 **Orca 3:** Gut getradet (+1.4R): TrendMix LONG UNI, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
+
+- 2026-12-29 04:00 **Nachrichten-Check:** Neueste Meldung: "No ‘Merry Christmas’ for crypto as holiday hacks hit record high" (positiv, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-29 01:00 **Viper:** FRAX LONG -55,9% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
 
@@ -199,17 +214,3 @@ Letzter Lauf 2026-12-28 13:53 UTC: 42.261 Rezepte getestet. 2317 haben auch 2025
 - 2026-12-28 20:00 **Markt-Check:** Fear & Greed 13 (extreme Angst): keine neuen Longs. Die Arena-Bots handeln trotzdem (Erfahrung sammeln), nur die Firma pausiert ihre Longs.
 
 - 2026-12-28 20:00 **Nachrichten-Check:** Neueste Meldung: "No ‘Merry Christmas’ for crypto as holiday hacks hit record high" (positiv, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-28 19:00 **Bison 2:** HOME LONG -26,7% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
-
-- 2026-12-28 19:00 **Skorpion 2:** HOME LONG -26,7% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
-
-- 2026-12-28 19:00 **Viper 2:** HOME LONG -26,7% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
-
-- 2026-12-28 19:00 **Viper 2:** Schlecht getradet (-1.0R): Ausbruch LONG HOME, Phase auf, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2026-12-28 18:00 **Grizzly:** HOME LONG mit +47,4% (+398.39) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-28 18:00 **Puma 3:** HOME LONG mit +78,0% (+777.35) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-28 18:00 **Stier 2:** HOME LONG mit +80,2% (+1439.61) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
