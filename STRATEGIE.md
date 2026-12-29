@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 29.12.2026 10:50 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 29.12.2026 11:10 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,13 +11,13 @@ Geschichte: 2018-24 +743,4 % pro Jahr, Pruefung 2025-26 +498,8 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 180 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 184 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
-- Ausbruch / long / 1h / auf / angst: +0.32R je Trade aus 9 Trades
+- Ausbruch / long / 1h / auf / angst: +0.28R je Trade aus 10 Trades
 
 - VolaAusbruch / long / 1h / auf / angst: +0.20R je Trade aus 9 Trades
 
-- Momentum / long / 4h / auf / angst: +0.00R je Trade aus 22 Trades
+- Momentum / long / 4h / auf / angst: -0.03R je Trade aus 23 Trades
 
 - TrendMix / long / 4h / auf / angst: -0.14R je Trade aus 9 Trades
 
@@ -72,21 +72,21 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Tagesbots | 2 | 100 % | +80,2 % | 1.600 |
 | Vollgas (100 % Risiko) | 1 | 100 % | +78,8 % | 781 |
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
-| Scalper (Stundenkerzen) | 41 | 56 % | +1,9 % | 524 |
+| Scalper (Stundenkerzen) | 44 | 55 % | +1,8 % | 550 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
 | Meme-Coin-Bots | 22 | 36 % | -0,4 % | -43 |
 | Studien-Bots (4 Std.) | 45 | 27 % | -3,6 % | -1.875 |
-| Labor-Rezepte | 97 | 19 % | -9,7 % | -6.130 |
+| Labor-Rezepte | 98 | 18 % | -9,9 % | -6.581 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
 | Ausbruch Short | 14 | 50 % | +26,6 % |
-| Ausbruch Long | 22 | 45 % | +4,2 % |
+| Ausbruch Long | 23 | 43 % | +4,0 % |
 | MehrfachZeitrahmen Short | 21 | 43 % | +3,9 % |
-| Momentum Long | 40 | 40 % | +2,4 % |
-| Ruecksetzer Long | 13 | 69 % | +1,2 % |
+| Ruecksetzer Long | 14 | 71 % | +1,7 % |
+| Momentum Long | 42 | 38 % | +1,2 % |
 | Team Short | 19 | 32 % | +1,1 % |
 | Marktphase Long | 6 | 0 % | -1,5 % |
 | TrendMix Short | 13 | 23 % | -4,5 % |
@@ -95,11 +95,11 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | MehrfachZeitrahmen Long | 16 | 6 % | -8,7 % |
 | Volumen Long | 28 | 4 % | -21,3 % |
 
-Beste Coins: SOXSB +63,1 %, NEAR +19,4 %, HOME +18,6 %, UNI +10,9 %, ZEC +10,8 %.
+Beste Coins: SOXSB +63,1 %, NEAR +19,4 %, HOME +16,8 %, UNI +10,9 %, ZEC +10,8 %.
 
 Schwierigste Coins: DYM -21,3 %, THE -20,6 %, ID -19,5 %, SAHARA -13,9 %, TRX -1,2 %.
 
-Wie Trades enden: Signal weg 123x (-10,2 %), Stop 55x (-20,0 %), Gewinnmitnahme 43x (+44,8 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Signal weg 125x (-10,0 %), Stop 57x (-20,0 %), Gewinnmitnahme 43x (+44,8 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -123,13 +123,13 @@ Letzter Lauf 2026-12-28 13:53 UTC: 42.261 Rezepte getestet. 2317 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.621, bester Orca 3 1.621, schwaechster 1.621.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.575, bester Orca 3 1.575, schwaechster 1.575.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.130, bester Viper 2 1.623, schwaechster 610.
+- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.132, bester Viper 2 1.577, schwaechster 549.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 988, bester Lama 2 1.261, schwaechster 806.
+- **Meme-Coin-Bots:** 15 Bots, Ø 986, bester Lama 2 1.256, schwaechster 803.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.280 besser da -> der Filter hat bisher gekostet.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.445 besser da -> der Filter hat bisher gekostet.
 
 ## Lehren aus Tod und Abloesung
 
@@ -156,6 +156,16 @@ Letzter Lauf 2026-12-28 13:53 UTC: 42.261 Rezepte getestet. 2317 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-29 10:00 **Viper 2:** NVDAB LONG -0,8% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-29 10:00 **Skorpion 2:** SOXLB LONG -8,2% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+
+- 2026-12-29 10:00 **Hornisse 2:** HOME LONG -35,7% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
+
+- 2026-12-29 10:00 **Mamba 2:** HOME LONG mit +8,2% (+88.02) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
+
+- 2026-12-29 10:00 **Hornisse 2:** Schlecht getradet (-1.0R): Momentum LONG HOME, Phase auf, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-29 09:00 **Orca 2:** HOME LONG -54,9% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
 
@@ -206,13 +216,3 @@ Letzter Lauf 2026-12-28 13:53 UTC: 42.261 Rezepte getestet. 2317 haben auch 2025
 - 2026-12-29 04:00 **Bison 2:** Schlecht getradet (-0.7R): VolaAusbruch LONG PROM, Phase ab, Signal weg. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-29 04:00 **Orca 3:** Gut getradet (+1.4R): TrendMix LONG UNI, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2026-12-29 04:00 **Nachrichten-Check:** Neueste Meldung: "No ‘Merry Christmas’ for crypto as holiday hacks hit record high" (positiv, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-29 01:00 **Viper:** FRAX LONG -55,9% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
-
-- 2026-12-29 01:00 **Viper:** Schlecht getradet (-1.0R): Momentum LONG FRAX, Phase auf, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2026-12-29 00:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1048 Trades gemacht: 358 richtig, 690 falsch. Ohne Filter staenden sie 1,071 besser da - der Filter hat bisher gekostet.
-
-- 2026-12-29 00:00 **Stier 2:** Ich liege vorn mit +223,6%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
