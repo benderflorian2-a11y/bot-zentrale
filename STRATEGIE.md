@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 29.12.2026 08:50 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 29.12.2026 09:11 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,7 +11,7 @@ Geschichte: 2018-24 +743,4 % pro Jahr, Pruefung 2025-26 +498,8 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 170 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 173 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Ausbruch / long / 1h / auf / angst: +0.32R je Trade aus 9 Trades
 
@@ -72,7 +72,7 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
 | Scalper (Stundenkerzen) | 40 | 57 % | +2,1 % | 597 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
-| Meme-Coin-Bots | 19 | 42 % | +0,0 % | 57 |
+| Meme-Coin-Bots | 22 | 36 % | -0,4 % | -43 |
 | Studien-Bots (4 Std.) | 45 | 27 % | -3,6 % | -1.875 |
 | Labor-Rezepte | 91 | 20 % | -6,7 % | -4.234 |
 
@@ -81,13 +81,13 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
 | Ausbruch Short | 14 | 50 % | +26,6 % |
-| Ausbruch Long | 20 | 50 % | +7,5 % |
-| Momentum Long | 37 | 43 % | +5,6 % |
+| Ausbruch Long | 21 | 48 % | +7,0 % |
+| Momentum Long | 38 | 42 % | +5,4 % |
 | MehrfachZeitrahmen Short | 21 | 43 % | +3,9 % |
 | Ruecksetzer Long | 13 | 69 % | +1,2 % |
 | Team Short | 19 | 32 % | +1,1 % |
-| TrendMix Long | 15 | 33 % | -1,4 % |
 | Marktphase Long | 6 | 0 % | -1,5 % |
+| TrendMix Long | 16 | 31 % | -1,5 % |
 | TrendMix Short | 13 | 23 % | -4,5 % |
 | VolaAusbruch Long | 21 | 33 % | -6,7 % |
 | MehrfachZeitrahmen Long | 16 | 6 % | -8,7 % |
@@ -97,7 +97,7 @@ Beste Coins: SOXSB +63,1 %, HOME +30,8 %, NEAR +19,4 %, UNI +10,9 %, ZEC +10,8 %
 
 Schwierigste Coins: DYM -21,3 %, THE -20,6 %, ID -19,5 %, SAHARA -13,9 %, TRX -1,2 %.
 
-Wie Trades enden: Signal weg 123x (-10,2 %), Stop 45x (-16,7 %), Gewinnmitnahme 43x (+44,8 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Signal weg 123x (-10,2 %), Stop 48x (-15,9 %), Gewinnmitnahme 43x (+44,8 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -121,13 +121,13 @@ Letzter Lauf 2026-12-28 13:53 UTC: 42.261 Rezepte getestet. 2317 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.669, bester Orca 3 1.669, schwaechster 1.669.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.528, bester Orca 3 1.528, schwaechster 1.528.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.174, bester Viper 2 1.608, schwaechster 598.
+- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.158, bester Viper 2 1.610, schwaechster 601.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 1.024, bester Lama 2 1.443, schwaechster 819.
+- **Meme-Coin-Bots:** 15 Bots, Ø 989, bester Lama 2 1.256, schwaechster 803.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 2.527 besser da -> der Filter hat bisher gekostet.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 3.558 besser da -> der Filter hat bisher gekostet.
 
 ## Lehren aus Tod und Abloesung
 
@@ -154,6 +154,18 @@ Letzter Lauf 2026-12-28 13:53 UTC: 42.261 Rezepte getestet. 2317 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-29 08:00 **Stier 2:** Ich liege vorn mit +157,5%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
+
+- 2026-12-29 08:00 **Lama 2:** MEME LONG -2,9% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
+
+- 2026-12-29 08:00 **Pirol 2:** MEME LONG -2,9% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
+
+- 2026-12-29 08:00 **Kranich 2:** MEME LONG -2,9% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
+
+- 2026-12-29 08:00 **Markt-Check:** Fear & Greed 12 (extreme Angst): keine neuen Longs. Die Arena-Bots handeln trotzdem (Erfahrung sammeln), nur die Firma pausiert ihre Longs.
+
+- 2026-12-29 08:00 **Nachrichten-Check:** Neueste Meldung: "No ‘Merry Christmas’ for crypto as holiday hacks hit record high" (positiv, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-29 07:00 **Skorpion 2:** UNI LONG -7,8% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
 
@@ -202,15 +214,3 @@ Letzter Lauf 2026-12-28 13:53 UTC: 42.261 Rezepte getestet. 2317 haben auch 2025
 - 2026-12-28 23:00 **Skorpion 2:** ZEC LONG -3,0% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
 
 - 2026-12-28 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-28 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-28 22:00 **Mamba 2:** SAHARA LONG mit +0,1% (+1.04) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
-
-- 2026-12-28 21:00 **Skorpion 2:** THE LONG -6,4% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
-
-- 2026-12-28 21:00 **Viper 2:** SOXLB LONG mit +8,4% (+123.19) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-28 21:00 **Bison 2:** SOXLB LONG mit +8,5% (+110.55) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-28 20:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 1043 Trades gemacht: 357 richtig, 686 falsch. Ohne Filter staenden sie 1,055 besser da - der Filter hat bisher gekostet.
