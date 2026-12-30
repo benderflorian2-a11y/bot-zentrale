@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 30.12.2026 17:32 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 30.12.2026 17:51 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -159,6 +159,8 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 
 - 2026-12-30 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2026-12-30 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2026-12-30 16:00 **Marder 2:** Ich liege vorn mit +223,8%. Mein Rezept: Ausbruch LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
 
 - 2026-12-30 16:00 **Grizzly 2:** STRK LONG -0,4% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
@@ -214,5 +216,3 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - 2026-12-30 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2026-12-30 10:00 **Mamba 2:** BANK LONG -37,6% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
-
-- 2026-12-30 10:00 **Skorpion 2:** BANK LONG -47,8% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
