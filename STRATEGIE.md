@@ -1,9 +1,9 @@
 # Strategie-Buch der Bots
-Stand 30.12.2026 14:11 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 30.12.2026 14:32 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
-**Kandidat fuer den Team-Bot (Labor-Sieger vom 2026-12-29 13:40 UTC):** LONG Volumen(f=3.06), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
+**Kandidat fuer den Team-Bot (Labor-Sieger vom 2026-12-30 13:24 UTC):** LONG Volumen(f=3.06), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
 Geschichte: 2018-24 +752,6 % pro Jahr, Pruefung 2025-26 +520,4 % pro Jahr, groesster Rueckgang -84,8 %, Trefferquote 41 % in der Pruefzeit.
 
@@ -72,11 +72,11 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Tagesbots | 2 | 100 % | +80,2 % | 1.600 |
 | Vollgas (100 % Risiko) | 1 | 100 % | +78,8 % | 781 |
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
+| Scalper (Stundenkerzen) | 56 | 54 % | +1,7 % | 451 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
-| Scalper (Stundenkerzen) | 72 | 51 % | +0,5 % | -162 |
 | Studien-Bots (4 Std.) | 55 | 38 % | -3,0 % | -1.901 |
 | Meme-Coin-Bots | 26 | 31 % | -3,2 % | -763 |
-| Labor-Rezepte | 133 | 32 % | -4,2 % | -5.729 |
+| Labor-Rezepte | 124 | 34 % | -3,5 % | -4.508 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
@@ -87,31 +87,31 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Team Short | 19 | 32 % | +1,1 % |
 | Ausbruch Long | 39 | 44 % | +0,5 % |
 | TrendMix Long | 18 | 28 % | +0,4 % |
+| Momentum Long | 42 | 40 % | +0,2 % |
 | Ruecksetzer Long | 22 | 55 % | +0,1 % |
-| Momentum Long | 58 | 41 % | -0,9 % |
 | VolaAusbruch Long | 33 | 55 % | -1,3 % |
 | Marktphase Long | 6 | 0 % | -1,5 % |
 | TrendMix Short | 13 | 23 % | -4,5 % |
 | MehrfachZeitrahmen Long | 24 | 38 % | -4,5 % |
-| Volumen Long | 43 | 26 % | -8,1 % |
+| Volumen Long | 34 | 29 % | -6,6 % |
 
-Beste Coins: SOXSB +63,1 %, BANANA +33,2 %, HOME +14,6 %, NEAR +12,5 %, STRK +9,9 %.
+Beste Coins: SOXSB +63,1 %, HOME +15,2 %, NEAR +13,5 %, ZEC +10,8 %, STRK +9,2 %.
 
-Schwierigste Coins: DYM -21,3 %, BANK -19,1 %, SAHARA -16,5 %, ID -15,9 %, THE -15,9 %.
+Schwierigste Coins: DYM -21,3 %, BANK -17,9 %, THE -16,2 %, SAHARA -15,2 %, ID -14,3 %.
 
-Wie Trades enden: Signal weg 134x (-9,1 %), Stop 108x (-11,7 %), Gewinnmitnahme 60x (+38,5 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Signal weg 125x (-8,0 %), Stop 100x (-11,3 %), Gewinnmitnahme 52x (+41,4 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
-Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025-26 verdient.
+Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025-26 verdient.
 
 1. +520,4 %/Jahr robust (Training +752,6 %, Pruefung +520,4 %, Rueckgang -84,8 %): LONG Volumen(f=3.06), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
 2. +501,3 %/Jahr robust (Training +718,7 %, Pruefung +501,3 %, Rueckgang -84,6 %): LONG Volumen(f=3.06), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.4 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-3. +279,9 %/Jahr robust (Training +738,5 %, Pruefung +279,9 %, Rueckgang -78,6 %): LONG Momentum(l=203), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.2 ATR, Ausstieg ohne, 2x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig
+3. +302,3 %/Jahr robust (Training +519,0 %, Pruefung +302,3 %, Rueckgang -76,5 %): LONG Momentum(l=207), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-4. +274,4 %/Jahr robust (Training +721,4 %, Pruefung +274,4 %, Rueckgang -80,7 %): LONG Momentum(l=203), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.1 ATR, Ausstieg ohne, 3x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig
+4. +288,2 %/Jahr robust (Training +690,3 %, Pruefung +288,2 %, Rueckgang -79,5 %): LONG Momentum(l=203), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.2 ATR, Ausstieg ohne, 5x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
 5. +273,9 %/Jahr robust (Training +556,1 %, Pruefung +273,9 %, Rueckgang -73,2 %): LONG Ausbruch(n=41, m=15), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.4 ATR, Ausstieg ohne, 5x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig
 
@@ -125,13 +125,19 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 
 - **Vollgas (100 % Risiko):** 1 Bots, Ø 2.079, bester Orca 3 2.079, schwaechster 2.079.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 963, bester Viper 2 1.590, schwaechster 393.
+- **Scalper (Stundenkerzen):** 3 Bots, Ø 1.153, bester Viper 2 1.590, schwaechster 759.
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 957, bester Lama 2 1.289, schwaechster 660.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 5.060 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.960 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
+
+- 2026-12-30 13:00: Habicht ersetzt Taipan (553) - LONG Momentum(l=203), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.2 ATR, Ausstieg ohne, 5x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig
+
+- 2026-12-30 13:00: Impala ersetzt Luchs 3 (403) - LONG Momentum(l=207), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig
+
+- 2026-12-30 13:00: Piranha 2 ersetzt Skorpion 2 (392) - SHORT Marktphase(eff=0.3), nur wenn auch Ausbruch(n=55, m=20) zustimmt, 4-Std.-Kerzen, nur Phase ab, Stop 3.3 ATR, Ausstieg TP1R, 5x Hebel, 20 % Risiko je Trade, hoechstens 30 % gleichzeitig
 
 - 2026-12-29 13:00: Specht ersetzt Waran 2 (277) - LONG Ausbruch(n=41, m=15), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.4 ATR, Ausstieg ohne, 5x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig
 
@@ -143,12 +149,6 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 
 - 2026-12-29 13:00: Schakal 2 ersetzt Orca 2 (118) - LONG Volumen(f=3.06), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
 
-- 2026-12-28 14:00: Otter 2 ersetzt Schakal (532) - LONG Ausbruch(n=55, m=10), nur wenn auch Momentum(l=138) zustimmt, Tageskerzen, nur Phase seit, Stop 2.6 ATR, Ausstieg TP5R, 1x Hebel, 8 % Risiko je Trade, hoechstens 30 % gleichzeitig
-
-- 2026-12-28 14:00: Wiesel 2 ersetzt Marder (532) - LONG Marktphase(eff=0.29), nur wenn auch VolaAusbruch(m=1.59) zustimmt, 4-Std.-Kerzen, Stop 2.6 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
-
-- 2026-12-28 14:00: Krake 2 ersetzt Falter (532) - LONG Volumen(f=3.07), nur wenn auch VolaAusbruch(m=1.58) zustimmt, Tageskerzen, nur Phase ab/seit, Pause bei extremer Angst oder fallendem Bitcoin, Stop 3.0 ATR, Ausstieg ohne, 5x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig
-
 - Gestorben: Gepard 2 - 
 
 - Gestorben: Elch 2 - 
@@ -156,6 +156,12 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-30 13:00 **Labor:** Habicht ersetzt Taipan (-44,7%). Neues Rezept: LONG Momentum(l=203), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.2 ATR, Ausstieg ohne, 5x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +690,3%/Jahr, Pruefung 2025-26 +288,2%/Jahr.
+
+- 2026-12-30 13:00 **Labor:** Impala ersetzt Luchs 3 (-59,7%). Neues Rezept: LONG Momentum(l=207), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.6 ATR, Ausstieg ohne, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +519,0%/Jahr, Pruefung 2025-26 +302,3%/Jahr.
+
+- 2026-12-30 13:00 **Labor:** Piranha 2 ersetzt Skorpion 2 (-60,8%). Neues Rezept: SHORT Marktphase(eff=0.3), nur wenn auch Ausbruch(n=55, m=20) zustimmt, 4-Std.-Kerzen, nur Phase ab, Stop 3.3 ATR, Ausstieg TP1R, 5x Hebel, 20 % Risiko je Trade, hoechstens 30 % gleichzeitig. Geschichte: Training +46,0%/Jahr, Pruefung 2025-26 +38,0%/Jahr.
 
 - 2026-12-30 12:00 **Stier 2:** Ich liege vorn mit +237,9%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 3 richtige und 0 falsche Entscheidungen.
 
@@ -210,9 +216,3 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 - 2026-12-30 05:00 **Frettchen:** BANANA LONG mit +44,0% (+342.46) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-30 05:00 **Frettchen:** Gut getradet (+1.5R): Volumen LONG BANANA, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2026-12-30 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-30 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-30 04:00 **Stier 2:** Ich liege vorn mit +378,3%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
