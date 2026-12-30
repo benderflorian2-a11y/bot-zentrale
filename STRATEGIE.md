@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 30.12.2026 11:31 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 30.12.2026 11:51 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -159,6 +159,8 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 
 - 2026-12-30 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2026-12-30 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2026-12-30 10:00 **Mamba 2:** BANK LONG -37,6% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
 
 - 2026-12-30 10:00 **Skorpion 2:** BANK LONG -47,8% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
@@ -214,5 +216,3 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 - 2026-12-30 02:00 **Viper 2:** STRK LONG mit +13,5% (+188.71) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-30 02:00 **Specht:** Schlecht getradet (-1.0R): Ausbruch LONG BANK, Phase auf, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2026-12-30 01:00 **Mamba 2:** TRX LONG -1,6% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
