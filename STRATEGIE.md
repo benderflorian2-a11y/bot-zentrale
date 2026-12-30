@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 30.12.2026 05:31 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 30.12.2026 05:51 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -159,6 +159,8 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 
 - 2026-12-30 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2026-12-30 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2026-12-30 04:00 **Stier 2:** Ich liege vorn mit +378,3%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
 
 - 2026-12-30 04:00 **Luchs 3:** BANANA LONG -0,3% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
@@ -214,5 +216,3 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 - 2026-12-29 20:00 **Stier 2:** Ich liege vorn mit +270,9%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
 
 - 2026-12-29 20:00 **Luchs 3:** SOXLB LONG -20,5% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
-
-- 2026-12-29 20:00 **Taipan:** SOXLB LONG -34,1% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
