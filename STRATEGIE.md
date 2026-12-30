@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 30.12.2026 14:51 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 30.12.2026 15:11 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,7 +11,7 @@ Geschichte: 2018-24 +752,6 % pro Jahr, Pruefung 2025-26 +520,4 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 276 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 280 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Ausbruch / long / 1h / auf / angst: +0.27R je Trade aus 13 Trades
 
@@ -23,7 +23,7 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 
 - Momentum / long / 4h / auf / angst: -0.15R je Trade aus 32 Trades
 
-- Ruecksetzer / long / 1h / auf / angst: -0.18R je Trade aus 12 Trades
+- Ruecksetzer / long / 1h / auf / angst: -0.16R je Trade aus 13 Trades
 
 - MehrfachZeitrahmen / long / 4h / auf / angst: -0.18R je Trade aus 17 Trades
 
@@ -69,37 +69,37 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 
 | Gruppe | Trades | Treffer | Ø je Trade | Gewinn |
 |---|---|---|---|---|
-| Tagesbots | 2 | 100 % | +80,2 % | 1.600 |
+| Tagesbots | 4 | 100 % | +80,2 % | 4.480 |
 | Vollgas (100 % Risiko) | 1 | 100 % | +78,8 % | 781 |
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
-| Scalper (Stundenkerzen) | 56 | 54 % | +1,7 % | 451 |
+| Scalper (Stundenkerzen) | 57 | 54 % | +1,9 % | 529 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
+| Labor-Rezepte | 125 | 34 % | -2,9 % | -3.068 |
 | Studien-Bots (4 Std.) | 55 | 38 % | -3,0 % | -1.901 |
 | Meme-Coin-Bots | 26 | 31 % | -3,2 % | -763 |
-| Labor-Rezepte | 124 | 34 % | -3,5 % | -4.508 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
 | Ausbruch Short | 14 | 50 % | +26,6 % |
+| Ausbruch Long | 41 | 46 % | +4,4 % |
 | MehrfachZeitrahmen Short | 21 | 43 % | +3,9 % |
 | Team Short | 19 | 32 % | +1,1 % |
-| Ausbruch Long | 39 | 44 % | +0,5 % |
+| Ruecksetzer Long | 23 | 57 % | +0,5 % |
 | TrendMix Long | 18 | 28 % | +0,4 % |
 | Momentum Long | 42 | 40 % | +0,2 % |
-| Ruecksetzer Long | 22 | 55 % | +0,1 % |
+| MehrfachZeitrahmen Long | 25 | 40 % | -1,1 % |
 | VolaAusbruch Long | 33 | 55 % | -1,3 % |
 | Marktphase Long | 6 | 0 % | -1,5 % |
 | TrendMix Short | 13 | 23 % | -4,5 % |
-| MehrfachZeitrahmen Long | 24 | 38 % | -4,5 % |
 | Volumen Long | 34 | 29 % | -6,6 % |
 
-Beste Coins: SOXSB +63,1 %, HOME +15,2 %, NEAR +13,5 %, ZEC +10,8 %, STRK +9,2 %.
+Beste Coins: SOXSB +63,1 %, STRK +32,9 %, HOME +15,1 %, NEAR +13,5 %, ZEC +10,8 %.
 
 Schwierigste Coins: DYM -21,3 %, BANK -17,9 %, THE -16,2 %, SAHARA -15,2 %, ID -14,3 %.
 
-Wie Trades enden: Signal weg 125x (-8,0 %), Stop 100x (-11,3 %), Gewinnmitnahme 52x (+41,4 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Signal weg 126x (-7,9 %), Stop 100x (-11,3 %), Gewinnmitnahme 55x (+43,5 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -123,13 +123,13 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 2.079, bester Orca 3 2.079, schwaechster 2.079.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 2.126, bester Orca 3 2.126, schwaechster 2.126.
 
-- **Scalper (Stundenkerzen):** 3 Bots, Ø 1.153, bester Viper 2 1.590, schwaechster 759.
+- **Scalper (Stundenkerzen):** 3 Bots, Ø 1.185, bester Viper 2 1.590, schwaechster 856.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 957, bester Lama 2 1.289, schwaechster 660.
+- **Meme-Coin-Bots:** 15 Bots, Ø 960, bester Lama 2 1.304, schwaechster 650.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.960 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.106 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -156,6 +156,14 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-30 14:00 **Puma 2:** STRK LONG mit +80,2% (+1439.97) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-30 14:00 **Lama:** STRK LONG mit +80,2% (+1439.97) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-30 14:00 **Marder 2:** STRK LONG mit +80,2% (+1439.97) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-30 14:00 **Puma 2:** Gut getradet (+1.5R): MehrfachZeitrahmen LONG STRK, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-30 13:00 **Labor:** Habicht ersetzt Taipan (-44,7%). Neues Rezept: LONG Momentum(l=203), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.2 ATR, Ausstieg ohne, 5x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +690,3%/Jahr, Pruefung 2025-26 +288,2%/Jahr.
 
@@ -208,11 +216,3 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - 2026-12-30 06:00 **Viper 2:** ZEC LONG mit +7,7% (+111.70) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-30 06:00 **Bison 2:** ZEC LONG mit +8,3% (+83.71) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-30 05:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-30 05:00 **Tarantel 2:** BANANA LONG mit +42,7% (+332.34) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-30 05:00 **Frettchen:** BANANA LONG mit +44,0% (+342.46) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-30 05:00 **Frettchen:** Gut getradet (+1.5R): Volumen LONG BANANA, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
