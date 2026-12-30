@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 30.12.2026 17:12 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 30.12.2026 17:32 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -129,7 +129,7 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 962, bester Lama 2 1.333, schwaechster 670.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.497 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.361 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -156,6 +156,8 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-30 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2026-12-30 16:00 **Marder 2:** Ich liege vorn mit +223,8%. Mein Rezept: Ausbruch LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
 
@@ -214,5 +216,3 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - 2026-12-30 10:00 **Mamba 2:** BANK LONG -37,6% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
 
 - 2026-12-30 10:00 **Skorpion 2:** BANK LONG -47,8% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
-
-- 2026-12-30 10:00 **Steinadler:** BANK LONG -54,5% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
