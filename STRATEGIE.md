@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 30.12.2026 03:11 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 30.12.2026 03:31 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -129,7 +129,7 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 945, bester Lama 2 1.255, schwaechster 665.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 3.351 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.720 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
