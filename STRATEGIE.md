@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 30.12.2026 09:51 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 30.12.2026 10:11 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -53,7 +53,7 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 
 - Fear & Greed 10 (extreme Angst): keine neuen Longs (gilt nur noch fuer die Firma)
 
-- Gemeinsam gesperrt (7 von 10 Trades verloren): HOME long, SAHARA long
+- Gemeinsam gesperrt (7 von 10 Trades verloren): SAHARA long
 
 - Seit 27.12.: Die Arena-Bots handeln auch bei extremer Angst und fallendem Bitcoin, um Erfahrung zu sammeln. Nur die Firma behaelt die im Labor getesteten Marktpausen.
 
@@ -123,13 +123,13 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.988, bester Orca 3 1.988, schwaechster 1.988.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 2.080, bester Orca 3 2.080, schwaechster 2.080.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.052, bester Viper 2 1.555, schwaechster 434.
+- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.067, bester Viper 2 1.552, schwaechster 454.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 966, bester Lama 2 1.294, schwaechster 663.
+- **Meme-Coin-Bots:** 15 Bots, Ø 966, bester Lama 2 1.304, schwaechster 661.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.147 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.939 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
