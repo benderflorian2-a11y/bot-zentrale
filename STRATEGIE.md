@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 30.12.2026 08:51 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 30.12.2026 09:12 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -123,13 +123,13 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.849, bester Orca 3 1.849, schwaechster 1.849.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.988, bester Orca 3 1.988, schwaechster 1.988.
 
-- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.086, bester Viper 2 1.555, schwaechster 474.
+- **Scalper (Stundenkerzen):** 4 Bots, Ø 1.052, bester Viper 2 1.555, schwaechster 434.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 956, bester Lama 2 1.274, schwaechster 665.
+- **Meme-Coin-Bots:** 15 Bots, Ø 966, bester Lama 2 1.294, schwaechster 663.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.023 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.739 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -156,6 +156,12 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-30 08:00 **Stier 2:** Ich liege vorn mit +300,7%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
+
+- 2026-12-30 08:00 **Markt-Check:** Fear & Greed 10 (extreme Angst): keine neuen Longs. Die Arena-Bots handeln trotzdem (Erfahrung sammeln), nur die Firma pausiert ihre Longs.
+
+- 2026-12-30 08:00 **Nachrichten-Check:** Neueste Meldung: "India names CoinSwitch in $5 billion crypto foreign exchange investigation" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-30 06:00 **Viper 2:** ZEC LONG mit +7,7% (+111.70) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
@@ -210,9 +216,3 @@ Letzter Lauf 2026-12-29 13:40 UTC: 68.243 Rezepte getestet. 3670 haben auch 2025
 - 2026-12-30 00:00 **Nachrichten-Check:** Neueste Meldung: "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-29 23:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-29 23:00 **Bison 2:** ZEC LONG mit +8,2% (+76.79) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-29 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-29 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
