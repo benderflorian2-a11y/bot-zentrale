@@ -68,11 +68,16 @@ AKTUELLE_COINS = None        # wird je Lauf gesetzt: die 30 normalen Coins
 # Florians Regeln seit 22.12.: alle Arena-Bots (ausser Team-Bot) gehen 100 % Risiko, nehmen Gewinn frueh mit
 # (bei +1,5 x Stop-Abstand) und sichern ab +1 x Stop-Abstand den Einstieg (Stop knapp ueber Einstand).
 # Gewinne bleiben im Konto -> der naechste Trade setzt automatisch das groessere Konto ein (Zinseszins).
-ALLE_RISIKO, FRUEH_TP_R, FRUEH_SICHERN = 100, 1.5, [1.0, 0.1]
+# 31.12.: zusaetzlich Gewinn-Ratsche (ab +4 % Kursgewinn bleiben 60 % des besten Standes sicher) und Ziel
+# spaetestens bei +12 % Kursbewegung. Test 2018-26 (9 Strategien, Long, 3x): bei jeder Strategie besser,
+# Trefferquote ~45 % -> ~55 %, Verlust je Trade 20-35 % kleiner.
+ALLE_RISIKO, FRUEH_TP_R, FRUEH_SICHERN, TP_MAX, RATSCHE = 100, 1.5, [1.0, 0.1], 0.12, [0.04, 0.6]
 
 def florian_regeln(b):
+    b["ratsche"] = RATSCHE
     if b.get("team"):
         return                                    # Team-Bot behaelt die im Labor gepruefte Einsatzhoehe
+    b["tp_max"] = TP_MAX
     b["risiko"], b["offen"] = ALLE_RISIKO, 100
     b["tp_r"] = min(b.get("tp_r") or FRUEH_TP_R, FRUEH_TP_R)
     b["sichern"] = FRUEH_SICHERN
@@ -265,7 +270,8 @@ def kerze_pruefen(b, asset, p, o, h, l, t, fb):
         return True
     r, c0, lang = p.get("r"), p.get("c0"), p["seite"] == "long"
     if r and c0 and b.get("tp_r"):                             # Gewinnmitnahme bei tp_r x Risiko-Abstand
-        ziel = c0 * (1 + b["tp_r"] * r) if lang else c0 * (1 - b["tp_r"] * r)
+        weg = min(b["tp_r"] * r, b.get("tp_max") or 9.9)         # ... aber spaetestens bei tp_max Kursbewegung
+        ziel = c0 * (1 + weg) if lang else c0 * (1 - weg)
         if (lang and h >= ziel) or (not lang and l <= ziel):
             schliessen(b, asset, max(o, ziel) if lang else min(o, ziel), "Gewinnmitnahme", t, fb)
             return True
@@ -275,6 +281,16 @@ def kerze_pruefen(b, asset, p, o, h, l, t, fb):
             p["stop"] = max(p["stop"], c0 * (1 + b_ * r))
         elif not lang and l <= c0 * (1 - a_ * r):
             p["stop"] = min(p["stop"], c0 * (1 - b_ * r))
+    if c0 and b.get("ratsche"):                                # Gewinn-Ratsche: ab +ab % im Plus bleiben
+        ab, anteil = b["ratsche"]                              # mind. anteil des besten Standes gesichert
+        if lang:
+            p["best"] = max(p.get("best", c0), h)
+            if p["best"] >= c0 * (1 + ab):
+                p["stop"] = max(p["stop"], c0 * (1 + anteil * (p["best"] / c0 - 1)))
+        else:
+            p["best"] = min(p.get("best", c0), l)
+            if p["best"] <= c0 * (1 - ab):
+                p["stop"] = min(p["stop"], c0 * (1 - anteil * (1 - p["best"] / c0)))
     if r and c0 and b.get("nachziehen"):                       # ab +1R: Stop zieht im Abstand 1R hinterher
         if lang and h >= c0 * (1 + r):
             p["stop"] = max(p["stop"], h * (1 - r))

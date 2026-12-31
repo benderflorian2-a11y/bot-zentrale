@@ -84,8 +84,9 @@ def abschnitte(st, jetzt=None):
     regeln += ["- Seit 27.12.: Die Arena-Bots handeln auch bei extremer Angst und fallendem Bitcoin, um Erfahrung zu "
                "sammeln. Nur die Firma behaelt die im Labor getesteten Marktpausen.",
                "- Florians Regel seit 22.12.: alle Arena-Bots ausser dem Team-Bot setzen 100 % Risiko je Trade, "
-               "nehmen den Gewinn bei +1,5 x Stop-Abstand mit, sichern ab +1 x Stop-Abstand den Einstand und "
-               "reinvestieren alles.",
+               "nehmen den Gewinn bei +1,5 x Stop-Abstand mit (spaetestens bei +12 % Kursbewegung), sichern ab "
+               "+1 x Stop-Abstand den Einstand und reinvestieren alles.",
+               "- Seit 31.12.: Gewinn-Ratsche fuer alle - ab +4 % Kursgewinn bleiben immer 60 % des besten Standes gesichert.",
                "- Stop-Loss ist Pflicht und liegt immer vor der Liquidation.",
                "- Eine Nachricht allein loest nie einen Trade aus - sie kann nur neue Einstiege pausieren.",
                "- Meme-Bots handeln nur Meme-Coins, alle anderen nur die 30 groessten normalen Coins."]
