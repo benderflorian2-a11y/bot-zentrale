@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 31.12.2026 10:52 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 31.12.2026 11:12 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,7 +11,7 @@ Geschichte: 2018-24 +752,6 % pro Jahr, Pruefung 2025-26 +520,4 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 325 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 326 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Ausbruch / long / 1h / auf / angst: +0.27R je Trade aus 16 Trades
 
@@ -53,7 +53,7 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 
 - Fear & Greed 19 (extreme Angst): keine neuen Longs (gilt nur noch fuer die Firma)
 
-- Gemeinsam gesperrt (7 von 10 Trades verloren): BANK long, TRX long
+- Gemeinsam gesperrt (7 von 10 Trades verloren): TRX long
 
 - Seit 27.12.: Die Arena-Bots handeln auch bei extremer Angst und fallendem Bitcoin, um Erfahrung zu sammeln. Nur die Firma behaelt die im Labor getesteten Marktpausen.
 
@@ -74,7 +74,7 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
 | Scalper (Stundenkerzen) | 70 | 54 % | +0,8 % | 37 |
-| Labor-Rezepte | 142 | 38 % | -0,5 % | -694 |
+| Labor-Rezepte | 143 | 38 % | -0,9 % | -1.153 |
 | Meme-Coin-Bots | 33 | 39 % | -2,1 % | -659 |
 | Studien-Bots (4 Std.) | 61 | 39 % | -2,7 % | -1.907 |
 
@@ -91,8 +91,8 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Momentum Long | 49 | 43 % | +0,9 % |
 | Marktphase Long | 10 | 20 % | -0,8 % |
 | MehrfachZeitrahmen Long | 26 | 38 % | -1,4 % |
-| VolaAusbruch Long | 39 | 54 % | -2,0 % |
 | Volumen Long | 39 | 36 % | -3,3 % |
+| VolaAusbruch Long | 40 | 52 % | -3,4 % |
 | TrendMix Short | 14 | 29 % | -4,1 % |
 | Ruecksetzer Short | 5 | 40 % | -5,9 % |
 
@@ -100,7 +100,7 @@ Beste Coins: SOXSB +63,1 %, STRK +31,0 %, ZEC +14,4 %, HOME +13,0 %, PEPE +10,7 
 
 Schwierigste Coins: DYM -21,3 %, BANK -17,9 %, THE -16,2 %, SAHARA -15,2 %, ID -14,3 %.
 
-Wie Trades enden: Signal weg 144x (-7,1 %), Stop 113x (-10,7 %), Gewinnmitnahme 69x (+41,2 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Signal weg 144x (-7,1 %), Stop 114x (-11,0 %), Gewinnmitnahme 69x (+41,2 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -124,13 +124,13 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 2.635, bester Orca 3 2.635, schwaechster 2.635.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 2.584, bester Orca 3 2.584, schwaechster 2.584.
 
-- **Scalper (Stundenkerzen):** 3 Bots, Ø 991, bester Viper 2 1.744, schwaechster 609.
+- **Scalper (Stundenkerzen):** 3 Bots, Ø 978, bester Viper 2 1.723, schwaechster 601.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 967, bester Lama 2 1.335, schwaechster 706.
+- **Meme-Coin-Bots:** 15 Bots, Ø 965, bester Lama 2 1.328, schwaechster 711.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.849 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.666 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -157,6 +157,10 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-31 10:00 **Kaiman 2:** RED LONG -54,5% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
+
+- 2026-12-31 10:00 **Kaiman 2:** Schlecht getradet (-1.0R): VolaAusbruch LONG RED, Phase auf, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-31 08:00 **Marder 2:** Ich liege vorn mit +343,8%. Mein Rezept: Ausbruch LONG, Ausstieg TP1.5R, 2 richtige und 0 falsche Entscheidungen.
 
@@ -213,7 +217,3 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - 2026-12-31 03:00 **Adler 3:** STRK LONG mit +64,5% (+632.32) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-31 03:00 **Tarantel 2:** Gut getradet (+1.5R): Volumen LONG STRK, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2026-12-31 02:00 **Bison 2:** NEAR LONG mit +9,1% (+51.65) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-31 02:00 **Python:** PUMP LONG mit +33,4% (+333.66) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
