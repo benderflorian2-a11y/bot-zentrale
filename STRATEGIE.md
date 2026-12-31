@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 31.12.2026 21:53 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 31.12.2026 22:13 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,7 +11,7 @@ Geschichte: 2018-24 +752,6 % pro Jahr, Pruefung 2025-26 +520,4 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 366 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 373 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Ausbruch / long / 1h / auf / angst: +0.30R je Trade aus 17 Trades
 
@@ -21,11 +21,11 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 
 - Momentum / long / 1h / auf / angst: -0.09R je Trade aus 10 Trades
 
-- Volumen / long / 4h / auf / angst: -0.10R je Trade aus 43 Trades
+- Volumen / long / 4h / auf / angst: -0.09R je Trade aus 44 Trades
+
+- Ausbruch / long / 4h / auf / angst: -0.11R je Trade aus 27 Trades
 
 - TrendMix / long / 4h / auf / angst: -0.13R je Trade aus 16 Trades
-
-- Ausbruch / long / 4h / auf / angst: -0.14R je Trade aus 25 Trades
 
 - Ruecksetzer / long / 1h / auf / angst: -0.15R je Trade aus 17 Trades
 
@@ -75,9 +75,9 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Vollgas (100 % Risiko) | 3 | 67 % | +36,5 % | 658 |
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
-| Scalper (Stundenkerzen) | 80 | 51 % | +0,5 % | -103 |
-| Labor-Rezepte | 152 | 38 % | -0,7 % | -169 |
-| Studien-Bots (4 Std.) | 64 | 41 % | -1,8 % | -1.640 |
+| Scalper (Stundenkerzen) | 81 | 52 % | +0,5 % | -92 |
+| Labor-Rezepte | 157 | 40 % | -0,4 % | 116 |
+| Studien-Bots (4 Std.) | 65 | 42 % | -1,7 % | -1.602 |
 | Meme-Coin-Bots | 37 | 38 % | -3,1 % | -1.065 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
@@ -85,24 +85,24 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
 | Ausbruch Short | 14 | 50 % | +26,6 % |
-| Ausbruch Long | 55 | 53 % | +7,3 % |
+| Ausbruch Long | 58 | 55 % | +7,2 % |
 | TrendMix Long | 24 | 29 % | +2,9 % |
 | MehrfachZeitrahmen Short | 24 | 42 % | +2,8 % |
-| Ruecksetzer Long | 32 | 59 % | +1,5 % |
+| Ruecksetzer Long | 33 | 61 % | +1,5 % |
 | Team Short | 19 | 32 % | +1,1 % |
 | Marktphase Long | 10 | 20 % | -0,8 % |
-| Momentum Long | 56 | 39 % | -1,2 % |
+| Momentum Long | 57 | 40 % | -1,0 % |
 | MehrfachZeitrahmen Long | 26 | 38 % | -1,4 % |
 | VolaAusbruch Long | 41 | 49 % | -2,3 % |
+| Volumen Long | 46 | 41 % | -3,1 % |
 | Ruecksetzer Short | 6 | 50 % | -3,4 % |
-| Volumen Long | 44 | 39 % | -3,4 % |
 | TrendMix Short | 14 | 29 % | -4,1 % |
 
 Beste Coins: SOXSB +63,1 %, STRK +31,0 %, ZEC +14,3 %, HOME +12,3 %, PUMP +10,9 %.
 
 Schwierigste Coins: BANK -21,4 %, DYM -21,1 %, THE -16,2 %, SAHARA -15,2 %, ID -14,3 %.
 
-Wie Trades enden: Signal weg 152x (-7,4 %), Stop 131x (-8,4 %), Gewinnmitnahme 71x (+38,6 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Signal weg 153x (-7,3 %), Stop 137x (-7,8 %), Gewinnmitnahme 71x (+38,6 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -126,13 +126,13 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.289, bester Orca 3 1.289, schwaechster 1.289.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.416, bester Orca 3 1.416, schwaechster 1.416.
 
-- **Scalper (Stundenkerzen):** 3 Bots, Ø 955, bester Viper 2 1.688, schwaechster 560.
+- **Scalper (Stundenkerzen):** 3 Bots, Ø 950, bester Viper 2 1.655, schwaechster 569.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 921, bester Lama 2 1.232, schwaechster 682.
+- **Meme-Coin-Bots:** 15 Bots, Ø 919, bester Lama 2 1.213, schwaechster 690.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.151 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.142 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -159,6 +159,12 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-31 21:00 **Adler 2:** RED LONG mit +5,5% (+54.52) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
+
+- 2026-12-31 21:00 **Falke:** RED LONG mit +5,5% (+32.30) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
+
+- 2026-12-31 21:00 **Specht:** RED LONG mit +9,1% (+68.93) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
 
 - 2026-12-31 20:00 **Stier 2:** Ich liege vorn mit +265,7%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 3 richtige und 0 falsche Entscheidungen.
 
@@ -213,9 +219,3 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - 2026-12-31 15:00 **Bison 2:** SUI LONG -6,5% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
 
 - 2026-12-31 15:00 **Viper 2:** Schlecht getradet (-1.0R): Ausbruch LONG DOGE, Phase seit, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2026-12-31 14:00 **Bison 2:** ENA LONG mit +7,0% (+41.00) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-31 14:00 **Viper 2:** ENA LONG mit +7,0% (+117.47) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-31 13:00 **Labor:** Taipan 2 ersetzt Viper (-61,9%). Neues Rezept: LONG Momentum(l=202), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.2 ATR, Ausstieg ohne, 2x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig. Geschichte: Training +757,2%/Jahr, Pruefung 2025-26 +292,9%/Jahr.
