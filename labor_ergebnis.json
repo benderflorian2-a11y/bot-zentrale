@@ -1,8 +1,8 @@
 {
- "version": "2026-12-30 13:24",
- "generationen": 2156,
- "getestet": 64972,
- "geprueft": 3333,
+ "version": "2026-12-31 13:30",
+ "generationen": 2395,
+ "getestet": 71061,
+ "geprueft": 3647,
  "minuten": 240,
  "training": "2018-01 bis 2024-12",
  "pruefung": "2025-01 bis heute",
@@ -72,32 +72,32 @@
     "phasen": [
      "auf"
     ],
-    "stop_atr": 2.4,
+    "stop_atr": 2.6,
     "ausstieg": "ohne",
-    "hebel": 2,
+    "hebel": 3,
     "risiko": 8
    },
-   "id": "long|4h|Volumen|f=3.06|VolaAusbruch:m=1.71|auf|stop2.4|ohne|2x|8%|offen100%|markt-angst",
+   "id": "long|4h|Volumen|f=3.06|VolaAusbruch:m=1.71|auf|stop2.6|ohne|3x|8%|offen100%|markt-angst",
    "train": {
-    "end": 732234564.46,
-    "jahr": 7.1872,
-    "dd": -0.8464,
-    "trades": 1274,
+    "end": 846665282.48,
+    "jahr": 7.3744,
+    "dd": -0.8482,
+    "trades": 1273,
     "pleite": false,
-    "treffer": 0.374
+    "treffer": 0.382
    },
    "test": {
-    "end": 22748.7,
-    "jahr": 5.0129,
-    "dd": -0.7779,
+    "end": 24018.91,
+    "jahr": 5.2035,
+    "dd": -0.6927,
     "trades": 338,
     "pleite": false,
-    "treffer": 0.402
+    "treffer": 0.411
    },
-   "robust": 5.0129,
-   "fit": 7.1872,
+   "robust": 5.2035,
+   "fit": 7.3744,
    "geprueft": true,
-   "beschreibung": "LONG Volumen(f=3.06), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.4 ATR, Ausstieg ohne, 2x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig"
+   "beschreibung": "LONG Volumen(f=3.06), nur wenn auch VolaAusbruch(m=1.71) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.6 ATR, Ausstieg ohne, 3x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig"
   },
   {
    "rezept": {
@@ -151,7 +151,7 @@
     "offen": 100,
     "klasse": "Momentum",
     "p": {
-     "l": 203
+     "l": 202
     },
     "seite": "long",
     "kerze": "4h",
@@ -166,30 +166,30 @@
     ],
     "stop_atr": 2.2,
     "ausstieg": "ohne",
-    "hebel": 5,
+    "hebel": 2,
     "risiko": 5
    },
-   "id": "long|4h|Momentum|l=203|VolaAusbruch:m=1.81|auf|stop2.2|ohne|5x|5%|offen100%|markt-angst",
+   "id": "long|4h|Momentum|l=202|VolaAusbruch:m=1.81|auf|stop2.2|ohne|2x|5%|offen100%|markt-angst",
    "train": {
-    "end": 1029688096.68,
-    "jahr": 6.9029,
-    "dd": -0.7946,
-    "trades": 1524,
+    "end": 1775016322.19,
+    "jahr": 7.5724,
+    "dd": -0.7565,
+    "trades": 1522,
     "pleite": false,
-    "treffer": 0.371
+    "treffer": 0.374
    },
    "test": {
-    "end": 10826.52,
-    "jahr": 2.8816,
-    "dd": -0.7524,
-    "trades": 401,
+    "end": 11058.31,
+    "jahr": 2.9287,
+    "dd": -0.7599,
+    "trades": 405,
     "pleite": false,
-    "treffer": 0.404
+    "treffer": 0.402
    },
-   "robust": 2.8816,
-   "fit": 6.9029,
+   "robust": 2.9287,
+   "fit": 7.5724,
    "geprueft": true,
-   "beschreibung": "LONG Momentum(l=203), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.2 ATR, Ausstieg ohne, 5x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig"
+   "beschreibung": "LONG Momentum(l=202), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.2 ATR, Ausstieg ohne, 2x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig"
   },
   {
    "rezept": {
@@ -830,53 +830,7 @@
   {
    "rezept": {
     "markt": null,
-    "offen": 10,
-    "klasse": "Ausbruch",
-    "p": {
-     "n": 60,
-     "m": 11
-    },
-    "seite": "short",
-    "kerze": "4h",
-    "filter": {
-     "klasse": "Momentum",
-     "p": {
-      "l": 120
-     }
-    },
-    "phasen": [
-     "auf",
-     "ab"
-    ],
-    "stop_atr": 2.2,
-    "ausstieg": "Sichern",
-    "hebel": 1,
-    "risiko": 5
-   },
-   "id": "short|4h|Ausbruch|m=11,n=60|Momentum:l=120|auf+ab|stop2.2|Sichern|1x|5%|offen10%|markt-None",
-   "train": {
-    "end": 10228.99,
-    "jahr": 0.3993,
-    "dd": -0.6666,
-    "trades": 2461,
-    "pleite": false,
-    "treffer": 0.357
-   },
-   "test": {
-    "end": 1887.33,
-    "jahr": 0.4078,
-    "dd": -0.383,
-    "trades": 1257,
-    "pleite": false,
-    "treffer": 0.376
-   },
-   "robust": 0.3993,
-   "fit": 0.3993,
-   "geprueft": true,
-   "beschreibung": "SHORT Ausbruch(n=60, m=11), nur wenn auch Momentum(l=120) zustimmt, 4-Std.-Kerzen, nur Phase auf/ab, Stop 2.2 ATR, Ausstieg Sichern, 1x Hebel, 5 % Risiko je Trade, hoechstens 10 % gleichzeitig"
-  },
-  {
-   "rezept": {
+    "offen": 30,
     "klasse": "Marktphase",
     "p": {
      "eff": 0.3
@@ -896,9 +850,7 @@
     "stop_atr": 3.3,
     "ausstieg": "TP1R",
     "hebel": 5,
-    "risiko": 20,
-    "offen": 30,
-    "markt": null
+    "risiko": 20
    },
    "id": "short|4h|Marktphase|eff=0.3|Ausbruch:m=20,n=55|ab|stop3.3|TP1R|5x|20%|offen30%|markt-None",
    "train": {
@@ -921,6 +873,47 @@
    "fit": 0.4599,
    "geprueft": true,
    "beschreibung": "SHORT Marktphase(eff=0.3), nur wenn auch Ausbruch(n=55, m=20) zustimmt, 4-Std.-Kerzen, nur Phase ab, Stop 3.3 ATR, Ausstieg TP1R, 5x Hebel, 20 % Risiko je Trade, hoechstens 30 % gleichzeitig"
+  },
+  {
+   "rezept": {
+    "markt": null,
+    "offen": 20,
+    "klasse": "MehrfachZeitrahmen",
+    "p": {
+     "w": 10
+    },
+    "seite": "short",
+    "kerze": "4h",
+    "filter": null,
+    "phasen": [
+     "ab"
+    ],
+    "stop_atr": 3.9,
+    "ausstieg": "TP2R",
+    "hebel": 2,
+    "risiko": 12
+   },
+   "id": "short|4h|MehrfachZeitrahmen|w=10|-|ab|stop3.9|TP2R|2x|12%|offen20%|markt-None",
+   "train": {
+    "end": 8468.36,
+    "jahr": 0.3602,
+    "dd": -0.7246,
+    "trades": 4401,
+    "pleite": false,
+    "treffer": 0.32
+   },
+   "test": {
+    "end": 2008.73,
+    "jahr": 0.4448,
+    "dd": -0.3446,
+    "trades": 2281,
+    "pleite": false,
+    "treffer": 0.336
+   },
+   "robust": 0.3602,
+   "fit": 0.3602,
+   "geprueft": true,
+   "beschreibung": "SHORT MehrfachZeitrahmen(w=10), 4-Std.-Kerzen, nur Phase ab, Stop 3.9 ATR, Ausstieg TP2R, 2x Hebel, 12 % Risiko je Trade, hoechstens 20 % gleichzeitig"
   }
  ],
  "chatgpt": [],
