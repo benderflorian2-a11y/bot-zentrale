@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 31.12.2026 03:52 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 31.12.2026 04:12 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,23 +11,23 @@ Geschichte: 2018-24 +752,6 % pro Jahr, Pruefung 2025-26 +520,4 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 308 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 312 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Ausbruch / long / 1h / auf / angst: +0.27R je Trade aus 16 Trades
 
 - VolaAusbruch / long / 1h / auf / angst: +0.12R je Trade aus 16 Trades
 
+- TrendMix / long / 4h / auf / angst: -0.04R je Trade aus 13 Trades
+
 - Momentum / long / 1h / auf / angst: -0.09R je Trade aus 10 Trades
 
 - Ruecksetzer / long / 1h / auf / angst: -0.13R je Trade aus 15 Trades
 
-- TrendMix / long / 4h / auf / angst: -0.13R je Trade aus 12 Trades
+- Volumen / long / 4h / auf / angst: -0.13R je Trade aus 40 Trades
 
 - Momentum / long / 4h / auf / angst: -0.14R je Trade aus 34 Trades
 
 - MehrfachZeitrahmen / long / 4h / auf / angst: -0.18R je Trade aus 17 Trades
-
-- VolaAusbruch / long / 4h / auf / angst: -0.21R je Trade aus 16 Trades
 
 ## Die Firma
 
@@ -74,7 +74,7 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
 | Scalper (Stundenkerzen) | 69 | 55 % | +1,2 % | 283 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
-| Labor-Rezepte | 131 | 36 % | -2,3 % | -2.582 |
+| Labor-Rezepte | 135 | 38 % | -1,1 % | -1.294 |
 | Meme-Coin-Bots | 31 | 35 % | -2,6 % | -783 |
 | Studien-Bots (4 Std.) | 58 | 40 % | -2,7 % | -1.848 |
 
@@ -83,8 +83,8 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
 | Ausbruch Short | 14 | 50 % | +26,6 % |
+| TrendMix Long | 21 | 33 % | +7,1 % |
 | Ausbruch Long | 48 | 50 % | +4,8 % |
-| TrendMix Long | 20 | 30 % | +4,2 % |
 | Ruecksetzer Long | 27 | 63 % | +2,5 % |
 | MehrfachZeitrahmen Short | 23 | 39 % | +2,5 % |
 | Team Short | 19 | 32 % | +1,1 % |
@@ -92,15 +92,15 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Marktphase Long | 8 | 25 % | -0,3 % |
 | MehrfachZeitrahmen Long | 26 | 38 % | -1,4 % |
 | VolaAusbruch Long | 39 | 54 % | -2,0 % |
+| Volumen Long | 37 | 35 % | -3,6 % |
 | TrendMix Short | 13 | 23 % | -4,5 % |
 | Ruecksetzer Short | 5 | 40 % | -5,9 % |
-| Volumen Long | 34 | 29 % | -6,6 % |
 
-Beste Coins: SOXSB +63,1 %, STRK +28,9 %, HOME +15,1 %, PEPE +10,7 %, ZEC +10,6 %.
+Beste Coins: SOXSB +63,1 %, STRK +31,5 %, HOME +15,1 %, PEPE +10,7 %, ZEC +10,6 %.
 
 Schwierigste Coins: DYM -21,3 %, BANK -17,9 %, THE -16,2 %, SAHARA -15,2 %, ID -14,3 %.
 
-Wie Trades enden: Signal weg 137x (-7,2 %), Stop 110x (-10,7 %), Gewinnmitnahme 62x (+41,0 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Signal weg 137x (-7,2 %), Stop 110x (-10,7 %), Gewinnmitnahme 66x (+40,9 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -126,11 +126,11 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 
 - **Vollgas (100 % Risiko):** 1 Bots, Ø 3.158, bester Orca 3 3.158, schwaechster 3.158.
 
-- **Scalper (Stundenkerzen):** 3 Bots, Ø 1.068, bester Viper 2 1.772, schwaechster 618.
+- **Scalper (Stundenkerzen):** 3 Bots, Ø 1.063, bester Viper 2 1.792, schwaechster 625.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 986, bester Lama 2 1.370, schwaechster 709.
+- **Meme-Coin-Bots:** 15 Bots, Ø 997, bester Lama 2 1.386, schwaechster 709.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.734 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.871 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -157,6 +157,14 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-31 03:00 **Bussard 2:** STRK LONG mit +33,2% (+197.78) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-31 03:00 **Schakal 2:** STRK LONG mit +36,0% (+214.46) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-31 03:00 **Adler 3:** STRK LONG mit +64,5% (+632.32) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-31 03:00 **Tarantel 2:** Gut getradet (+1.5R): Volumen LONG STRK, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-31 02:00 **Bison 2:** NEAR LONG mit +9,1% (+51.65) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
@@ -209,11 +217,3 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - 2026-12-30 20:00 **Kranich 2:** BOME LONG mit +1,3% (+10.64) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
 
 - 2026-12-30 20:00 **Kaiman 2:** BANANA LONG mit +4,8% (+38.57) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
-
-- 2026-12-30 20:00 **Yak 2:** NEIRO SHORT mit +6,6% (+44.00) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
-
-- 2026-12-30 20:00 **Krake:** Schlecht getradet (-1.0R): MehrfachZeitrahmen SHORT NEAR, Phase ab, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2026-12-30 20:00 **Markt-Check:** Fear & Greed 10 (extreme Angst): keine neuen Longs. Die Arena-Bots handeln trotzdem (Erfahrung sammeln), nur die Firma pausiert ihre Longs.
-
-- 2026-12-30 20:00 **Nachrichten-Check:** Neueste Meldung: "Bittensor stops producing blocks amid suspected crypto exploit" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
