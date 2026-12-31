@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 31.12.2026 23:33 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 31.12.2026 23:53 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -162,6 +162,8 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 
 - 2026-12-31 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2026-12-31 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2026-12-31 22:00 **Falke 2:** PUMP LONG mit +35,3% (+352.23) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-31 22:00 **Wisent:** PUMP LONG mit +35,3% (+352.23) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
@@ -217,5 +219,3 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - 2026-12-31 16:00 **Falke:** PUMP LONG mit +2,0% (+11.66) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
 
 - 2026-12-31 16:00 **Yak 2:** DOGE SHORT mit +9,3% (+65.99) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
-
-- 2026-12-31 16:00 **Hornisse 2:** Schlecht getradet (-1.0R): Momentum LONG ENA, Phase auf, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
