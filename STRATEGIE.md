@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 31.12.2026 13:52 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 31.12.2026 14:12 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,7 +11,7 @@ Geschichte: 2018-24 +752,6 % pro Jahr, Pruefung 2025-26 +520,4 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 330 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 333 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Ausbruch / long / 1h / auf / angst: +0.27R je Trade aus 16 Trades
 
@@ -25,9 +25,9 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 
 - Volumen / long / 4h / auf / angst: -0.10R je Trade aus 41 Trades
 
-- Momentum / long / 4h / seit / angst: -0.17R je Trade aus 9 Trades
+- Ausbruch / long / 4h / auf / angst: -0.15R je Trade aus 24 Trades
 
-- Ruecksetzer / long / 1h / auf / angst: -0.17R je Trade aus 16 Trades
+- Momentum / long / 4h / seit / angst: -0.17R je Trade aus 9 Trades
 
 ## Die Firma
 
@@ -73,20 +73,20 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Tagesbots | 5 | 100 % | +67,6 % | 4.649 |
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
-| Scalper (Stundenkerzen) | 72 | 53 % | +0,6 % | -78 |
-| Labor-Rezepte | 145 | 38 % | -0,9 % | -1.123 |
+| Scalper (Stundenkerzen) | 73 | 52 % | +0,6 % | -82 |
+| Labor-Rezepte | 146 | 38 % | -0,4 % | -816 |
+| Studien-Bots (4 Std.) | 62 | 40 % | -1,9 % | -1.696 |
 | Meme-Coin-Bots | 33 | 39 % | -2,1 % | -659 |
-| Studien-Bots (4 Std.) | 61 | 39 % | -2,7 % | -1.907 |
 
 **Strategien live (mind. 5 Trades) - beste oben:**
 
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
 | Ausbruch Short | 14 | 50 % | +26,6 % |
+| Ausbruch Long | 52 | 52 % | +7,6 % |
 | TrendMix Long | 22 | 32 % | +6,3 % |
-| Ausbruch Long | 50 | 50 % | +5,7 % |
 | MehrfachZeitrahmen Short | 23 | 39 % | +2,5 % |
-| Ruecksetzer Long | 29 | 62 % | +1,7 % |
+| Ruecksetzer Long | 30 | 60 % | +1,6 % |
 | Team Short | 19 | 32 % | +1,1 % |
 | Momentum Long | 51 | 43 % | +0,7 % |
 | Marktphase Long | 10 | 20 % | -0,8 % |
@@ -96,11 +96,11 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | TrendMix Short | 14 | 29 % | -4,1 % |
 | Ruecksetzer Short | 5 | 40 % | -5,9 % |
 
-Beste Coins: SOXSB +63,1 %, STRK +31,0 %, ZEC +14,3 %, HOME +13,0 %, PEPE +10,7 %.
+Beste Coins: SOXSB +63,1 %, STRK +31,0 %, PUMP +16,4 %, ZEC +14,3 %, HOME +13,0 %.
 
 Schwierigste Coins: DYM -21,3 %, BANK -17,9 %, THE -16,2 %, SAHARA -15,2 %, ID -14,3 %.
 
-Wie Trades enden: Signal weg 145x (-7,2 %), Stop 116x (-10,9 %), Gewinnmitnahme 70x (+40,8 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Signal weg 146x (-7,2 %), Stop 116x (-10,9 %), Gewinnmitnahme 72x (+41,2 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -124,13 +124,13 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 2.654, bester Orca 3 2.654, schwaechster 2.654.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 2.937, bester Orca 3 2.937, schwaechster 2.937.
 
-- **Scalper (Stundenkerzen):** 3 Bots, Ø 983, bester Viper 2 1.730, schwaechster 604.
+- **Scalper (Stundenkerzen):** 3 Bots, Ø 1.016, bester Viper 2 1.793, schwaechster 626.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 970, bester Lama 2 1.360, schwaechster 715.
+- **Meme-Coin-Bots:** 15 Bots, Ø 981, bester Lama 2 1.411, schwaechster 707.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 10.166 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 10.532 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -157,6 +157,14 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-31 13:00 **Mamba 2:** PEPE LONG -0,6% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2026-12-31 13:00 **Dingo:** PUMP LONG mit +43,4% (+211.19) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-31 13:00 **Specht:** PUMP LONG mit +68,2% (+307.64) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-31 13:00 **Dingo:** Gut getradet (+1.4R): Ausbruch LONG PUMP, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-31 12:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 865 Trades gemacht: 292 richtig, 573 falsch. Ohne Filter staenden sie 9,873 schlechter da - der Filter hat bisher geschuetzt.
 
@@ -209,11 +217,3 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - 2026-12-31 06:00 **Uhu:** Gut getradet (+1.4R): Ausbruch LONG PUMP, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-31 05:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-31 05:00 **Frettchen:** STRK LONG mit +23,6% (+253.18) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-31 05:00 **Frettchen:** Gut getradet (+1.5R): Volumen LONG STRK, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2026-12-31 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-31 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
