@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 31.12.2026 06:52 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 31.12.2026 07:12 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,7 +11,7 @@ Geschichte: 2018-24 +752,6 % pro Jahr, Pruefung 2025-26 +520,4 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 320 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 322 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Ausbruch / long / 1h / auf / angst: +0.27R je Trade aus 16 Trades
 
@@ -23,11 +23,11 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 
 - Volumen / long / 4h / auf / angst: -0.10R je Trade aus 41 Trades
 
-- Ruecksetzer / long / 1h / auf / angst: -0.13R je Trade aus 15 Trades
-
 - Momentum / long / 4h / auf / angst: -0.14R je Trade aus 35 Trades
 
 - Momentum / long / 4h / seit / angst: -0.17R je Trade aus 9 Trades
+
+- Ruecksetzer / long / 1h / auf / angst: -0.17R je Trade aus 16 Trades
 
 ## Die Firma
 
@@ -72,9 +72,9 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Vollgas (100 % Risiko) | 2 | 100 % | +78,8 % | 2.169 |
 | Tagesbots | 5 | 100 % | +67,6 % | 4.649 |
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
-| Scalper (Stundenkerzen) | 69 | 55 % | +1,2 % | 283 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
-| Labor-Rezepte | 140 | 37 % | -1,3 % | -1.434 |
+| Scalper (Stundenkerzen) | 70 | 54 % | +0,8 % | 37 |
+| Labor-Rezepte | 141 | 38 % | -0,9 % | -1.258 |
 | Meme-Coin-Bots | 33 | 39 % | -2,1 % | -659 |
 | Studien-Bots (4 Std.) | 59 | 41 % | -2,7 % | -1.845 |
 
@@ -84,9 +84,9 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 |---|---|---|---|
 | Ausbruch Short | 14 | 50 % | +26,6 % |
 | TrendMix Long | 22 | 32 % | +6,3 % |
-| Ausbruch Long | 48 | 50 % | +4,8 % |
-| Ruecksetzer Long | 28 | 64 % | +2,8 % |
+| Ausbruch Long | 49 | 51 % | +5,9 % |
 | MehrfachZeitrahmen Short | 23 | 39 % | +2,5 % |
+| Ruecksetzer Long | 29 | 62 % | +1,7 % |
 | Team Short | 19 | 32 % | +1,1 % |
 | Marktphase Long | 8 | 25 % | -0,3 % |
 | Momentum Long | 48 | 42 % | -0,3 % |
@@ -96,11 +96,11 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | TrendMix Short | 14 | 29 % | -4,1 % |
 | Ruecksetzer Short | 5 | 40 % | -5,9 % |
 
-Beste Coins: SOXSB +63,1 %, STRK +31,0 %, HOME +13,6 %, PEPE +10,7 %, ZEC +10,6 %.
+Beste Coins: SOXSB +63,1 %, STRK +31,0 %, HOME +13,0 %, PEPE +10,7 %, ZEC +10,6 %.
 
 Schwierigste Coins: DYM -21,3 %, BANK -17,9 %, THE -16,2 %, SAHARA -15,2 %, ID -14,3 %.
 
-Wie Trades enden: Signal weg 142x (-7,2 %), Stop 112x (-10,5 %), Gewinnmitnahme 67x (+40,7 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Signal weg 142x (-7,2 %), Stop 113x (-10,7 %), Gewinnmitnahme 68x (+41,0 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -124,13 +124,13 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 3.103, bester Orca 3 3.103, schwaechster 3.103.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 3.119, bester Orca 3 3.119, schwaechster 3.119.
 
-- **Scalper (Stundenkerzen):** 3 Bots, Ø 1.038, bester Viper 2 1.796, schwaechster 627.
+- **Scalper (Stundenkerzen):** 3 Bots, Ø 1.013, bester Viper 2 1.784, schwaechster 623.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 984, bester Lama 2 1.399, schwaechster 700.
+- **Meme-Coin-Bots:** 15 Bots, Ø 979, bester Lama 2 1.386, schwaechster 700.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 11.971 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 11.942 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -157,6 +157,14 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2026-12-31 06:00 **Mamba 2:** HOME LONG -28,1% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
+
+- 2026-12-31 06:00 **Uhu:** PUMP LONG mit +59,6% (+176.01) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
+
+- 2026-12-31 06:00 **Mamba 2:** Schlecht getradet (-1.0R): Ruecksetzer LONG HOME, Phase auf, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
+
+- 2026-12-31 06:00 **Uhu:** Gut getradet (+1.4R): Ausbruch LONG PUMP, Phase auf, Gewinnmitnahme. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2026-12-31 05:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -209,11 +217,3 @@ Letzter Lauf 2026-12-30 13:24 UTC: 64.972 Rezepte getestet. 3333 haben auch 2025
 - 2026-12-31 00:00 **Muraene:** BNB LONG mit +3,4% (+32.76) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
 
 - 2026-12-31 00:00 **Okapi:** PEPE LONG mit +16,9% (+168.68) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
-
-- 2026-12-31 00:00 **Kojote 2:** STRK LONG mit +34,8% (+347.47) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
-
-- 2026-12-31 00:00 **Nachrichten-Check:** Neueste Meldung: "Bittensor stops producing blocks amid suspected crypto exploit" (negativ, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-30 23:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-30 23:00 **Mamba 2:** PUMP LONG mit +0,1% (+0.82) geschlossen. Tipp an alle: Gewinner laufen lassen, bis das Signal dreht - hat sich gelohnt.
