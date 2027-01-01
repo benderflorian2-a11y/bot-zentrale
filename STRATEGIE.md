@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 01.01.2027 12:53 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 01.01.2027 13:14 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,7 +11,7 @@ Geschichte: 2018-24 +752,6 % pro Jahr, Pruefung 2025-26 +520,4 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 418 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 421 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Ausbruch / long / 1h / auf / angst: +0.26R je Trade aus 17 Trades
 
@@ -19,7 +19,7 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 
 - MehrfachZeitrahmen / long / 4h / auf / angst: -0.04R je Trade aus 23 Trades
 
-- Volumen / long / 4h / auf / angst: -0.05R je Trade aus 47 Trades
+- Volumen / long / 4h / auf / angst: -0.04R je Trade aus 48 Trades
 
 - Momentum / long / 4h / auf / angst: -0.05R je Trade aus 46 Trades
 
@@ -71,12 +71,12 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 
 | Gruppe | Trades | Treffer | Ø je Trade | Gewinn |
 |---|---|---|---|---|
-| Vollgas (100 % Risiko) | 3 | 67 % | +36,5 % | 658 |
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
 | Tagesbots | 12 | 67 % | +30,6 % | 4.291 |
+| Vollgas (100 % Risiko) | 4 | 75 % | +28,4 % | 727 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
-| Scalper (Stundenkerzen) | 87 | 52 % | +0,4 % | -183 |
-| Labor-Rezepte | 179 | 45 % | -0,1 % | 523 |
+| Scalper (Stundenkerzen) | 88 | 51 % | +0,4 % | -196 |
+| Labor-Rezepte | 180 | 45 % | -0,1 % | 556 |
 | Studien-Bots (4 Std.) | 73 | 48 % | -0,4 % | -943 |
 | Meme-Coin-Bots | 39 | 36 % | -3,0 % | -1.095 |
 
@@ -86,23 +86,23 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 |---|---|---|---|
 | Ausbruch Short | 14 | 50 % | +26,6 % |
 | Ausbruch Long | 64 | 55 % | +6,6 % |
-| TrendMix Long | 26 | 35 % | +4,1 % |
+| TrendMix Long | 27 | 37 % | +4,2 % |
 | MehrfachZeitrahmen Short | 24 | 42 % | +2,8 % |
-| Ruecksetzer Long | 38 | 58 % | +1,2 % |
+| Ruecksetzer Long | 39 | 56 % | +1,2 % |
 | Team Short | 19 | 32 % | +1,1 % |
 | MehrfachZeitrahmen Long | 36 | 50 % | +0,2 % |
 | Momentum Long | 60 | 43 % | -0,1 % |
 | Marktphase Long | 10 | 20 % | -0,8 % |
 | VolaAusbruch Long | 50 | 54 % | -1,5 % |
-| Volumen Long | 56 | 45 % | -2,7 % |
+| Volumen Long | 57 | 46 % | -2,6 % |
 | Ruecksetzer Short | 6 | 50 % | -3,4 % |
 | TrendMix Short | 14 | 29 % | -4,1 % |
 
-Beste Coins: SOXSB +63,1 %, STRK +29,3 %, ZEC +14,3 %, HOME +11,9 %, PUMP +10,6 %.
+Beste Coins: SOXSB +63,1 %, STRK +27,9 %, ZEC +14,3 %, HOME +11,9 %, PUMP +10,6 %.
 
 Schwierigste Coins: BANK -21,4 %, DYM -21,1 %, THE -16,2 %, SAHARA -15,2 %, ID -14,3 %.
 
-Wie Trades enden: Stop 169x (-5,5 %), Signal weg 162x (-7,6 %), Gewinnmitnahme 75x (+38,1 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Stop 171x (-5,4 %), Signal weg 163x (-7,5 %), Gewinnmitnahme 75x (+38,1 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -126,13 +126,13 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 2.405, bester Orca 3 2.405, schwaechster 2.405.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.691, bester Orca 3 1.691, schwaechster 1.691.
 
-- **Scalper (Stundenkerzen):** 3 Bots, Ø 916, bester Viper 2 1.596, schwaechster 573.
+- **Scalper (Stundenkerzen):** 3 Bots, Ø 928, bester Viper 2 1.596, schwaechster 573.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 937, bester Lama 2 1.318, schwaechster 693.
+- **Meme-Coin-Bots:** 15 Bots, Ø 944, bester Lama 2 1.343, schwaechster 717.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.132 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 9.043 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -159,6 +159,16 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2027-01-01 12:00 **Stier 2:** Ich liege vorn mit +288,3%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 4 richtige und 0 falsche Entscheidungen.
+
+- 2027-01-01 12:00 **Mamba 2:** ENJ LONG -2,1% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
+
+- 2027-01-01 12:00 **Tarantel 2:** STRK LONG mit +2,7% (+33.31) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
+
+- 2027-01-01 12:00 **Orca 3:** NEAR LONG mit +4,2% (+69.06) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
+
+- 2027-01-01 12:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026" (positiv, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2027-01-01 11:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -209,13 +219,3 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - 2027-01-01 00:00 **Fuchs 2:** BIGTIME LONG -47,3% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
 
 - 2027-01-01 00:00 **Wolf 2:** BIGTIME LONG -47,3% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
-
-- 2027-01-01 00:00 **Bison:** PUMP LONG mit +10,2% (+59.23) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
-
-- 2027-01-01 00:00 **Dachs:** PUMP LONG mit +10,2% (+59.23) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
-
-- 2027-01-01 00:00 **Luchs:** PUMP LONG mit +10,2% (+59.23) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
-
-- 2027-01-01 00:00 **Wolf 2:** Schlecht getradet (-0.9R): VolaAusbruch LONG BIGTIME, Phase auf, Signal weg. Steht jetzt im Erfahrungsbuch fuers Team.
-
-- 2027-01-01 00:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026" (positiv, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
