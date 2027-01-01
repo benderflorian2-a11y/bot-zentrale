@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 01.01.2027 05:53 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 01.01.2027 06:13 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -126,13 +126,13 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.262, bester Orca 3 1.262, schwaechster 1.262.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.382, bester Orca 3 1.382, schwaechster 1.382.
 
-- **Scalper (Stundenkerzen):** 3 Bots, Ø 947, bester Viper 2 1.639, schwaechster 573.
+- **Scalper (Stundenkerzen):** 3 Bots, Ø 949, bester Viper 2 1.646, schwaechster 574.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 929, bester Lama 2 1.263, schwaechster 692.
+- **Meme-Coin-Bots:** 15 Bots, Ø 932, bester Lama 2 1.251, schwaechster 722.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.203 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.214 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -159,6 +159,8 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2027-01-01 05:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2027-01-01 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -217,5 +219,3 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - 2026-12-31 22:00 **Iltis:** PUMP LONG mit +35,3% (+352.23) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-31 21:00 **Adler 2:** RED LONG mit +5,5% (+54.52) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
-
-- 2026-12-31 21:00 **Falke:** RED LONG mit +5,5% (+32.30) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
