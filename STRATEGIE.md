@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 01.01.2027 05:33 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 01.01.2027 05:53 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -162,6 +162,8 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 
 - 2027-01-01 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2027-01-01 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2027-01-01 04:00 **Stier 2:** Ich liege vorn mit +265,0%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 4 richtige und 0 falsche Entscheidungen.
 
 - 2027-01-01 04:00 **Fuchs 2:** HOME LONG -0,0% (Stop). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
@@ -217,5 +219,3 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - 2026-12-31 21:00 **Adler 2:** RED LONG mit +5,5% (+54.52) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
 
 - 2026-12-31 21:00 **Falke:** RED LONG mit +5,5% (+32.30) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
-
-- 2026-12-31 21:00 **Specht:** RED LONG mit +9,1% (+68.93) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
