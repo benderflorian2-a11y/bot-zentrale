@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 01.01.2027 23:34 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 01.01.2027 23:54 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -160,6 +160,8 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 
 - 2027-01-01 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2027-01-01 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2027-01-01 22:00 **Bison 2:** HYPE LONG -5,2% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
 
 - 2027-01-01 22:00 **Mamba 2:** ADA LONG -5,8% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
@@ -215,5 +217,3 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 - 2027-01-01 16:00 **Dingo 2:** TRX LONG -3,0% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
 
 - 2027-01-01 16:00 **Piranha:** ENJ LONG -7,1% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
-
-- 2027-01-01 16:00 **Gorilla 2:** ENJ LONG -7,1% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
