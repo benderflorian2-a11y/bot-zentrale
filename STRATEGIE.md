@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 01.01.2027 07:53 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 01.01.2027 08:13 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,7 +11,7 @@ Geschichte: 2018-24 +752,6 % pro Jahr, Pruefung 2025-26 +520,4 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 414 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 416 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Ausbruch / long / 1h / auf / angst: +0.30R je Trade aus 17 Trades
 
@@ -76,7 +76,7 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Tagesbots | 12 | 67 % | +30,6 % | 4.291 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
 | Scalper (Stundenkerzen) | 86 | 52 % | +0,5 % | -64 |
-| Labor-Rezepte | 177 | 45 % | -0,1 % | 601 |
+| Labor-Rezepte | 179 | 45 % | -0,1 % | 523 |
 | Studien-Bots (4 Std.) | 73 | 48 % | -0,4 % | -943 |
 | Meme-Coin-Bots | 38 | 37 % | -3,0 % | -1.070 |
 
@@ -94,7 +94,7 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Momentum Long | 60 | 43 % | -0,1 % |
 | Marktphase Long | 10 | 20 % | -0,8 % |
 | VolaAusbruch Long | 50 | 54 % | -1,5 % |
-| Volumen Long | 54 | 46 % | -2,6 % |
+| Volumen Long | 56 | 45 % | -2,7 % |
 | Ruecksetzer Short | 6 | 50 % | -3,4 % |
 | TrendMix Short | 14 | 29 % | -4,1 % |
 
@@ -102,7 +102,7 @@ Beste Coins: SOXSB +63,1 %, STRK +29,3 %, ZEC +14,3 %, HOME +11,9 %, PUMP +11,0 
 
 Schwierigste Coins: BANK -21,4 %, DYM -21,1 %, THE -16,2 %, SAHARA -15,2 %, ID -14,3 %.
 
-Wie Trades enden: Stop 167x (-5,5 %), Signal weg 160x (-7,6 %), Gewinnmitnahme 75x (+38,1 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Stop 169x (-5,5 %), Signal weg 160x (-7,6 %), Gewinnmitnahme 75x (+38,1 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -126,13 +126,13 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.516, bester Orca 3 1.516, schwaechster 1.516.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 1.910, bester Orca 3 1.910, schwaechster 1.910.
 
-- **Scalper (Stundenkerzen):** 3 Bots, Ø 948, bester Viper 2 1.643, schwaechster 574.
+- **Scalper (Stundenkerzen):** 3 Bots, Ø 955, bester Viper 2 1.662, schwaechster 574.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 926, bester Lama 2 1.251, schwaechster 698.
+- **Meme-Coin-Bots:** 15 Bots, Ø 940, bester Lama 2 1.308, schwaechster 715.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.203 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 7.987 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -159,6 +159,10 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2027-01-01 07:00 **Rabe 2:** TURBO LONG -1,3% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
+
+- 2027-01-01 07:00 **Krake 2:** TURBO LONG -6,6% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
 
 - 2027-01-01 05:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -215,7 +219,3 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - 2026-12-31 22:00 **Falke 2:** PUMP LONG mit +35,3% (+352.23) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
 
 - 2026-12-31 22:00 **Wisent:** PUMP LONG mit +35,3% (+352.23) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-31 22:00 **Iltis:** PUMP LONG mit +35,3% (+352.23) geschlossen. Tipp an alle: Gewinn bei 2R mitgenommen und wieder eingesetzt.
-
-- 2026-12-31 21:00 **Adler 2:** RED LONG mit +5,5% (+54.52) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
