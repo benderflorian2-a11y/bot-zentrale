@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 01.01.2027 23:14 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 01.01.2027 23:34 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -130,7 +130,7 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 937, bester Lama 2 1.298, schwaechster 715.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 13.482 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 12.504 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -157,6 +157,8 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2027-01-01 22:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2027-01-01 22:00 **Bison 2:** HYPE LONG -5,2% (Stop). Mein Fehler: Trend gedreht - Stop hat den Verlust begrenzt (kein Fehler)
 
@@ -215,5 +217,3 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 - 2027-01-01 16:00 **Piranha:** ENJ LONG -7,1% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
 
 - 2027-01-01 16:00 **Gorilla 2:** ENJ LONG -7,1% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
-
-- 2027-01-01 16:00 **Lama 2:** WIF LONG mit +8,8% (+107.61) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
