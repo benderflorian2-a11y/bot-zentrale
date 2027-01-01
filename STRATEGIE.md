@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 01.01.2027 11:33 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 01.01.2027 11:53 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -162,6 +162,8 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 
 - 2027-01-01 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2027-01-01 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2027-01-01 08:00 **Stier 2:** Ich liege vorn mit +280,4%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 4 richtige und 0 falsche Entscheidungen.
 
 - 2027-01-01 08:00 **Wisent 2:** PEPE LONG -2,2% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
@@ -217,5 +219,3 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - 2027-01-01 00:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026" (positiv, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2026-12-31 23:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2026-12-31 23:00 **Mamba 2:** ENJ LONG -3,1% (Signal weg). Mein Fehler: Verlust ueber Signal im Seitwaertsmarkt - Seitwaertsphasen meiden
