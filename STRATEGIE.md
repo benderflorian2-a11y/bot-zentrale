@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 01.01.2027 11:53 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 01.01.2027 12:13 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -126,13 +126,13 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 2.093, bester Orca 3 2.093, schwaechster 2.093.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 2.405, bester Orca 3 2.405, schwaechster 2.405.
 
-- **Scalper (Stundenkerzen):** 3 Bots, Ø 920, bester Viper 2 1.597, schwaechster 574.
+- **Scalper (Stundenkerzen):** 3 Bots, Ø 916, bester Viper 2 1.596, schwaechster 573.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 932, bester Lama 2 1.302, schwaechster 684.
+- **Meme-Coin-Bots:** 15 Bots, Ø 937, bester Lama 2 1.318, schwaechster 693.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.895 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.786 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -159,6 +159,8 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2027-01-01 11:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2027-01-01 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
@@ -217,5 +219,3 @@ Letzter Lauf 2026-12-31 13:30 UTC: 71.061 Rezepte getestet. 3647 haben auch 2025
 - 2027-01-01 00:00 **Wolf 2:** Schlecht getradet (-0.9R): VolaAusbruch LONG BIGTIME, Phase auf, Signal weg. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2027-01-01 00:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026" (positiv, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
-
-- 2026-12-31 23:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
