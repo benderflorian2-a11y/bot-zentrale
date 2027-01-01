@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 01.01.2027 17:14 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 01.01.2027 17:34 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -132,7 +132,7 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 
 - **Meme-Coin-Bots:** 15 Bots, Ø 948, bester Lama 2 1.332, schwaechster 715.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.738 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 8.766 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -159,6 +159,8 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2027-01-01 16:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2027-01-01 16:00 **Stier 2:** Ich liege vorn mit +284,4%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 4 richtige und 0 falsche Entscheidungen.
 
@@ -217,5 +219,3 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 - 2027-01-01 08:00 **Nachrichten-Check:** Neueste Meldung: "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026" (positiv, unbestaetigt). Die Nachrichten geben keinen Grund zur Sperre.
 
 - 2027-01-01 07:00 **Rabe 2:** TURBO LONG -1,3% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
-
-- 2027-01-01 07:00 **Krake 2:** TURBO LONG -6,6% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
