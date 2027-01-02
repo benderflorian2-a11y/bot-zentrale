@@ -1,8 +1,8 @@
 {
- "version": "2027-01-01 13:51",
- "generationen": 1372,
- "getestet": 43632,
- "geprueft": 2331,
+ "version": "2027-01-02 13:15",
+ "generationen": 2238,
+ "getestet": 66758,
+ "geprueft": 3153,
  "minuten": 240,
  "training": "2018-01 bis 2024-12",
  "pruefung": "2025-01 bis heute",
@@ -332,6 +332,52 @@
   },
   {
    "rezept": {
+    "markt": "angst",
+    "offen": 100,
+    "klasse": "MehrfachZeitrahmen",
+    "p": {
+     "w": 21
+    },
+    "seite": "long",
+    "kerze": "4h",
+    "filter": {
+     "klasse": "VolaAusbruch",
+     "p": {
+      "m": 1.81
+     }
+    },
+    "phasen": [
+     "auf"
+    ],
+    "stop_atr": 2.7,
+    "ausstieg": "ohne",
+    "hebel": 1,
+    "risiko": 5
+   },
+   "id": "long|4h|MehrfachZeitrahmen|w=21|VolaAusbruch:m=1.81|auf|stop2.7|ohne|1x|5%|offen100%|markt-angst",
+   "train": {
+    "end": 138961942.16,
+    "jahr": 4.9137,
+    "dd": -0.7882,
+    "trades": 1531,
+    "pleite": false,
+    "treffer": 0.393
+   },
+   "test": {
+    "end": 9374.52,
+    "jahr": 2.5784,
+    "dd": -0.5891,
+    "trades": 408,
+    "pleite": false,
+    "treffer": 0.409
+   },
+   "robust": 2.5784,
+   "fit": 4.9137,
+   "geprueft": true,
+   "beschreibung": "LONG MehrfachZeitrahmen(w=21), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.7 ATR, Ausstieg ohne, 1x Hebel, 5 % Risiko je Trade, hoechstens 100 % gleichzeitig"
+  },
+  {
+   "rezept": {
     "markt": "beide",
     "offen": 100,
     "klasse": "VolaAusbruch",
@@ -373,52 +419,6 @@
    "fit": 2.5465,
    "geprueft": true,
    "beschreibung": "LONG VolaAusbruch(m=3.0), nur wenn auch MehrfachZeitrahmen(w=25) zustimmt, 4-Std.-Kerzen, Pause bei extremer Angst oder fallendem Bitcoin, Stop 2.4 ATR, Ausstieg ohne, 1x Hebel, 8 % Risiko je Trade, hoechstens 100 % gleichzeitig"
-  },
-  {
-   "rezept": {
-    "markt": "angst",
-    "offen": 50,
-    "klasse": "MehrfachZeitrahmen",
-    "p": {
-     "w": 20
-    },
-    "seite": "long",
-    "kerze": "4h",
-    "filter": {
-     "klasse": "VolaAusbruch",
-     "p": {
-      "m": 1.81
-     }
-    },
-    "phasen": [
-     "auf"
-    ],
-    "stop_atr": 2.3,
-    "ausstieg": "ohne",
-    "hebel": 1,
-    "risiko": 5
-   },
-   "id": "long|4h|MehrfachZeitrahmen|w=20|VolaAusbruch:m=1.81|auf|stop2.3|ohne|1x|5%|offen50%|markt-angst",
-   "train": {
-    "end": 254021264.17,
-    "jahr": 5.4757,
-    "dd": -0.7416,
-    "trades": 1531,
-    "pleite": false,
-    "treffer": 0.378
-   },
-   "test": {
-    "end": 9115.07,
-    "jahr": 2.5216,
-    "dd": -0.547,
-    "trades": 407,
-    "pleite": false,
-    "treffer": 0.398
-   },
-   "robust": 2.5216,
-   "fit": 5.4757,
-   "geprueft": true,
-   "beschreibung": "LONG MehrfachZeitrahmen(w=20), nur wenn auch VolaAusbruch(m=1.81) zustimmt, 4-Std.-Kerzen, nur Phase auf, Pause bei extremer Angst, Stop 2.3 ATR, Ausstieg ohne, 1x Hebel, 5 % Risiko je Trade, hoechstens 50 % gleichzeitig"
   },
   {
    "rezept": {
@@ -903,10 +903,10 @@
     "treffer": 0.32
    },
    "test": {
-    "end": 2008.73,
-    "jahr": 0.4448,
+    "end": 1903.09,
+    "jahr": 0.4033,
     "dd": -0.3446,
-    "trades": 2281,
+    "trades": 2282,
     "pleite": false,
     "treffer": 0.336
    },
