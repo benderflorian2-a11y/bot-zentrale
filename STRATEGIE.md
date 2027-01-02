@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 02.01.2027 07:54 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 02.01.2027 08:14 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -11,7 +11,7 @@ Geschichte: 2018-24 +737,4 % pro Jahr, Pruefung 2025-26 +520,4 % pro Jahr, groes
 
 So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen - die Labor-Rezepte zaehlen zuerst. Echtgeld bleibt gesperrt, bis alle Kriterien erfuellt sind und Florian freigibt.
 
-**Erfahrungsbuch:** 551 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
+**Erfahrungsbuch:** 557 Trades aller Bots ausgewertet. Der Team-Bot handelt nur Lagen, die nachweislich Geld bringen:
 
 - Ausbruch / long / 1h / auf / angst: +0.19R je Trade aus 21 Trades
 
@@ -21,7 +21,7 @@ So entscheidet er: Er folgt den Tipps der Bots, die am haeufigsten richtig lagen
 
 - MehrfachZeitrahmen / long / 4h / auf / angst: -0.01R je Trade aus 37 Trades
 
-- Volumen / long / 4h / auf / angst: -0.05R je Trade aus 58 Trades
+- Volumen / long / 4h / auf / angst: -0.05R je Trade aus 59 Trades
 
 - Ausbruch / long / 4h / auf / angst: -0.05R je Trade aus 36 Trades
 
@@ -72,9 +72,9 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Gruppe | Trades | Treffer | Ø je Trade | Gewinn |
 |---|---|---|---|---|
 | Spieler (10x Hebel) | 12 | 58 % | +31,7 % | 264 |
-| Tagesbots | 14 | 71 % | +27,2 % | 4.476 |
+| Tagesbots | 16 | 75 % | +24,7 % | 4.861 |
+| Labor-Rezepte | 251 | 53 % | +1,2 % | 4.868 |
 | Team-Bot | 19 | 32 % | +1,1 % | -1 |
-| Labor-Rezepte | 247 | 52 % | +1,1 % | 4.758 |
 | Vollgas (100 % Risiko) | 6 | 50 % | +0,3 % | -639 |
 | Scalper (Stundenkerzen) | 104 | 47 % | -0,3 % | -850 |
 | Studien-Bots (4 Std.) | 96 | 44 % | -1,2 % | -1.601 |
@@ -85,25 +85,25 @@ Firmenkonto 1.000 (Start 1.000, +0,0 %), letzter Umbau 2026-12-27 14:00. Jede Ab
 | Strategie | Trades | Treffer | Ø je Trade |
 |---|---|---|---|
 | Ausbruch Short | 14 | 50 % | +26,6 % |
-| Ausbruch Long | 79 | 54 % | +5,0 % |
+| Ausbruch Long | 80 | 55 % | +5,0 % |
 | Marktphase Short | 5 | 60 % | +3,3 % |
 | MehrfachZeitrahmen Short | 25 | 44 % | +3,0 % |
-| MehrfachZeitrahmen Long | 60 | 55 % | +1,4 % |
+| MehrfachZeitrahmen Long | 61 | 56 % | +1,5 % |
 | Momentum Long | 79 | 52 % | +1,3 % |
 | Team Short | 19 | 32 % | +1,1 % |
 | Ruecksetzer Long | 44 | 55 % | +0,6 % |
 | TrendMix Long | 37 | 41 % | -0,2 % |
+| Volumen Long | 82 | 51 % | -1,2 % |
 | Marktphase Long | 13 | 15 % | -1,3 % |
-| Volumen Long | 80 | 50 % | -1,4 % |
-| VolaAusbruch Long | 68 | 49 % | -1,5 % |
+| VolaAusbruch Long | 70 | 50 % | -1,4 % |
 | Ruecksetzer Short | 6 | 50 % | -3,4 % |
 | TrendMix Short | 15 | 33 % | -3,4 % |
 
-Beste Coins: SOXSB +63,1 %, STRK +29,4 %, BANANA +13,1 %, HOME +12,4 %, PEPE +7,6 %.
+Beste Coins: SOXSB +63,1 %, STRK +27,2 %, BANANA +13,1 %, HOME +12,4 %, PEPE +7,6 %.
 
 Schwierigste Coins: BANK -24,9 %, DYM -21,1 %, THE -16,2 %, SAHARA -14,6 %, ID -14,3 %.
 
-Wie Trades enden: Stop 241x (-4,2 %), Signal weg 193x (-7,3 %), Gewinnmitnahme 95x (+33,5 %), Team uneinig 18x (+2,3 %).
+Wie Trades enden: Stop 247x (-4,0 %), Signal weg 193x (-7,3 %), Gewinnmitnahme 95x (+33,5 %), Team uneinig 18x (+2,3 %).
 
 ## Strategie-Labor: die besten Rezepte
 
@@ -127,13 +127,13 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 
 ## Laufende Experimente
 
-- **Vollgas (100 % Risiko):** 1 Bots, Ø 314, bester Orca 3 314, schwaechster 314.
+- **Vollgas (100 % Risiko):** 1 Bots, Ø 321, bester Orca 3 321, schwaechster 321.
 
-- **Scalper (Stundenkerzen):** 3 Bots, Ø 707, bester Viper 2 1.120, schwaechster 492.
+- **Scalper (Stundenkerzen):** 3 Bots, Ø 700, bester Viper 2 1.120, schwaechster 471.
 
-- **Meme-Coin-Bots:** 15 Bots, Ø 910, bester Wisent 2 1.123, schwaechster 600.
+- **Meme-Coin-Bots:** 15 Bots, Ø 905, bester Wisent 2 1.123, schwaechster 589.
 
-- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.436 schlechter da -> der Filter hat bisher geschuetzt.
+- **Marktfilter-Test (Schattentrades):** Ohne Filter stuenden die Long-Bots 6.314 schlechter da -> der Filter hat bisher geschuetzt.
 
 ## Lehren aus Tod und Abloesung
 
@@ -160,6 +160,12 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 - Gestorben: Albatros - 
 
 ## Gespraech der Bots (neueste zuerst)
+
+- 2027-01-02 07:00 **Schakal 2:** BICO LONG mit +4,7% (+33.84) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
+
+- 2027-01-02 07:00 **Puma 2:** STRK LONG mit +7,0% (+192.25) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
+
+- 2027-01-02 07:00 **Lama:** STRK LONG mit +7,0% (+192.25) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
 
 - 2027-01-02 06:00 **Impala:** HYPE LONG -5,9% (Stop). Mein Fehler: Stop schnell getroffen (Fehlausbruch) - Bestaetigung abwarten
 
@@ -214,9 +220,3 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 - 2027-01-02 01:00 **Mamba 2:** Schlecht getradet (-1.0R): Ruecksetzer LONG UNI, Phase auf, Stop. Steht jetzt im Erfahrungsbuch fuers Team.
 
 - 2027-01-02 01:00 **Alle:** Achtung: HOME LONG ist 24 Stunden fuer alle gesperrt - 7 unserer letzten 10 Trades dort waren Verluste.
-
-- 2027-01-02 00:00 **Schatten-Check:** Die Long-Bots haben ohne Marktfilter (nur zur Probe, ohne Geld) 884 Trades gemacht: 292 richtig, 592 falsch. Ohne Filter staenden sie 11,927 schlechter da - der Filter hat bisher geschuetzt.
-
-- 2027-01-02 00:00 **Stier 2:** Ich liege vorn mit +437,2%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 6 richtige und 0 falsche Entscheidungen.
-
-- 2027-01-02 00:00 **Tarantel:** DASH LONG -20,3% (Signal weg). Mein Fehler: Einstieg nach starkem Anstieg - nicht hinterherlaufen
