@@ -73,3 +73,6 @@
 2027-01-01 09:13  [PAPIER] NO TRADE - Abweichung zu klein.
 2027-01-01 09:13  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
 2027-01-02 01:33  ALARM: Starke Kursbewegung: -5.3% seit gestern (49,382.95 -> 46,774.99).
+2027-01-02 09:14  [PAPIER] BTCUSDT 47,381.01 | v5: Ziel 0% von max. 500.00 USDT (= 0.00), gehalten 0.00 (kein Trend) | Bot-Kapital 1000.00 USDT, 0.0% unter Hoechststand
+2027-01-02 09:14  [PAPIER] NO TRADE - Abweichung zu klein.
+2027-01-02 09:14  [PAPIER] Bot-Kapital: 1000.00 USDT (Start: 1000.00 USDT)
