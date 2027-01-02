@@ -1,5 +1,5 @@
 # Strategie-Buch der Bots
-Stand 02.01.2027 11:34 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
+Stand 02.01.2027 11:54 - wird bei jedem Lauf automatisch neu geschrieben. Nur Spielgeld.
 
 ## Unsere gemeinsame Strategie
 
@@ -163,6 +163,8 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 
 - 2027-01-02 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
+- 2027-01-02 10:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
+
 - 2027-01-02 10:00 **Falke:** BANANA LONG mit +8,6% (+76.93) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
 
 - 2027-01-02 10:00 **Dachs:** BANANA LONG mit +8,6% (+78.80) geschlossen. Tipp an alle: Gesicherter Gewinn: Stop war schon im Plus nachgezogen.
@@ -218,5 +220,3 @@ Letzter Lauf 2027-01-01 13:51 UTC: 43.632 Rezepte getestet. 2331 haben auch 2025
 - 2027-01-02 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
 
 - 2027-01-02 04:00 **Team:** Auf diese Tipps hoere ich am meisten: Frettchen (0.694 gut / 0.0 schlecht), Krake (1.346 gut / 0.596 schlecht), Mamba (1.346 gut / 0.833 schlecht).
-
-- 2027-01-02 04:00 **Stier 2:** Ich liege vorn mit +301,8%. Mein Rezept: Momentum LONG, Ausstieg TP1.5R, 6 richtige und 0 falsche Entscheidungen.
